@@ -416,7 +416,7 @@
             inset: 0;
             background: linear-gradient(145deg, #00b956 0%, #008a3e 55%, #5b21b6 100%);
             z-index: 9999;
-            padding: 20px;
+            padding: calc(env(safe-area-inset-top, 0px) + 72px) 18px calc(env(safe-area-inset-bottom, 0px) + 20px);
             flex-direction: column;
             justify-content: center;
             color: #ffffff;
@@ -424,14 +424,14 @@
         }
         .banner-overlay.open { display: flex; }
         .banner-close-stealth {
-            position: fixed;
-            top: 14px;
-            right: 14px;
+            position: absolute;
+            top: calc(env(safe-area-inset-top, 0px) + 16px);
+            right: max(18px, env(safe-area-inset-right, 0px));
             background: rgba(255, 255, 255, 0.14);
             color: rgba(255, 255, 255, 0.65);
             border: none;
-            width: 34px;
-            height: 34px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             font-size: 16px;
             cursor: pointer;
@@ -698,7 +698,9 @@
         body.dark-theme .clone-title-strip, body.dark-theme .megafon-title-strip { color:#fff !important; }
         body.dark-theme .yota-title-strip { color:#fff !important; }
 
-        .theme-toggle-row { display:flex; justify-content:flex-end; align-items:center; max-width:420px; margin:0 auto 14px auto; min-height:40px; }
+        .page-heading-with-theme { display:flex; align-items:center; gap:10px; width:100%; margin:0 auto 14px; }
+        .page-heading-with-theme .page-title-strip { flex:1 1 auto; width:auto; min-width:0; max-width:none; margin:0; }
+        .theme-toggle-row { display:flex; justify-content:center; align-items:center; flex:0 0 52px; width:52px; margin:0; min-height:40px; }
         .theme-toggle { position:relative; flex:0 0 auto; width:64px; height:36px; padding:3px; border:1px solid #cbd5e1;
             border-radius:999px; background:#dbe4ef; box-shadow:0 2px 7px rgba(15,23,42,.14); cursor:pointer;
             transition:background .28s ease,border-color .28s ease,box-shadow .28s ease; }
@@ -716,15 +718,9 @@
     </style>
 </head>
 <body>
-<div class="theme-toggle-row">
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()">
-        <span class="theme-toggle-track"><span class="theme-toggle-thumb" id="themeToggleIcon" aria-hidden="true">☀</span></span>
-    </button>
-</div>
-
 <div id="page-clone" class="page">
     <div class="card transfer-page-header">
-        <h1 class="page-title-strip clone-title-strip">Копирование Тарифа</h1>
+        <div class="page-heading-with-theme"><h1 class="page-title-strip clone-title-strip">Копирование Тарифа</h1><div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div></div>
     </div>
 
     <div class="card">
@@ -796,7 +792,7 @@
 </div>
 <div id="page-tariffs" class="page active">
     <div class="card" style="padding-bottom: 10px;">
-        <h2 class="page-title-strip megafon-title-strip">Тарифы МегаФон</h2>
+        <div class="page-heading-with-theme"><h2 class="page-title-strip megafon-title-strip">Тарифы МегаФон</h2><div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div></div>
         <div class="tariff-grid" id="tariffGrid">
             <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
                 <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
@@ -877,7 +873,7 @@
 
 <div id="page-yota" class="page yota-page">
     <div class="card">
-        <div class="page-title-strip yota-title-strip">YOTA</div>
+        <div class="page-heading-with-theme"><div class="page-title-strip yota-title-strip">YOTA</div><div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div></div>
         <h2 id="yotaHeading">Выберите абонемент</h2>
         <div class="yota-plan-grid">
             <button class="yota-plan-btn" onclick="selectYotaPlan(this, 3)">
@@ -968,13 +964,13 @@
 const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
-    const btn = document.getElementById('themeToggle');
-    const icon = document.getElementById('themeToggleIcon');
-    if (btn) {
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
         btn.setAttribute('aria-pressed', String(isDark));
         btn.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить ночную тему');
-    }
-    if (icon) icon.textContent = isDark ? '☾' : '☀';
+    });
+    document.querySelectorAll('.theme-toggle-thumb').forEach(icon => {
+        icon.textContent = isDark ? '☾' : '☀';
+    });
     try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     if (window.Telegram && window.Telegram.WebApp) {
         const color = isDark ? '#0b1220' : '#f1f5f9';
@@ -1184,7 +1180,7 @@ function toggleMsCount(mode) {
 }
 
 function buildAbonementHtml(fee, mode, refBaseFee) {
-    if (!fee || fee <= 0) return 'Введите сумму выше для расчета';
+    if (fee == null || Number.isNaN(fee) || fee < 0) return 'Введите сумму выше для расчета';
 
     const opts = getOptionsState(mode);
     const msSimOnce = opts.msOn ? opts.msCount * 100 : 0;
@@ -1221,10 +1217,6 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         ${promoLine}
         <button class="banner-trigger-btn red-btn" onclick="openBanner('${mode}', 0, ${fee})">Показать баннер (без абонемента)</button></div>`;
 
-    if (fee < 400) {
-        return html + `<div class="warn-min">⚠️ Минимальная цена клона и абонемента — 400 ₽/мес.</div>`;
-    }
-
     // На странице клонирования: если указан исходный тариф клиента, сравниваем с ним.
     // Если поле пустое — показываем выгоду именно от скидки абонемента (10/15/20%).
     const hasReferenceTariff = mode === 'clone' && refBaseFee > 0;
@@ -1239,7 +1231,7 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         { m: 12, d: 0.80, lbl: '12 месяцев (-20%)' }
     ];
     plans.forEach(p => {
-        const mPrice = roundMega(fee * p.d);
+        const mPrice = fee * p.d;
         const monthlyAb = mPrice + opts.msMonthly;
         const total = calcAbonementTotal(fee, p.m, p.d, opts.msMonthly);
         const save = (mode === 'clone' && !hasReferenceTariff)
@@ -1276,7 +1268,24 @@ function calcManual() {
 }
 
 function selectMoscowTariff(btn, name, price) {
+    const wasSelected = btn.classList.contains('selected');
     document.querySelectorAll('.tariff-btn').forEach(b => b.classList.remove('selected'));
+    if (wasSelected) {
+        mskTariff = null;
+        document.getElementById('selectedTariffTitle').textContent = 'Расчет по тарифу';
+        document.getElementById('tariffMsCheck').checked = false;
+        document.getElementById('tariffMsBox').style.display = 'none';
+        document.getElementById('tariffMsCountRow').style.display = 'none';
+        document.getElementById('tariffInetCheck').checked = false;
+        document.getElementById('tariffInetBox').style.display = 'none';
+        document.getElementById('tariffInetPanel').style.display = 'none';
+        mskInetSpeed = 100;
+        document.getElementById('mskSpd100').classList.add('active');
+        document.getElementById('mskSpd500').classList.remove('active');
+        document.getElementById('tariffMsCount').value = '1';
+        document.getElementById('outputTariff').innerHTML = 'Нажмите на любой тариф выше';
+        return;
+    }
     btn.classList.add('selected');
     mskTariff = { name, price, ...moscowTariffsData[name] };
     document.getElementById('selectedTariffTitle').textContent = 'Тариф «' + name + '»';
@@ -1322,7 +1331,12 @@ function recalcMsk() {
 }
 
 function selectYotaPlan(btn, planKey) {
+    const wasSelected = btn.classList.contains('selected');
     document.querySelectorAll('.yota-plan-btn').forEach(b => b.classList.remove('selected'));
+    if (wasSelected) {
+        closeBanner();
+        return;
+    }
     btn.classList.add('selected');
     openYotaBanner(planKey);
 }
@@ -1449,7 +1463,7 @@ function openBanner(mode, months, fee) {
         bSave.style.display = 'none';
     } else {
         const discMap = { 3: 0.90, 6: 0.85, 12: 0.80 };
-        const mPrice = roundMega(fee * discMap[months]);
+        const mPrice = fee * discMap[months];
         const monthlyAb = mPrice + opts.msMonthly;
         const total = calcAbonementTotal(fee, months, discMap[months], opts.msMonthly);
         const save = (mode === 'clone' && !(parseFloat(document.getElementById('baseFee').value) > 0))
@@ -1479,7 +1493,7 @@ function openBanner(mode, months, fee) {
 function closeBanner() {
     document.getElementById('clientBanner').classList.remove('open', 'yota-banner-theme', 'green-banner-theme');
     if (tg) {
-        if (tg.setHeaderColor) tg.setHeaderColor('#f1f5f9');
+        if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
         if (tg.BackButton) tg.BackButton.hide();
     }
 }
