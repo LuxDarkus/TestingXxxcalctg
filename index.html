@@ -425,23 +425,27 @@
         .banner-overlay.open { display: flex; }
         .banner-close-stealth {
             position: absolute;
-            top: calc(env(safe-area-inset-top, 0px) + 16px);
-            right: max(18px, env(safe-area-inset-right, 0px));
-            background: rgba(255, 255, 255, 0.14);
-            color: rgba(255, 255, 255, 0.65);
+            top: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.12);
+            color: #64748b;
             border: none;
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            font-size: 16px;
+            font-size: 20px;
             cursor: pointer;
-            z-index: 10000;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            touch-action: manipulation;
         }
         .banner-card {
+            position: relative;
             background: #ffffff;
             color: #0f172a;
             border-radius: 24px;
-            padding: 24px 18px;
+            padding: 58px 18px 24px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
             margin: auto 0;
             text-align: center;
@@ -725,7 +729,7 @@
 
     <div class="card">
         <h2>Калькулятор абонементов</h2>
-        <input type="number" id="fee" placeholder="Цена тарифа / абон. плата (₽)" oninput="onManualFeeInput()">
+        <input type="number" id="fee" min="400" step="1" placeholder="Цена тарифа / абон. плата (₽, минимум 400)" oninput="onManualFeeInput()">
         <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
     </div>
 
@@ -897,9 +901,10 @@
             <summary>Список изменений</summary>
             <div class="yota-changelog-content">
                 <div class="yota-changelog-version">Версия 2.2</div>
+                <p>• Восстановлено обязательное правило Клона: минимальная абонентская плата — 400 ₽/мес. Ручной ввод ниже минимума автоматически ограничивается; пустое поле не заполняется стартовой ценой.</p>
+                <p>• Кнопка закрытия клиентского баннера перенесена безопасную область чтобы не перекрываться интерфейсом Telegram и смартфона.</p>
                 <p>• Повторное нажатие на выбранный тариф МегаФона или Yota снимает выбор и возвращает экран в исходное состояние.</p>
                 <p>• Исправлено отображение ежемесячной цены абонементов Клона: для тарифа 400 ₽ цена составляет 360 ₽/мес за 3 месяца, 340 ₽/мес за 6 месяцев и 320 ₽/мес за 12 месяцев.</p>
-                <p>• Перемещена кнопка закрытия клиентского баннера внутрь рабочей области.</p>
                 <p>• Переключатель темы размещён рядом с заголовком страницы; заголовок адаптирован по ширине.</p>
                 <div class="changelog-version">Версия 2.1.10</div>
                 <p>• Переключатель темы заменён на компактный переключатель</p>
@@ -933,8 +938,8 @@
 <div class="app-version-footer">Версия 2.2 • Актуально на 10.12.2026</div>
 
 <div id="clientBanner" class="banner-overlay">
-    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
     <div class="banner-card">
+        <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
         <div class="b-subtitle" id="bSubtitle" style="display: none;"></div>
         <h1 class="b-title" id="bTitle">Персональное предложение</h1>
 
@@ -1267,8 +1272,17 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
 }
 
 function calcManual() {
-    const fee = parseFloat(document.getElementById('fee').value);
+    const feeInput = document.getElementById('fee');
+    let fee = parseFloat(feeInput.value);
     const baseFee = parseFloat(document.getElementById('baseFee').value) || 0;
+
+    // Mandatory clone rule: monthly fee cannot be lower than 400 ₽.
+    // Leave an empty field empty; clamp any entered numeric value below the floor.
+    if (Number.isFinite(fee) && fee < 400) {
+        fee = 400;
+        feeInput.value = '400';
+    }
+
     document.getElementById('outputClone').innerHTML = buildAbonementHtml(fee, 'clone', baseFee);
 }
 
@@ -1504,7 +1518,7 @@ function closeBanner() {
 }
 // Функция для актуального цвета шапки с учетом текущей темы
 function getThemeHeaderColor() {
-    // Проверяем, включена ли темная тема (обычно класс dark-theme или dark на body)
+    // Проверяем, включена ли темная тема (обычно класс dark-theme или dark н�� body)
     const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
     return isDark ? '#0f172a' : '#f1f5f9';
 }
