@@ -7,8 +7,11 @@
     <script src="https://telegram.org/js/telegram-web-app.js">
 </script>
     <link rel="stylesheet" href="css/style.css">
-</head>
+<style>
+.visual-admin-editor{display:grid;gap:10px;margin:12px 0}.visual-admin-card{border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:rgba(148,163,184,.08)}.visual-admin-card h4{margin:4px 0 10px;font-size:15px}.visual-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.visual-admin-grid label{display:grid;gap:4px;font-size:12px;font-weight:600}.visual-admin-grid input,.visual-admin-grid select{width:100%;min-width:0;padding:8px;border:1px solid #94a3b8;border-radius:8px;background:var(--card-bg,#fff);color:inherit}.visual-admin-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.visual-admin-actions button{font-size:12px;padding:7px 9px}.admin-announcement{padding:12px;margin:8px 0;border-radius:12px;background:#e0f2fe;color:#0c4a6e}
+</style></head>
 <body>
+<div id="employeeAnnouncements" style="max-width:640px;margin:8px auto;padding:0 10px"></div>
 <div class="theme-toggle-row">
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()">
         <span class="theme-toggle-track"><span class="theme-toggle-thumb" id="themeToggleIcon" aria-hidden="true">☀</span></span>
@@ -226,12 +229,12 @@
     <button type="button" onclick="exportAdminBackup()">Скачать резервную копию JSON</button><button type="button" onclick="exportMaintenanceJson()">Скачать maintenance.json для публикации</button>
     <label>Восстановить из JSON <input type="file" id="adminImportFile" accept="application/json,.json" onchange="importAdminBackup(event)"></label>
     <hr><h3>Тарифные данные (локальный редактор)</h3><p>Правки здесь действуют в текущем браузере; после экспорта нужно опубликовать data/tariffs.json в тестовой ветке.</p>
-    <textarea id="adminTariffsJson" rows="12" spellcheck="false"></textarea>
-    <button type="button" onclick="applyTariffJson()">Применить тарифы локально</button><button type="button" onclick="exportTariffsJson()">Скачать tariffs.json</button><button type="button" onclick="exportPricesJson()">Скачать prices.json</button>
-    <hr><h3>Скидки</h3><textarea id="adminDiscountsJson" rows="8" spellcheck="false"></textarea><button type="button" onclick="applyConfigJson('discounts')">Применить скидки локально</button><button type="button" onclick="exportConfigJson('discounts')">Скачать discounts.json</button>
-    <hr><h3>Правила МегаСемьи</h3><textarea id="adminFamilyJson" rows="8" spellcheck="false"></textarea><button type="button" onclick="applyConfigJson('family')">Применить правила локально</button><button type="button" onclick="exportConfigJson('family')">Скачать family.json</button>
-    <hr><h3>Правила расчётов</h3><textarea id="adminCalculationsJson" rows="8" spellcheck="false"></textarea><button type="button" onclick="applyConfigJson('calculations')">Применить расчётные параметры</button><button type="button" onclick="exportConfigJson('calculations')">Скачать calculations.json</button>
-    <hr><h3>Объявления (заготовка)</h3><textarea id="adminAnnouncementsJson" rows="6" spellcheck="false"></textarea><button type="button" onclick="applyConfigJson('announcements')">Сохранить локально</button><button type="button" onclick="exportConfigJson('announcements')">Скачать announcements.json</button>
+    <div id="tariffVisualEditor" class="visual-admin-editor"></div>
+    <button type="button" onclick="applyVisualTariffs()">Применить тарифы локально</button><button type="button" onclick="addTariff('megafon')">＋ Тариф МегаФон</button><button type="button" onclick="addTariff('yota')">＋ Абонемент Yota</button><button type="button" onclick="exportTariffsJson()">Скачать tariffs.json</button><button type="button" onclick="exportPricesJson()">Скачать prices.json</button>
+    <hr><h3>Скидки</h3><div id="discountVisualEditor" class="visual-admin-editor"></div><button type="button" onclick="applyVisualConfig('discounts')">Применить скидки локально</button><button type="button" onclick="exportConfigJson('discounts')">Скачать discounts.json</button>
+    <hr><h3>Правила МегаСемьи</h3><div id="familyVisualEditor" class="visual-admin-editor"></div><button type="button" onclick="applyVisualConfig('family')">Применить правила локально</button><button type="button" onclick="exportConfigJson('family')">Скачать family.json</button>
+    <hr><h3>Настройки Клона (отдельно от тарифов операторов)</h3><div id="cloneVisualEditor" class="visual-admin-editor"></div><button type="button" onclick="applyCloneVisualSettings()">Применить настройки Клона</button><button type="button" onclick="exportCloneSettings()">Скачать clone-settings.json</button><hr><h3>Дополнительные правила расчётов</h3><textarea id="adminCalculationsJson" rows="8" spellcheck="false"></textarea><button type="button" onclick="applyConfigJson('calculations')">Применить расчётные параметры</button><button type="button" onclick="exportConfigJson('calculations')">Скачать calculations.json</button>
+    <hr><h3>Объявления</h3><div id="announcementVisualEditor" class="visual-admin-editor"></div><button type="button" onclick="addAnnouncement()">＋ Добавить объявление</button><button type="button" onclick="applyVisualConfig('announcements')">Сохранить и показать</button><div id="announcementPreview"></div><button type="button" onclick="exportConfigJson('announcements')">Скачать announcements.json</button>
   </div>
 </section>
 

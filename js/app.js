@@ -49,6 +49,7 @@ if (tg) {
 let moscowTariffsData = {};
 let yotaAbonementPlans = {};
 let calculationRules = {};
+let cloneSettings = {discountMultiplier:0.8,minimumPrice:400,maxParticipants:5};
 let familyRules = {};
 let discountRules = {};
 Promise.all([fetch('data/tariffs.json').then(r => { if (!r.ok) throw new Error('tariffs.json'); return r.json(); }), fetch('data/prices.json').then(r => { if (!r.ok) throw new Error('prices.json'); return r.json(); })]).then(([data, prices]) => {
@@ -57,10 +58,9 @@ Promise.all([fetch('data/tariffs.json').then(r => { if (!r.ok) throw new Error('
     renderMegafonTariffs();
     renderYotaPlans();
 }).catch(err => console.error('Не удалось загрузить тарифные данные/цены', err));
-Promise.all([fetch('data/calculations.json').then(r=>r.json()),fetch('data/family.json').then(r=>r.json()),fetch('data/discounts.json').then(r=>r.json())]).then(([calc,family,discounts])=>{
-    calculationRules=calc;familyRules=family;discountRules=discounts;
-    const ab=discounts.abonements||{};calculationRules.abonementDiscountMultiplier=Object.fromEntries(Object.entries(ab).map(([k,v])=>[k,1-(Number(v.discountPercent)||0)/100]));
-    if(discounts.clone){calculationRules.clone={discountMultiplier:1-(Number(discounts.clone.discountPercent)||0)/100,minimumPrice:Number(discounts.clone.minimumMonthlyPrice)||400};}
+Promise.all([fetch('data/calculations.json').then(r=>r.json()),fetch('data/family.json').then(r=>r.json()),fetch('data/discounts.json').then(r=>r.json()),fetch('data/clone.json').then(r=>r.json()).catch(()=>({discountMultiplier:.8,minimumPrice:400,maxParticipants:5}))]).then(([calc,family,discounts,clone])=>{
+    calculationRules=calc;cloneSettings=clone;calculationRules.clone=cloneSettings;familyRules=family;discountRules=discounts;
+    const ab=discounts.abonements||{};calculationRules.abonementDiscountMultiplier=Object.fromEntries(Object.entries(ab).map(([k,v])=>[k,v.enabled===false?1:1-(Number(v.discountPercent)||0)/100]));
 }).catch(err => console.error('Не удалось загрузить правила расчёта', err));
 
 let cloneInetSpeed = 100;
@@ -106,6 +106,8 @@ function enforceLimit(inp, maxVal, msg) {
 function switchTab(tab) {
     const locked = (typeof getMaintenanceKeys === 'function') ? getMaintenanceKeys(maintenanceSettings?.scope) : [];
     if (locked.includes(tab) && !(typeof isAdminUser === 'function' && isAdminUser())) {
+        const fallback=(typeof getAvailableTab==='function')?getAvailableTab(locked):null;
+        if(fallback){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+fallback));document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.id==='nav-'+fallback));}
         if (typeof showMaintenanceNotice === 'function') showMaintenanceNotice(tab);
         return;
     }
@@ -169,30 +171,31 @@ function calcClone() {
     const base = parseFloat(document.getElementById('baseFee').value);
     const out = document.getElementById('cloneOutput');
     if (!base || base <= 0) {
-        out.innerHTML = 'Введите исходную цену для расчета клона (-20%)';
+        out.innerHTML = `Введите исходную цену для расчета клона (-${Math.round((1-(cloneSettings?.discountMultiplier??0.8))*100)}%)`;
         return;
     }
-    const rawDisc = Math.round(base * (calculationRules.clone?.discountMultiplier ?? 0.8));
-    const disc = Math.max(calculationRules.clone?.minimumPrice ?? 400, rawDisc);
+    const cloneMultiplier=Number(cloneSettings?.discountMultiplier??0.8);const cloneMinimum=Number(cloneSettings?.minimumPrice??400);const cloneDiscountPercent=Math.round((1-cloneMultiplier)*100);
+    const rawDisc = Math.round(base * cloneMultiplier);
+    const disc = Math.max(cloneMinimum, rawDisc);
     const save = Math.max(0, Math.round(base - disc));
     document.getElementById('fee').value = disc;
 
-    let minNote = rawDisc < 400 ? `<div style="font-size:12px; color:#64748b; margin-top:4px;">Минимальная цена клона: 400 ₽/мес</div>` : '';
-    out.innerHTML = `<div class="res-main-line"><span>Цена Клона (-20%):</span><span class="clone-price">${disc} ₽/мес</span></div>
+    let minNote = rawDisc < cloneMinimum ? `<div style="font-size:12px; color:#64748b; margin-top:4px;">Минимальная цена клона: ${cloneMinimum} ₽/мес</div>` : '';
+    out.innerHTML = `<div class="res-main-line"><span>Цена Клона (-${cloneDiscountPercent}%):</span><span class="clone-price">${disc} ₽/мес</span></div>
         <span class="save-badge">Выгода на связи: ${save} ₽/мес</span>${minNote}`;
     calcManual();
 }
 
 function onManualFeeInput() {
     document.getElementById('baseFee').value = '';
-    document.getElementById('cloneOutput').innerHTML = 'Введите исходную цену для расчета клона (-20%)';
+    document.getElementById('cloneOutput').innerHTML = `Введите исходную цену для расчета клона (-${Math.round((1-(cloneSettings?.discountMultiplier??0.8))*100)}%)`;
     calcManual();
 }
 
 function getOptionsState(mode) {
     if (mode === 'clone') {
         const msOn = document.getElementById('cloneMsCheck').checked;
-        const msCount = msOn ? Math.min(familyRules.megafonFamily?.maxParticipants ?? 5, Math.max(1, parseInt(document.getElementById('cloneMsCount').value, 10) || 1)) : 0;
+        const msCount = msOn ? Math.min(Number(cloneSettings?.maxParticipants)||familyRules.megafonFamily?.maxParticipants||5, Math.max(1, parseInt(document.getElementById('cloneMsCount').value, 10) || 1)) : 0;
         const paidMsCount = msCount;
         const inetOn = document.getElementById('cloneInetCheck').checked;
         const inetPrice = inetOn ? (cloneInetSpeed === 100 ? 490 : 590) : 0;
@@ -206,7 +209,8 @@ function getOptionsState(mode) {
         };
     } else {
         const msOn = document.getElementById('tariffMsCheck').checked;
-        const msCount = msOn ? Math.min(familyRules.megafonFamily?.maxParticipants ?? 5, Math.max(1, parseInt(document.getElementById('tariffMsCount').value, 10) || 1)) : 0;
+        const msAllowed = mskTariff?.allowMegaFamily !== false;
+        const msCount = msOn && msAllowed ? Math.min(Number(mskTariff?.msMaxCount)||familyRules.megafonFamily?.maxParticipants||5, Math.max(1, parseInt(document.getElementById('tariffMsCount').value, 10) || 1)) : 0;
         const msFreeCount = mskTariff ? (familyRules.megafonFamily?.freeParticipantsByTariff?.[mskTariff.name] ?? mskTariff.msFreeCount ?? 0) : 0;
         const paidMsCount = Math.max(0, msCount - msFreeCount);
         const inetOn = document.getElementById('tariffInetCheck').checked;
@@ -267,8 +271,9 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         ${promoLine}
         <button class="banner-trigger-btn red-btn" onclick="openBanner('${mode}', 0, ${fee})">Показать баннер (без абонемента)</button></div>`;
 
-    if (fee < 400) {
-        return html + `<div class="warn-min">⚠️ Минимальная цена клона и абонемента — 400 ₽/мес.</div>`;
+    const minimumAbPrice=mode==='clone'?Number(cloneSettings?.minimumPrice??400):400;
+    if (fee < minimumAbPrice) {
+        return html + `<div class="warn-min">⚠️ Минимальная цена ${mode==='clone'?'клона и абонемента':'абонемента'} — ${minimumAbPrice} ₽/мес.</div>`;
     }
 
     // На странице клонирования: если указан исходный тариф клиента, сравниваем с ним.
@@ -279,11 +284,8 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         : ((refBaseFee && refBaseFee > fee) ? refBaseFee : fee);
 
     html += `<div class="ab-section-title">Абонементы со скидкой</div>`;
-    const plans = [
-        { m: 3, d: 0.90, lbl: '3 месяца (-10%)' },
-        { m: 6, d: 0.85, lbl: '6 месяцев (-15%)' },
-        { m: 12, d: 0.80, lbl: '12 месяцев (-20%)' }
-    ];
+    const discMapForPlans=calculationRules.abonementDiscountMultiplier||{3:.90,6:.85,12:.80};
+    const plans=[3,6,12].filter(m=>discountRules?.abonements?.[String(m)]?.enabled!==false).map(m=>{const d=Number(discMapForPlans[m]??1);return {m,d,lbl:`${m} месяцев (-${Math.round((1-d)*100)}%)`};});
     plans.forEach(p => {
         const mPrice = roundMega(fee * p.d);
         const monthlyAb = mPrice + opts.msMonthly;
@@ -349,6 +351,7 @@ function renderYotaPlans() {
 }
 function escapeTariffText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
+function updateParticipantOptions(id,max){const select=document.getElementById(id);if(!select)return;const current=Number(select.value)||1;select.innerHTML=Array.from({length:Math.max(1,Math.min(20,Number(max)||5))},(_,i)=>`<option value="${i+1}">${i+1} ${i===0?'участник':'участника'}</option>`).join('');select.value=String(Math.min(current,Number(max)||5));}
 function selectMoscowTariff(btn, name, price) {
     document.querySelectorAll('.tariff-btn').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
@@ -357,7 +360,9 @@ function selectMoscowTariff(btn, name, price) {
 
     const msBox = document.getElementById('tariffMsBox');
     const msSub = document.getElementById('tariffMsSub');
-    const canMs = (Number(mskTariff.msCost) > 0 || Number(mskTariff.msFreeCount) > 0);
+    const tariffMaxParticipants=Math.max(1,Number(mskTariff.msMaxCount)||Number(familyRules.megafonFamily?.maxParticipants)||5);
+    updateParticipantOptions('tariffMsCount',tariffMaxParticipants);
+    const canMs = mskTariff.allowMegaFamily !== false && (Number(mskTariff.msCost) > 0 || Number(mskTariff.msFreeCount) > 0 || Number(familyRules.megafonFamily?.freeParticipantsByTariff?.[name]) > 0);
     msBox.style.display = canMs ? 'flex' : 'none';
     if (!canMs) {
         document.getElementById('tariffMsCheck').checked = false;
@@ -398,7 +403,9 @@ function recalcMsk() {
     document.getElementById('outputTariff').innerHTML = buildAbonementHtml(mskTariff.price, 'msk', mskTariff.price);
 }
 
+let selectedYotaPlanKey=null;
 function selectYotaPlan(btn, planKey) {
+    selectedYotaPlanKey=planKey;
     document.querySelectorAll('.yota-plan-btn').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
     openYotaBanner(planKey);
@@ -439,7 +446,9 @@ function openYotaBanner(planKey) {
     }
 }
 
+let activeBannerContext=null;
 function openBanner(mode, months, fee) {
+    activeBannerContext={mode,months,fee};
     document.getElementById('clientBanner').classList.remove('yota-banner-theme');
     document.getElementById('clientBanner').classList.add('green-banner-theme');
     const bSub = document.getElementById('bSubtitle');
@@ -589,3 +598,5 @@ if (tg) {
     if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
     if (tg.setBackgroundColor) tg.setBackgroundColor(getThemeHeaderColor());
 }
+
+function refreshActiveCustomerBanner(){const banner=document.getElementById('clientBanner');if(!banner?.classList.contains('open'))return;if(banner.classList.contains('yota-banner-theme')&&selectedYotaPlanKey!==null){openYotaBanner(selectedYotaPlanKey);return;}if(activeBannerContext){let {mode,months,fee}=activeBannerContext;if(mode==='msk'&&mskTariff)fee=Number(mskTariff.price)||fee;if(mode==='clone'&&document.getElementById('fee')?.value)fee=Number(document.getElementById('fee').value)||fee;openBanner(mode,months,fee);}}

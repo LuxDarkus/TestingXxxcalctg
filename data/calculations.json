@@ -1,8 +1,4 @@
 {
-  "clone": {
-    "discountMultiplier": 0.8,
-    "minimumPrice": 400
-  },
   "abonementDiscountMultiplier": {
     "3": 0.9,
     "6": 0.85,
