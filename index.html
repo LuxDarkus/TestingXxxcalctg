@@ -713,56 +713,6 @@
         body.dark-theme .theme-toggle { box-shadow:0 2px 8px rgba(0,0,0,.3); }
         @media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle-thumb { transition:none !important; } }
 
-
-        /* Тестовый конструктор Yota */
-        .yota-region-note { text-align:center; color:#64748b; font-size:12px; margin:-5px 0 18px; }
-        .yota-constructor-test-note { text-align:center; color:#94a3b8; font-size:10px; margin:-10px 0 14px; }
-        .yota-slider-group { margin:16px 0 20px; }
-        .yota-slider-head { display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:700; color:#172033; }
-        .yota-value-wrap { display:flex; align-items:center; gap:6px; color:#64748b; font-size:12px; }
-        .yota-value-wrap input { width:86px !important; margin:0 !important; padding:8px !important; text-align:center; font-weight:800; color:#009de8; }
-        .yota-range { width:100%; margin:12px 0 2px; accent-color:#009de8; cursor:pointer; }
-        .yota-range-limits { display:flex; justify-content:space-between; color:#94a3b8; font-size:11px; }
-        .yota-option-section { border-top:1px solid #e2e8f0; padding-top:13px; margin-top:14px; }
-        .yota-section-label { color:#009de8; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.35px; margin-bottom:7px; }
-        .yota-option { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 2px; border-bottom:1px solid #edf2f7; cursor:pointer; }
-        .yota-option:last-child { border-bottom:0; }
-        .yota-option span:first-child { display:flex; flex-direction:column; gap:3px; }
-        .yota-option b { font-size:13px; color:#1e293b; }
-        .yota-option small { color:#64748b; font-size:11px; line-height:1.35; }
-        .yota-option-right { display:flex; align-items:center; gap:9px; white-space:nowrap; }
-        .yota-option-right b { color:#009de8; font-size:13px; }
-        .yota-option input { width:19px; height:19px; accent-color:#009de8; margin:0; }
-        .yota-unlim-hint { padding:7px 10px; background:#f1f5f9; border-radius:8px; color:#64748b; font-size:11px; margin:2px 0 6px; }
-        .yota-unlim-hint[hidden] { display:none; }
-        .yota-option.is-unavailable { opacity:.42; }
-        .yota-total-panel { display:none; position:fixed; z-index:1200; right:18px; top:50%; transform:translateY(-50%); width:205px; margin:0; padding:12px 13px; border-radius:13px; background:#eaf7ff; border:1px solid #b9e5fb; box-shadow:0 8px 28px rgba(15,35,55,.18); text-align:center; }
-        .yota-total-panel.is-visible { display:block; }
-        .yota-total-panel .yota-total-caption { font-size:10px; }
-        .yota-total-panel .yota-total-specs { font-size:12px; margin:5px 0; }
-        .yota-total-panel .yota-total-price { font-size:25px; line-height:1.15; }
-        .yota-total-panel .yota-total-breakdown { font-size:10px; margin-top:5px; }
-        .yota-total-panel .banner-trigger-btn { width:100%; margin-top:9px; padding:8px 7px; font-size:11px; }
-        @media (max-width:700px) {
-            .yota-total-panel { top:auto; bottom:82px; right:10px; transform:none; width:176px; padding:9px 10px; }
-            .yota-total-panel .yota-total-price { font-size:22px; }
-            .yota-total-panel .yota-total-breakdown { display:none; }
-        }
-        .yota-total-caption { color:#007db8; text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:.5px; }
-        .yota-total-specs { color:#334155; font-size:14px; font-weight:700; margin:7px 0; }
-        .yota-total-price { color:#007db8; font-size:30px; font-weight:900; }
-        .yota-total-price small { font-size:12px; font-weight:600; }
-        .yota-total-breakdown { color:#526477; font-size:11px; line-height:1.5; margin-top:7px; }
-        .yota-price-disclaimer { color:#8492a6; font-size:10px; line-height:1.45; margin:12px 2px 0; }
-        body.dark-theme .yota-region-note, body.dark-theme .yota-option small,
-        body.dark-theme .yota-range-limits, body.dark-theme .yota-price-disclaimer { color:#aebbd0 !important; }
-        body.dark-theme .yota-slider-head, body.dark-theme .yota-option b { color:#e5edf7 !important; }
-        body.dark-theme .yota-option-section, body.dark-theme .yota-option { border-color:#34445b !important; }
-        body.dark-theme .yota-unlim-hint { background:#1e2b3e; color:#b8c6d9; }
-        body.dark-theme .yota-total-panel { background:#17334a; border-color:#345b78; }
-        body.dark-theme .yota-total-specs, body.dark-theme .yota-total-breakdown { color:#c8d8e8; }
-        body.dark-theme .yota-total-price, body.dark-theme .yota-total-caption { color:#7dd3fc; }
-
     </style>
 </head>
 <body>
@@ -947,61 +897,10 @@
                 <div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
             </button>
         </div>
-    </div>
-
-    <div class="card yota-constructor-card">
-        <h2>Конструктор тарифа Yota</h2>
-        <div class="yota-constructor-test-note">Конструктор работает в тестовом режиме</div>
-        <div class="yota-region-note">Регион расчёта: <b>Москва и Московская область</b></div>
-        <div class="yota-slider-group">
-            <div class="yota-slider-head"><label for="yotaMinutesRange">Минуты</label><div class="yota-value-wrap"><input id="yotaMinutes" type="number" min="0" max="2000" step="50" value="0" oninput="syncYotaValue('minutes',this.value)" onblur="normalizeYotaInput('minutes')"><span>мин</span></div></div>
-            <input id="yotaMinutesRange" class="yota-range" type="range" min="0" max="2000" step="50" value="0" oninput="syncYotaRange('minutes',this.value)">
-            <div class="yota-range-limits"><span>0</span><span>2000</span></div>
-        </div>
-        <div class="yota-slider-group">
-            <div class="yota-slider-head"><label for="yotaGbRange">Интернет</label><div class="yota-value-wrap"><input id="yotaGb" type="number" min="1" max="100" step="1" value="1" oninput="syncYotaValue('gb',this.value)" onblur="normalizeYotaInput('gb')"><span>ГБ</span></div></div>
-            <input id="yotaGbRange" class="yota-range" type="range" min="1" max="100" step="1" value="1" oninput="syncYotaRange('gb',this.value)">
-            <div class="yota-range-limits"><span>1</span><span>100</span></div>
-        </div>
-
-        <div class="yota-option-section">
-            <div class="yota-section-label">Дополнительные опции</div>
-            <label class="yota-option" id="yotaUnlimOption">
-                <span><b>Безлимитный интернет</b><small id="yotaUnlimDescription">Цена зависит от минут и пакета 50 ГБ</small></span>
-                <span class="yota-option-right"><b id="yotaUnlimPrice">— ₽</b><input type="checkbox" id="yotaUnlim" onchange="updateYotaConstructor()"></span>
-            </label>
-            <div class="yota-unlim-hint" id="yotaUnlimHint">Опция «Безлимитный интернет» доступна при пакете от 50 ГБ. Сейчас выбрано меньше необходимого объёма.</div>
-            <label class="yota-option"><span><b>Безлимитные SMS</b><small>Без ограничений на отправку SMS • 100 ₽ за 30 дней</small></span><span class="yota-option-right"><b>100 ₽</b><input type="checkbox" id="yotaSms" onchange="updateYotaConstructor()"></span></label>
-        </div>
-
-        <div class="yota-option-section">
-            <div class="yota-section-label">Yota-выгоды</div>
-            <label class="yota-option"><span><b>Перенос остатков</b><small>Сохранение неиспользованных пакетов</small></span><span class="yota-option-right"><b>0 ₽</b><input type="checkbox" id="yotaRollover" onchange="updateYotaConstructor()"></span></label>
-            <label class="yota-option"><span><b>Мессенджеры</b><small>Telegram, WhatsApp, MAX, Viber, imo и WeChat</small></span><span class="yota-option-right"><b>0 ₽</b><input type="checkbox" id="yotaMessengers" onchange="updateYotaConstructor()"></span></label>
-            <label class="yota-option"><span><b>Топ безлимитов</b><small>VK, VK Видео, YouTube, TikTok и RUTUBE</small></span><span class="yota-option-right"><b>80 ₽</b><input type="checkbox" id="yotaTopUnlimited" onchange="updateYotaConstructor()"></span></label>
-        </div>
-
-        <div class="yota-option-section">
-            <div class="yota-section-label">Больше возможностей</div>
-            <label class="yota-option"><span><b>Онлайн-кинотеатр START</b><small>Дополнительная подписка</small></span><span class="yota-option-right"><b>49 ₽</b><input type="checkbox" id="yotaStart" onchange="updateYotaConstructor()"></span></label>
-        </div>
-
-        <div class="yota-total-panel">
-            <div class="yota-total-caption">Собранный тариф</div>
-            <div class="yota-total-specs" id="yotaSummary">0 минут • 1 ГБ</div>
-            <div class="yota-total-price" id="yotaTotal">290 ₽ <small>/ 30 дней*</small></div>
-            <div class="yota-total-breakdown" id="yotaBreakdown"></div>
-            <button type="button" class="banner-trigger-btn" onclick="openYotaConstructorBanner()">Показать клиентский баннер</button>
-        </div>
-        
-    </div>
-
-
         <details class="yota-changelog">
             <summary>Список изменений</summary>
             <div class="yota-changelog-content">
                 <div class="yota-changelog-version">Версия 2.1.10</div>
-                <p>• Добавлен конструктор тарифа Yota.</p>
                 <p>• Переключатель темы заменён на компактный переключатель</p>
                 <p>• Переключатель размещён над содержимым страницы: он больше не закреплён поверх экрана и не перекрывает элементы при прокрутке.</p>
                 <div class="changelog-version">Версия 2.1.9</div>
@@ -1013,6 +912,7 @@
                 <p>• Разовая стоимость SIM и доплата за участников не участвуют в расчёте скидки и выгоды по абонементу.</p>
             </div>
         </details>
+    </div>
 </div>
 
 <nav class="bottom-nav" aria-label="Основная навигация">
@@ -1090,7 +990,7 @@ function toggleTheme() {
 (function initTheme() {
     let saved = 'light';
     try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (e) {}
-    // Применяем тему через общий обра��отчик, чтобы синхронизировать
+    // Применяем тему через общий обработчик, чтобы синхронизировать
     // не только оформление страницы, но и положение/иконку переключателя.
     applyTheme(saved === 'dark');
 })();
@@ -1421,133 +1321,6 @@ function recalcMsk() {
     document.getElementById('outputTariff').innerHTML = buildAbonementHtml(mskTariff.price, 'msk', mskTariff.price);
 }
 
-
-const YOTA_PRICE_MODEL = { base: 290, firstMinutesRate: 0.75, nextMinutesRate: 225 / 700, minuteCap: 300, gbRate: 1.2244897959 };
-
-// Расчёт базового пакета: первые 100 минут тарифицируются по отдельной ставке,
-// следующие 700 минут доводят стоимость минут до 300 ₽; после 800 минут
-// стоимость минут не растёт. Стоимость ГБ рассчитывается отдельно.
-function yotaMinutesCost(minutes) {
-    const first = Math.min(minutes, 100) * YOTA_PRICE_MODEL.firstMinutesRate;
-    const next = Math.max(0, Math.min(minutes - 100, 700)) * YOTA_PRICE_MODEL.nextMinutesRate;
-    return Math.min(YOTA_PRICE_MODEL.minuteCap, first + next);
-}
-
-// Безлимит доступен при пакете от 50 ГБ.
-// Цена зависит от количества минут в конструкторе.
-function yotaUnlimPrice(minutes, gb) {
-    if (gb < 50) return null;
-    if (minutes >= 0 && minutes <= 799) return 250;
-    if (minutes >= 800 && minutes <= 1499) return 150;
-    if (minutes >= 1500) return 0;
-    return null;
-}
-
-function yotaGetPrice() {
-    const minutes = Number(document.getElementById('yotaMinutes').value) || 0;
-    const gb = Number(document.getElementById('yotaGb').value) || 1;
-    const base = YOTA_PRICE_MODEL.base + yotaMinutesCost(minutes) + (gb - 1) * YOTA_PRICE_MODEL.gbRate;
-    const add = (id, price) => document.getElementById(id).checked ? price : 0;
-    const unlimPrice = yotaUnlimPrice(minutes, gb);
-    const unlimFee = unlimPrice !== null && document.getElementById('yotaUnlim').checked ? unlimPrice : 0;
-    const extras = add('yotaSms',100) + unlimFee + add('yotaTopUnlimited',80) + add('yotaStart',49);
-    const total = Math.round(base + extras);
-    return { minutes, gb, base:Math.round(base), extras, unlimPrice, unlimFee, total };
-}
-function syncYotaRange(type, value) {
-    const input = document.getElementById(type === 'minutes' ? 'yotaMinutes' : 'yotaGb');
-    input.value = value; updateYotaConstructor();
-}
-function syncYotaValue(type, value) {
-    const input = document.getElementById(type === 'minutes' ? 'yotaMinutes' : 'yotaGb');
-    const range = document.getElementById(type === 'minutes' ? 'yotaMinutesRange' : 'yotaGbRange');
-    // Не подставляем минимум во время редактирования: пользователь может стереть число целиком.
-    if (value === '') return;
-    const max = type === 'minutes' ? 2000 : 100;
-    let n = Number(value);
-    if (!Number.isFinite(n)) return;
-    // Для ГБ разрешаем временно ввести 0; минимум 1 применяется только при потере фокуса.
-    n = Math.max(0, Math.min(max, Math.round(n)));
-    input.value = n; range.value = Math.max(type === 'minutes' ? 0 : 1, n); updateYotaConstructor();
-}
-function normalizeYotaInput(type) {
-    const input = document.getElementById(type === 'minutes' ? 'yotaMinutes' : 'yotaGb');
-    const range = document.getElementById(type === 'minutes' ? 'yotaMinutesRange' : 'yotaGbRange');
-    const min = type === 'minutes' ? 0 : 1, max = type === 'minutes' ? 2000 : 100;
-    let n = input.value === '' ? min : Number(input.value);
-    if (!Number.isFinite(n)) n = min;
-    n = Math.max(min, Math.min(max, Math.round(n)));
-    input.value = n; range.value = n; updateYotaConstructor();
-}
-function updateYotaConstructor(showTotal = true) {
-    if (showTotal) document.querySelector('.yota-total-panel').classList.add('is-visible');
-    const minutes = Number(document.getElementById('yotaMinutes').value) || 0;
-    const gbInput = document.getElementById('yotaGb');
-    const gbRange = document.getElementById('yotaGbRange');
-    const unlim = document.getElementById('yotaUnlim');
-    let gb = Number(gbInput.value) || 1;
-    // При включении безлимита пакет выше 50 ГБ автоматически уменьшаем до 50 ГБ.
-    if (unlim.checked && gb > 50) {
-        gb = 50;
-        gbInput.value = '50';
-        gbRange.value = '50';
-    }
-    const unlimPrice = yotaUnlimPrice(minutes, gb);
-    const eligible = unlimPrice !== null;
-    const unlimBox = document.getElementById('yotaUnlimOption');
-    const unlimPriceLabel = document.getElementById('yotaUnlimPrice');
-    const unlimDescription = document.getElementById('yotaUnlimDescription');
-
-    // Если комбинация минут и интернета не подходит, опция полностью скрывается.
-    unlimBox.style.display = eligible ? 'flex' : 'none';
-    unlim.disabled = !eligible;
-    if (!eligible) unlim.checked = false;
-    unlimBox.classList.toggle('is-unavailable', !eligible);
-    if (eligible) {
-        unlimPriceLabel.textContent = `${unlimPrice} ₽`;
-        unlimDescription.textContent = unlimPrice === 0
-            ? 'Бесплатно при 1500 и более минут и пакете от 50 ГБ'
-            : `Доплата за 30 дней при пакете от 50 ГБ`;
-    }
-
-    const hint = document.getElementById('yotaUnlimHint');
-    hint.hidden = eligible;
-    if (!eligible) {
-        hint.textContent = `Опция «Безлимитный интернет» скрыта: доступна при пакете от 50 ГБ. Сейчас выбрано ${gb} ГБ.`;
-    }
-    const d = yotaGetPrice();
-    const extras = [];
-    if (document.getElementById('yotaSms').checked) extras.push('SMS 100 ₽');
-    if (unlim.checked) extras.push(`Безлимитный интернет ${d.unlimFee} ₽`);
-    if (document.getElementById('yotaTopUnlimited').checked) extras.push('Топ безлимитов 80 ₽');
-    if (document.getElementById('yotaStart').checked) extras.push('START 49 ₽');
-    document.getElementById('yotaSummary').textContent = `${d.minutes} минут • ${d.gb} ГБ${unlim.checked ? ' • Безлимитный интернет' : ''}`;
-    document.getElementById('yotaTotal').innerHTML = `${d.total.toLocaleString('ru-RU')} ₽ <small>/ 30 дней</small>`;
-    document.getElementById('yotaBreakdown').textContent = `Пакеты: ${d.base.toLocaleString('ru-RU')} ₽${extras.length ? ' • Опции: ' + extras.join(', ') : ''}`;
-}
-function openYotaConstructorBanner() {
-    const d = yotaGetPrice();
-    const unlim = document.getElementById('yotaUnlim').checked;
-    const sms = document.getElementById('yotaSms').checked;
-    document.getElementById('bSubtitle').style.display = 'inline-block';
-    document.getElementById('bSubtitle').textContent = 'YOTA • КОНСТРУКТОР';
-    document.getElementById('bTitle').textContent = 'Твой тариф Yota';
-    document.getElementById('bGb').textContent = unlim ? 'Безлимитный' : `${d.gb} ГБ`;
-    document.getElementById('bMin').textContent = String(d.minutes);
-    document.getElementById('bSms').textContent = sms ? 'Безлимитные' : '—';
-    document.getElementById('bSpecsGrid').style.display = 'grid';
-    document.getElementById('bExtra').style.display = 'inline-block';
-    document.getElementById('bExtra').textContent = ['Мессенджеры','Перенос остатков'].filter((v,i)=>document.getElementById(['yotaMessengers','yotaRollover'][i]).checked).join(' • ') || 'Настроенный тариф';
-    document.getElementById('bInetBox').style.display = 'none';
-    document.getElementById('bPriceLabel').style.display = 'block';
-    document.getElementById('bPriceLabel').textContent = 'Стоимость за 30 дней';
-    document.getElementById('bPriceMain').textContent = `${d.total.toLocaleString('ru-RU')} ₽`;
-    document.getElementById('bPriceSub').textContent = `Пакет ${d.base} ₽ + дополнительные опции ${d.extras} ₽`;
-    document.getElementById('bSaveBox').style.display = 'none';
-    const banner = document.getElementById('clientBanner');
-    banner.classList.remove('green-banner-theme'); banner.classList.add('yota-banner-theme','open');
-}
-
 function selectYotaPlan(btn, planKey) {
     document.querySelectorAll('.yota-plan-btn').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
@@ -1710,20 +1483,14 @@ function closeBanner() {
         if (tg.BackButton) tg.BackButton.hide();
     }
 }
+</script>
+const tg = window.Telegram?.WebApp;
 
-document.addEventListener('DOMContentLoaded', () => updateYotaConstructor(false));
-// Функция для актуального цвета шапки с учетом текущей темы
-function getThemeHeaderColor() {
-    // Проверяем, включена ли темная тема (обычно класс dark-theme или dark на body)
-    const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
-    return isDark ? '#0f172a' : '#f1f5f9';
-}
-
-// Настройка отступов и шапки при запуске
 if (tg) {
     tg.ready();
     tg.expand();
 
+    // 1. Автоматический отступ сверху, чтобы панель Telegram не перекрывала кнопку темы
     function updateSafeArea() {
         const top = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
         const bottom = tg.safeAreaInset?.bottom || 0;
@@ -1736,12 +1503,6 @@ if (tg) {
     tg.onEvent('safeAreaChanged', updateSafeArea);
     tg.onEvent('contentSafeAreaChanged', updateSafeArea);
     tg.onEvent('viewportChanged', updateSafeArea);
-
-    // Красим шапку при старте
-    if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
-    if (tg.setBackgroundColor) tg.setBackgroundColor(getThemeHeaderColor());
 }
-
-</script>
 </body>
 </html>
