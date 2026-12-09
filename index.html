@@ -230,7 +230,7 @@
     <label>Восстановить из JSON <input type="file" id="adminImportFile" accept="application/json,.json" onchange="importAdminBackup(event)"></label>
     <hr><h3>Тарифные данные (локальный редактор)</h3><p>Правки здесь действуют в текущем браузере; после экспорта нужно опубликовать data/tariffs.json в тестовой ветке.</p>
     <div id="tariffVisualEditor" class="visual-admin-editor"></div>
-    <button type="button" onclick="applyVisualTariffs()">Применить тарифы локально</button><button type="button" onclick="addTariff('megafon')">＋ Тариф МегаФон</button><button type="button" onclick="addTariff('yota')">＋ Абонемент Yota</button><button type="button" onclick="exportTariffsJson()">Скачать tariffs.json</button><button type="button" onclick="exportPricesJson()">Скачать prices.json</button>
+    <button type="button" onclick="applyVisualTariffs()">Применить тарифы локально</button><button type="button" onclick="addTariff('megafon')">＋ Тариф МегаФон</button><button type="button" onclick="addTariff('yota')">＋ Абонемент Yota</button><button type="button" onclick="exportTariffsJson()">Скачать tariffs.json</button><button type="button" onclick="exportPricesJson()">Скачать prices.json</button><label>Загрузить tariffs.json / prices.json <input type="file" id="adminTariffImport" accept="application/json,.json" multiple onchange="importTariffFiles(event)"></label>
     <hr><h3>Скидки</h3><div id="discountVisualEditor" class="visual-admin-editor"></div><button type="button" onclick="applyVisualConfig('discounts')">Применить скидки локально</button><button type="button" onclick="exportConfigJson('discounts')">Скачать discounts.json</button>
     <hr><h3>Правила МегаСемьи</h3><div id="familyVisualEditor" class="visual-admin-editor"></div><button type="button" onclick="applyVisualConfig('family')">Применить правила локально</button><button type="button" onclick="exportConfigJson('family')">Скачать family.json</button>
     <hr><h3>Настройки Клона (отдельно от тарифов операторов)</h3><div id="cloneVisualEditor" class="visual-admin-editor"></div><button type="button" onclick="applyCloneVisualSettings()">Применить настройки Клона</button><button type="button" onclick="exportCloneSettings()">Скачать clone-settings.json</button><hr><h3>Дополнительные правила расчётов</h3><textarea id="adminCalculationsJson" rows="8" spellcheck="false"></textarea><button type="button" onclick="applyConfigJson('calculations')">Применить расчётные параметры</button><button type="button" onclick="exportConfigJson('calculations')">Скачать calculations.json</button>
@@ -252,7 +252,7 @@
         <span>Yota</span>
     </button>
 </nav>
-<div class="app-version-footer">Версия 2.1.10 • Актуально на 09.12.2026</div>
+<div class="app-version-footer">Версия 2.1.11 • Актуально на 09.12.2026</div>
 
 <div id="clientBanner" class="banner-overlay">
     <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>

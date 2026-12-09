@@ -52,15 +52,16 @@ let calculationRules = {};
 let cloneSettings = {discountMultiplier:0.8,minimumPrice:400,maxParticipants:5};
 let familyRules = {};
 let discountRules = {};
+function readLocalAdminConfig(name,fallback){try{const value=JSON.parse(localStorage.getItem('miniAppConfig_'+name)||'null');return value&&typeof value==='object'?value:fallback;}catch(_){return fallback;}}
 Promise.all([fetch('data/tariffs.json').then(r => { if (!r.ok) throw new Error('tariffs.json'); return r.json(); }), fetch('data/prices.json').then(r => { if (!r.ok) throw new Error('prices.json'); return r.json(); })]).then(([data, prices]) => {
-    moscowTariffsData = Object.fromEntries(Object.entries(data.megafon || {}).map(([k,v]) => [k,{...v,price:prices.megafon?.[k] ?? 0}]));
-    yotaAbonementPlans = Object.fromEntries(Object.entries(data.yota || {}).map(([k,v]) => [k,{...v,price:prices.yotaAbonements?.[k] ?? 0}]));
-    renderMegafonTariffs();
-    renderYotaPlans();
+    const saved=(()=>{try{return JSON.parse(localStorage.getItem('miniAppTariffsOverride')||'null');}catch(_){return null;}})();
+    if(saved&&saved.megafon&&saved.yota){moscowTariffsData=saved.megafon;yotaAbonementPlans=saved.yota;}
+    else{moscowTariffsData=Object.fromEntries(Object.entries(data.megafon||{}).map(([k,v])=>[k,{...v,price:prices.megafon?.[k]??0}]));yotaAbonementPlans=Object.fromEntries(Object.entries(data.yota||{}).map(([k,v])=>[k,{...v,price:prices.yotaAbonements?.[k]??0}]));}
+    renderMegafonTariffs();renderYotaPlans();
 }).catch(err => console.error('Не удалось загрузить тарифные данные/цены', err));
 Promise.all([fetch('data/calculations.json').then(r=>r.json()),fetch('data/family.json').then(r=>r.json()),fetch('data/discounts.json').then(r=>r.json()),fetch('data/clone.json').then(r=>r.json()).catch(()=>({discountMultiplier:.8,minimumPrice:400,maxParticipants:5}))]).then(([calc,family,discounts,clone])=>{
-    calculationRules=calc;cloneSettings=clone;calculationRules.clone=cloneSettings;familyRules=family;discountRules=discounts;
-    const ab=discounts.abonements||{};calculationRules.abonementDiscountMultiplier=Object.fromEntries(Object.entries(ab).map(([k,v])=>[k,v.enabled===false?1:1-(Number(v.discountPercent)||0)/100]));
+    calculationRules=readLocalAdminConfig('calculations',calc);cloneSettings=readLocalAdminConfig('clone',clone);calculationRules.clone=cloneSettings;familyRules=readLocalAdminConfig('family',family);discountRules=readLocalAdminConfig('discounts',discounts);
+    const ab=discountRules.abonements||{};calculationRules.abonementDiscountMultiplier=Object.fromEntries(Object.entries(ab).map(([k,v])=>[k,v.enabled===false?1:1-(Number(v.discountPercent)||0)/100]));
 }).catch(err => console.error('Не удалось загрузить правила расчёта', err));
 
 let cloneInetSpeed = 100;
@@ -346,7 +347,7 @@ function renderYotaPlans() {
         const price=document.createElement('span');price.className='yota-plan-price';price.textContent=`${Number(p.price).toLocaleString('ru-RU')} ₽`;
         top.append(title,price);btn.appendChild(top);
         const specs=document.createElement('div');specs.className='yota-plan-specs';specs.textContent=`${p.minutes} минут • ${p.internet}${p.sms!=='—'?' • '+p.sms+' SMS':''}`;btn.appendChild(specs);
-        btn.addEventListener('click',()=>selectYotaPlan(btn,key==='max'?'max':Number(key)));grid.appendChild(btn);
+        btn.addEventListener('click',()=>selectYotaPlan(btn,String(key)));grid.appendChild(btn);
     });
 }
 function escapeTariffText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
