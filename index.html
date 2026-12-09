@@ -1276,15 +1276,13 @@ function calcManual() {
     let fee = parseFloat(feeInput.value);
     const baseFee = parseFloat(document.getElementById('baseFee').value) || 0;
 
-    // Mandatory clone rule: monthly fee cannot be lower than 400 ₽.
-    // Leave an empty field empty; clamp any entered numeric value below the floor.
     if (Number.isFinite(fee) && fee < 400) {
         fee = 400;
-        feeInput.value = '400';
     }
 
     document.getElementById('outputClone').innerHTML = buildAbonementHtml(fee, 'clone', baseFee);
 }
+
 
 function selectMoscowTariff(btn, name, price) {
     const wasSelected = btn.classList.contains('selected');
@@ -1523,7 +1521,7 @@ function getThemeHeaderColor() {
     return isDark ? '#0f172a' : '#f1f5f9';
 }
 
-// Настройка отступов и шапки при запуске
+// Настройка отступов �� шапки при запуске
 if (tg) {
     tg.ready();
     tg.expand();
