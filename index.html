@@ -1484,13 +1484,18 @@ function closeBanner() {
     }
 }
 </script>
-const tg = window.Telegram?.WebApp;
+// Функция для актуального цвета шапки с учетом текущей темы
+function getThemeHeaderColor() {
+    // Проверяем, включена ли темная тема (обычно класс dark-theme или dark на body)
+    const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
+    return isDark ? '#0f172a' : '#f1f5f9';
+}
 
+// Настройка отступов и шапки при запуске
 if (tg) {
     tg.ready();
     tg.expand();
 
-    // 1. Автоматический отступ сверху, чтобы панель Telegram не перекрывала кнопку темы
     function updateSafeArea() {
         const top = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
         const bottom = tg.safeAreaInset?.bottom || 0;
@@ -1503,6 +1508,11 @@ if (tg) {
     tg.onEvent('safeAreaChanged', updateSafeArea);
     tg.onEvent('contentSafeAreaChanged', updateSafeArea);
     tg.onEvent('viewportChanged', updateSafeArea);
+
+    // Красим шапку при старте
+    if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
+    if (tg.setBackgroundColor) tg.setBackgroundColor(getThemeHeaderColor());
 }
+
 </body>
 </html>
