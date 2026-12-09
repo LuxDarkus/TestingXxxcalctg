@@ -1,0 +1,134 @@
+{
+  "megafon": {
+    "МП5": {
+      "bannerName": "Для развлечений",
+      "gb": "Безлимитный",
+      "min": "1000",
+      "sms": "100",
+      "inet100": 490,
+      "inet500": 590,
+      "msCost": 300,
+      "msFreeCount": 0,
+      "specs": "Безлимитно ГБ • 1000 мин • 100 SMS",
+      "enabled": true
+    },
+    "Минимум": {
+      "gb": "10 ГБ",
+      "min": "200",
+      "sms": "30 ",
+      "inet100": 250,
+      "inet500": 350,
+      "msCost": 0,
+      "msFreeCount": 0,
+      "specs": "10 ГБ • 200 мин",
+      "enabled": true
+    },
+    "Минимум +": {
+      "gb": "50 ГБ",
+      "min": "400",
+      "sms": "30",
+      "inet100": 100,
+      "inet500": 200,
+      "msCost": 0,
+      "msFreeCount": 0,
+      "specs": "50 ГБ • 400 мин",
+      "enabled": true
+    },
+    "Максимум": {
+      "gb": "50 ГБ",
+      "min": "800",
+      "sms": "300",
+      "inet100": 100,
+      "inet500": 200,
+      "msCost": 0,
+      "msFreeCount": 0,
+      "specs": "50 ГБ • 800 мин",
+      "enabled": true
+    },
+    "Оптимальный": {
+      "gb": "Безлимитный",
+      "min": "1500",
+      "sms": "100",
+      "inet100": 50,
+      "inet500": 150,
+      "msCost": 0,
+      "msFreeCount": 0,
+      "specs": "Безлимитно ГБ • 1500 мин",
+      "enabled": true
+    },
+    "Безлимит +": {
+      "gb": "Безлимитный",
+      "min": "800",
+      "sms": "100",
+      "inet100": 50,
+      "inet500": 150,
+      "msCost": 0,
+      "msFreeCount": 0,
+      "specs": "Безлимитно ГБ • 800 мин",
+      "enabled": true
+    },
+    "Продвинутый": {
+      "gb": "Безлимитный",
+      "min": "2000",
+      "sms": "100",
+      "inet100": 50,
+      "inet500": 150,
+      "msCost": 0,
+      "msFreeCount": 0,
+      "specs": "Безлимитно ГБ • 2000 мин",
+      "enabled": true
+    },
+    "Семейный +": {
+      "gb": "Безлимитный",
+      "min": "2500",
+      "sms": "100",
+      "inet100": 50,
+      "inet500": 150,
+      "msCost": 0,
+      "msFreeCount": 1,
+      "specs": "Безлимитно ГБ • 2500 мин",
+      "enabled": true
+    },
+    "ВИП +": {
+      "gb": "Безлимитный",
+      "min": "4000",
+      "sms": "100",
+      "inet100": 50,
+      "inet500": 150,
+      "msCost": 0,
+      "msFreeCount": 2,
+      "specs": "Безлимитно ГБ • 4000 мин",
+      "enabled": true
+    }
+  },
+  "yota": {
+    "3": {
+      "title": "Абонемент на 3 месяца",
+      "internet": "50 ГБ",
+      "minutes": "100",
+      "sms": "—",
+      "enabled": true
+    },
+    "6": {
+      "title": "Абонемент на 6 месяцев",
+      "internet": "50 ГБ",
+      "minutes": "100",
+      "sms": "—",
+      "enabled": true
+    },
+    "12": {
+      "title": "Абонемент на 12 месяцев",
+      "internet": "50 ГБ",
+      "minutes": "100",
+      "sms": "—",
+      "enabled": true
+    },
+    "max": {
+      "title": "Абонемент на Максимум",
+      "internet": "Безлимитный",
+      "minutes": "800",
+      "sms": "Безлимитные",
+      "enabled": true
+    }
+  }
+}

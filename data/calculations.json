@@ -1,0 +1,38 @@
+{
+  "clone": {
+    "discountMultiplier": 0.8,
+    "minimumPrice": 400
+  },
+  "abonementDiscountMultiplier": {
+    "3": 0.9,
+    "6": 0.85,
+    "12": 0.8
+  },
+  "rounding": {
+    "method": "ceil_then_nearest_50_or_100",
+    "boundary50": "round up to next 50 if remainder <= 50, otherwise next 100"
+  },
+  "yotaUnlimitedInternet": {
+    "minimumGb": 50,
+    "minuteTiers": [
+      {
+        "minMinutes": 0,
+        "maxMinutes": 799,
+        "price": 250
+      },
+      {
+        "minMinutes": 800,
+        "maxMinutes": 1499,
+        "price": 150
+      },
+      {
+        "minMinutes": 1500,
+        "maxMinutes": null,
+        "price": 0
+      }
+    ]
+  },
+  "notes": [
+    "Сохранены существующие формулы приложения; Yota calculator rule is documented as plan-derived, not wired into existing UI yet."
+  ]
+}
