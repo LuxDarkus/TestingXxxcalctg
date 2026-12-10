@@ -239,6 +239,7 @@
         }
         .clone-accordion span { font-size: 20px; line-height: 1; }
         .clone-optional-panel[hidden] { display: none; }
+        .clone-always-options { margin-top: 14px; }
 
 
         .no-ab-box {
@@ -729,17 +730,7 @@
 
     <div class="card">
         <h2>Калькулятор абонементов</h2>
-        <input type="number" id="fee" min="400" step="1" placeholder="Цена тарифа / абон. плата (₽, минимум 400)" oninput="onManualFeeInput()">
-        <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
-    </div>
 
-    <div class="card">
-        <button type="button" class="megafon-header-strip clone-accordion" id="cloneAccordionBtn" aria-expanded="false" aria-controls="cloneOptionalPanel" onclick="toggleCloneOptional()">
-            Дополнительные параметры<span id="cloneAccordionArrow" aria-hidden="true">＋</span>
-        </button>
-        <div id="cloneOptionalPanel" class="clone-optional-panel" hidden>
-        <input type="number" id="baseFee" placeholder="Исходная цена тарифа (₽)" oninput="calcClone()">
-        
         <div class="pkg-grid">
             <div class="pkg-box">
                 <input type="number" id="cloneMin" placeholder="Минуты" value="2000" max="2000" oninput="enforceLimit(this, 2000, 'Максимум 2000 минут')">
@@ -750,9 +741,19 @@
                 <label class="chk-label"><input type="checkbox" id="cloneGbUnlim" checked onchange="toggleUnlim('cloneGb', 'cloneGbUnlim')"> Безлимитно ГБ</label>
             </div>
         </div>
-
         <div id="limitToast" class="limit-toast"></div>
+        <div class="sms-fixed-note">✉️ В любом варианте клона включено: <b>100 SMS</b></div>
 
+        <input type="number" id="fee" min="400" step="1" placeholder="Цена тарифа / абон. плата (₽, минимум 400)" oninput="onManualFeeInput()">
+        <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
+        <div id="cloneOutput" class="result clone-res" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+        <button type="button" class="megafon-header-strip clone-accordion" id="cloneAccordionBtn" aria-expanded="false" aria-controls="cloneOptionalPanel" onclick="toggleCloneOptional()">
+            Дополнительные параметры<span id="cloneAccordionArrow" aria-hidden="true">＋</span>
+        </button>
+        <div class="clone-always-options">
         <label class="ms-toggle-box" for="cloneMsCheck">
             <div class="ms-toggle-left">
                 <input type="checkbox" id="cloneMsCheck" onchange="toggleMsCount('clone')">
@@ -789,8 +790,12 @@
             </div>
         </div>
 
-        <div class="sms-fixed-note">✉️ В любом варианте клона включено: <b>100 SMS</b></div>
-        <div id="cloneOutput" class="result clone-res">Введите исходную цену для расчета клона (-20%)</div>
+        </div>
+        <div id="cloneOptionalPanel" class="clone-optional-panel" hidden>
+        <input type="number" id="baseFee" placeholder="Исходная цена тарифа (₽)" oninput="calcClone()">
+        <input type="number" id="cloneDiscount" min="0" max="99" step="1" inputmode="numeric"
+               placeholder="Скидка на клон (%) — пусто = 0%" oninput="calcClone()">
+        
         </div>
     </div>
 </div>
@@ -900,6 +905,12 @@
         <details class="yota-changelog">
             <summary>Список изменений</summary>
             <div class="yota-changelog-content">
+                <div class="yota-changelog-version">Версия 2.3</div>
+                <p>• Поля минут, ГБ и переключатель «Безлимитно ГБ» перенесены на главный экран Клона — над полем цены для расчёта абонементов.</p>
+                <p>• Блоки «МегаСемья» и «Добавить домашний интернет» вынесены из спойлера и теперь всегда отображаются на экране.</p>
+                <p>• В спойлере «Дополнительные параметры» оставлены только исходная цена тарифа и поле ручного ввода скидки на клон.</p>
+                <p>• Фиксированная скидка 20% заменена на настраиваемый процент от 0 до 99%; пустое поле означает 0%.</p>
+                <p>• Убрана пустая подсказка о необходимости ввести исходную цену: результат клона не отображается до ввода цены.</p>
                 <div class="yota-changelog-version">Версия 2.2</div>
                 <p>• Восстановлено обязательное правило Клона: минимальная абонентская плата — 400 ₽/мес. Ручной ввод ниже минимума автоматически ограничивается; пустое поле не заполняется стартовой ценой.</p>
                 <p>• Кнопка закрытия клиентского баннера перенесена безопасную область чтобы не перекрываться интерфейсом Telegram и смартфона.</p>
@@ -935,7 +946,7 @@
         <span>Yota</span>
     </button>
 </nav>
-<div class="app-version-footer">Версия 2.2 • Актуально на 10.12.2026</div>
+<div class="app-version-footer">Версия 2.3 • Актуально на 10.12.2026</div>
 
 <div id="clientBanner" class="banner-overlay">
     <div class="banner-card">
@@ -1128,24 +1139,42 @@ function toggleCloneOptional() {
 function calcClone() {
     const base = parseFloat(document.getElementById('baseFee').value);
     const out = document.getElementById('cloneOutput');
-    if (!base || base <= 0) {
-        out.innerHTML = 'Введите исходную цену для расчета клона (-20%)';
+    const discountInput = document.getElementById('cloneDiscount');
+    let discountPercent = parseFloat(discountInput.value);
+
+    // Пустое поле означает 0%; допустимый диапазон — от 0 до 99%.
+    if (!Number.isFinite(discountPercent)) discountPercent = 0;
+    discountPercent = Math.min(99, Math.max(0, discountPercent));
+    if (discountInput.value !== '' && parseFloat(discountInput.value) !== discountPercent) {
+        discountInput.value = discountPercent;
+    }
+
+    if (!Number.isFinite(base) || base <= 0) {
+        out.innerHTML = '';
+        out.style.display = 'none';
         return;
     }
-    const rawDisc = Math.round(base * 0.8);
+
+    out.style.display = 'block';
+    const rawDisc = Math.round(base * (1 - discountPercent / 100));
     const disc = Math.max(400, rawDisc);
     const save = Math.max(0, Math.round(base - disc));
     document.getElementById('fee').value = disc;
 
+    const discountLabel = Number.isInteger(discountPercent)
+        ? discountPercent
+        : discountPercent.toLocaleString('ru-RU');
     let minNote = rawDisc < 400 ? `<div style="font-size:12px; color:#64748b; margin-top:4px;">Минимальная цена клона: 400 ₽/мес</div>` : '';
-    out.innerHTML = `<div class="res-main-line"><span>Цена Клона (-20%):</span><span class="clone-price">${disc} ₽/мес</span></div>
+    out.innerHTML = `<div class="res-main-line"><span>Цена Клона (-${discountLabel}%):</span><span class="clone-price">${disc} ₽/мес</span></div>
         <span class="save-badge">Выгода на связи: ${save} ₽/мес</span>${minNote}`;
     calcManual();
 }
 
 function onManualFeeInput() {
     document.getElementById('baseFee').value = '';
-    document.getElementById('cloneOutput').innerHTML = 'Введите исходную цену для расчета клона (-20%)';
+    const cloneOutput = document.getElementById('cloneOutput');
+    cloneOutput.innerHTML = '';
+    cloneOutput.style.display = 'none';
     calcManual();
 }
 
