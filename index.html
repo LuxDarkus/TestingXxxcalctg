@@ -744,7 +744,7 @@
         <div id="limitToast" class="limit-toast"></div>
         <div class="sms-fixed-note">✉️ В любом варианте клона включено: <b>100 SMS</b></div>
 
-        <input type="number" id="fee" min="400" step="1" placeholder="Абон. плата (мин 400₽)" oninput="onManualFeeInput()">
+        <input type="number" id="fee" min="400" step="1" placeholder="Абон. плата (мин. 400)" oninput="onManualFeeInput()">
         <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
         <div id="cloneOutput" class="result clone-res" style="display:none;"></div>
     </div>
@@ -906,6 +906,7 @@
             <summary>Список изменений</summary>
             <div class="yota-changelog-content">
                 <div class="yota-changelog-version">Версия 2.3</div>
+                <p>• Для МП5 установлен отдельный базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток). Первый участник «МегаСемьи» не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽. Цена тарифа и ежемесячная плата за участников не изменены.</p>
                 <p>• Исправлено количество SMS в тарифах МегаФона: 300 SMS в «Оптимальный», «Безлимит +», «ВИП +», «Максимум», «Продвинутый» и «Семейный +»; 100 SMS в МП5; 30 SMS в «Минимум» и «Минимум +».</p>
                 <p>• Поля минут, ГБ и переключатель «Безлимитно ГБ» перенесены на главный экран Клона — над полем цены для расчёта абонементов.</p>
                 <p>• Блоки «МегаСемья» и «Добавить домашний интернет» вынесены из спойлера и теперь всегда отображаются на экране.</p>
@@ -925,7 +926,7 @@
                 <p>• Исправлена разовая стоимость SIM для «МегаСемьи»: +100 ₽ к МАП за каждую SIM-карту участника (включая бесплатные места в тарифах «Семейный +» и «ВИП +»).</p>
                 <p>• Добавлен выбор количества участников «МегаСемьи» — от 1 до 5.</p>
                 <p>• За каждого платного участника добавляется 150 ₽ к МАП за 15 дней и 300 ₽ к абонентской плате за 30 дней.</p>
-                <p>• Учтены бесплатные места: 1 участник в тарифе «Семейный +» и 2 участн��ка в тарифе «ВИП +».</p>
+                <p>• Учтены бесплатные места: 1 участник в тарифе «Семейный +» и 2 участника в тарифе «ВИП +».</p>
                 <p>• Скидка абонемента применяется только к стоимости тарифа. АП платных участников добавляется отдельно, без скидки, за каждый месяц; расчётный итог и баннер используют одинаковую формулу.</p>
                 <p>• Разовая стоимость SIM и доплата за участников не участвуют в расчёте скидки и выгоды по абонементу.</p>
             </div>
@@ -1223,14 +1224,18 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     if (fee == null || Number.isNaN(fee) || fee < 0) return 'Введите сумму выше для расчета';
 
     const opts = getOptionsState(mode);
+    const isMp5 = mode === 'msk' && mskTariff && mskTariff.name === 'МП5';
     const msSimOnce = opts.msOn ? opts.msCount * 100 : 0;
     // Для платного участника МегаСемьи в МАП учитывается половина месячной платы (15 дней).
-    // Сначала округляем базовую часть МАП, затем добавляем SIM и половину платы за участника.
-    const msMapFee = opts.msOn && opts.msMonthly > 0 ? opts.msMonthly / 2 : opts.msMonthly;
-    const startFee = roundMega((fee / 2) + 150) + msMapFee + msSimOnce + opts.inetMonthlyNow;
+    // Исключение МП5: первый участник не добавляет +150 ₽ к МАП, последующие добавляют.
+    const regularMsMapFee = opts.msOn && opts.msMonthly > 0 ? opts.msMonthly / 2 : opts.msMonthly;
+    const msMapFee = isMp5 && opts.msOn ? Math.max(0, regularMsMapFee - 150) : regularMsMapFee;
+    // У МП5 базовый МАП фиксированный: 600 ₽ (400 ₽ активация + 200 ₽ остаётся после активации).
+    const baseMapFee = isMp5 ? 600 : roundMega((fee / 2) + 150);
+    const startFee = baseMapFee + msMapFee + msSimOnce + opts.inetMonthlyNow;
     const nextMonthTotal = fee + opts.msMonthly + opts.inetMonthlyNow;
 
-    let partsList = ['50% АП + 150 ₽ активация'];
+    let partsList = [isMp5 ? 'базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток)' : '50% АП + 150 ₽ активация'];
     if (opts.msOn) {
         partsList.push(`${opts.msCount} уч. МегаСемьи: ${opts.paidMsCount} платн. • + ${msMapFee} ₽ МС (15 дней) + ${msSimOnce} ₽ SIM (по 100 ₽ за участника)`);
     }
@@ -1346,9 +1351,11 @@ function selectMoscowTariff(btn, name, price) {
     } else {
         document.getElementById('tariffMsCount').value = '1';
         document.getElementById('tariffMsCountRow').style.display = 'none';
-        msSub.textContent = mskTariff.msFreeCount
-            ? `${mskTariff.msFreeCount} участник(а) бесплатно • далее +150 ₽ к МАП и +300 ₽/мес за каждого`
-            : '+150 ₽ к МАП и +300 ₽/мес за каждого участника';
+        msSub.textContent = name === 'МП5'
+            ? 'Первый участник: без +150 ₽ к МАП • каждый следующий: +150 ₽ к МАП и +300 ₽/мес'
+            : (mskTariff.msFreeCount
+                ? `${mskTariff.msFreeCount} участник(а) бесплатно • далее +150 ₽ к МАП и +300 ₽/мес за каждого`
+                : '+150 ₽ к МАП и +300 ₽/мес за каждого участника');
     }
 
     document.getElementById('tariffInetBox').style.display = 'block';
@@ -1489,11 +1496,14 @@ function openBanner(mode, months, fee) {
         }
     }
 
+    const isMp5 = !!(mskTariff && mskTariff.name === 'МП5');
     const msSimOnce = opts.msOn ? opts.msCount * 100 : 0;
-    // Для платного участника МегаСемьи в МАП учитывается половина месячной платы (15 дней).
-    // Сначала округляем базовую часть МАП, затем добавляем SIM и половину платы за участника.
-    const msMapFee = opts.msOn && opts.msMonthly > 0 ? opts.msMonthly / 2 : opts.msMonthly;
-    const startFee = roundMega((fee / 2) + 150) + msMapFee + msSimOnce + opts.inetMonthlyNow;
+    // У МП5 первый участник не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽.
+    const regularMsMapFee = opts.msOn && opts.msMonthly > 0 ? opts.msMonthly / 2 : opts.msMonthly;
+    const msMapFee = isMp5 && opts.msOn ? Math.max(0, regularMsMapFee - 150) : regularMsMapFee;
+    // Базовый МАП МП5 фиксированный — 600 ₽; у остальных тарифов действует общая формула.
+    const baseMapFee = isMp5 ? 600 : roundMega((fee / 2) + 150);
+    const startFee = baseMapFee + msMapFee + msSimOnce + opts.inetMonthlyNow;
     const nextMonthFee = fee + opts.msMonthly;
 
     if (months === 0) {
@@ -1546,12 +1556,12 @@ function closeBanner() {
 }
 // Функция для актуального цвета шапки с учетом текущей темы
 function getThemeHeaderColor() {
-    // Проверяем, включена ли темная тема (обычно класс dark-theme или dark н�� body)
+    // Проверяем, включена ли темная тема (обычно класс dark-theme или dark  body)
     const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
     return isDark ? '#0f172a' : '#f1f5f9';
 }
 
-// Настройка отступов �� шапки при запуске
+// Настройка отступов  шапки при запуске
 if (tg) {
     tg.ready();
     tg.expand();
