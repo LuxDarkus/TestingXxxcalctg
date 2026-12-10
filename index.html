@@ -744,7 +744,7 @@
         <div id="limitToast" class="limit-toast"></div>
         <div class="sms-fixed-note">✉️ В любом варианте клона включено: <b>100 SMS</b></div>
 
-        <input type="number" id="fee" min="400" step="1" placeholder="Абон. плата (минимум 400)" oninput="onManualFeeInput()">
+        <input type="number" id="fee" min="400" step="1" placeholder="Цена тарифа / абон. плата (₽, минимум 400)" oninput="onManualFeeInput()">
         <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
         <div id="cloneOutput" class="result clone-res" style="display:none;"></div>
     </div>
@@ -808,29 +808,29 @@
                 <span class="ms-tag">МегаСемья</span>
             </button>
             <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум', 550)">
-                <div><div class="t-name">Минимум</div><div class="t-price">550 ₽ за 30 дней</div><div class="t-specs">10 ГБ • 200 мин</div></div>
+                <div><div class="t-name">Минимум</div><div class="t-price">550 ₽ за 30 дней</div><div class="t-specs">10 ГБ • 200 мин • 30 SMS</div></div>
             </button>
             <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум +', 650)">
-                <div><div class="t-name">Минимум +</div><div class="t-price">650 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 400 мин</div></div>
+                <div><div class="t-name">Минимум +</div><div class="t-price">650 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 400 мин • 30 SMS</div></div>
             </button>
             <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Максимум', 800)">
-                <div><div class="t-name">Максимум</div><div class="t-price">800 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 800 мин</div></div>
+                <div><div class="t-name">Максимум</div><div class="t-price">800 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 800 мин • 300 SMS</div></div>
             </button>
             <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Оптимальный', 950)">
-                <div><div class="t-name">Оптимальный</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1500 мин</div></div>
+                <div><div class="t-name">Оптимальный</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1500 мин • 300 SMS</div></div>
             </button>
             <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Безлимит +', 950)">
-                <div><div class="t-name">Безлимит +</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 800 мин</div></div>
+                <div><div class="t-name">Безлимит +</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 800 мин • 300 SMS</div></div>
             </button>
             <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Продвинутый', 1000)">
-                <div><div class="t-name">Продвинутый</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">Безли��итно ГБ • 2000 мин</div></div>
+                <div><div class="t-name">Продвинутый</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2000 мин • 300 SMS</div></div>
             </button>
             <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'Семейный +', 1250)">
-                <div><div class="t-name">Семейный +</div><div class="t-price">1250 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2500 мин</div></div>
+                <div><div class="t-name">Семейный +</div><div class="t-price">1250 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2500 мин • 300 SMS</div></div>
                 <span class="ms-tag">МегаСемья (1 бесплатно)</span>
             </button>
             <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'ВИП +', 1600)">
-                <div><div class="t-name">ВИП +</div><div class="t-price">1600 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 4000 мин</div></div>
+                <div><div class="t-name">ВИП +</div><div class="t-price">1600 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 4000 мин • 300 SMS</div></div>
                 <span class="ms-tag">МегаСемья (2 бесплатно)</span>
             </button>
         </div>
@@ -906,6 +906,7 @@
             <summary>Список изменений</summary>
             <div class="yota-changelog-content">
                 <div class="yota-changelog-version">Версия 2.3</div>
+                <p>• Исправлено количество SMS в тарифах МегаФона: 300 SMS в «Оптимальный», «Безлимит +», «ВИП +», «Максимум», «Продвинутый» и «Семейный +»; 100 SMS в МП5; 30 SMS в «Минимум» и «Минимум +».</p>
                 <p>• Поля минут, ГБ и переключатель «Безлимитно ГБ» перенесены на главный экран Клона — над полем цены для расчёта абонементов.</p>
                 <p>• Блоки «МегаСемья» и «Добавить домашний интернет» вынесены из спойлера и теперь всегда отображаются на экране.</p>
                 <p>• В спойлере «Дополнительные параметры» оставлены только исходная цена тарифа и поле ручного ввода скидки на клон.</p>
@@ -1033,11 +1034,11 @@ const moscowTariffsData = {
     'Минимум': { gb: '10 ГБ', min: '200', sms: '30 ', inet100: 250, inet500: 350, msCost: 0, msFreeCount: 0 },
     'Минимум +': { gb: '50 ГБ', min: '400', sms: '30', inet100: 100, inet500: 200, msCost: 0, msFreeCount: 0 },
     'Максимум': { gb: '50 ГБ', min: '800', sms: '300', inet100: 100, inet500: 200, msCost: 0, msFreeCount: 0 },
-    'Оптимальный': { gb: 'Безлимитный', min: '1500', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
-    'Безлимит +': { gb: 'Безлимитный', min: '800', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
-    'Продвинутый': { gb: 'Безлимитный', min: '2000', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
-    'Семейный +': { gb: 'Безлимитный', min: '2500', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 1 },
-    'ВИП +': { gb: 'Безлимитный', min: '4000', sms: '100', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 2 }
+    'Оптимальный': { gb: 'Безлимитный', min: '1500', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Безлимит +': { gb: 'Безлимитный', min: '800', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Продвинутый': { gb: 'Безлимитный', min: '2000', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
+    'Семейный +': { gb: 'Безлимитный', min: '2500', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 1 },
+    'ВИП +': { gb: 'Безлимитный', min: '4000', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 2 }
 };
 
 let cloneInetSpeed = 100;
