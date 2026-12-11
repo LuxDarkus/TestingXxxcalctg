@@ -834,6 +834,14 @@
                 <span class="ms-tag">МегаСемья (2 бесплатно)</span>
             </button>
         </div>
+        <h3 style="margin:18px 0 10px;">Тарифы для устройств</h3>
+        <div class="tariff-grid" id="deviceTariffGrid">
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 35 ГБ', 700, 0)"><div><div class="t-name">Тариф 35 ГБ</div><div class="t-price">700 ₽</div></div></button>
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 60 ГБ', 1000, 30)"><div><div class="t-name">Тариф 60 ГБ</div><div class="t-price">1000 ₽</div><div class="t-specs">+30 ГБ с абонементом</div></div></button>
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 100 ГБ', 1300, 30)"><div><div class="t-name">Тариф 100 ГБ</div><div class="t-price">1300 ₽</div><div class="t-specs">+30 ГБ с абонементом</div></div></button>
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 300 ГБ', 3000, 50)"><div><div class="t-name">Тариф 300 ГБ</div><div class="t-price">3000 ₽</div><div class="t-specs">+50 ГБ с абонементом</div></div></button>
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 2 ГБ', 200, -1)"><div><div class="t-name">Тариф 2 ГБ</div><div class="t-price">200 ₽</div><div class="t-specs">2 ГБ • 100 мин • 100 SMS</div></div></button>
+        </div>
     </div>
 
     <div class="card">
@@ -905,6 +913,11 @@
         <details class="yota-changelog">
             <summary>Список изменений</summary>
             <div class="yota-changelog-content">
+                <div class="yota-changelog-version">Версия 2.4.1</div>
+                <p>• Добавлена отдельная линейка тарифов МегаФона для устройств: 2, 35, 60, 100 и 300 ГБ с отдельными правилами МАП и абонементов.</p>
+                <p>• Для тарифов 35, 60, 100 и 300 ГБ применяются абонементы со скидками 20% на 6 месяцев и 30% на 12 месяцев; тариф 300 ГБ доступен только с абонементом на 12 месяцев.</p>
+                <p>• Скорректирован расчёт МАП и абонемента: учтена половина месячной АП, уже включённая в МАП, а клиентский стартовый платёж рассчитывается с добавлением 150 ₽ активации.</p>
+                <p>• Дополнительные +30 ГБ для тарифов 60 и 100 ГБ и +50 ГБ для 300 ГБ показываются только при подключённом абонементе.</p>
                 <div class="yota-changelog-version">Версия 2.3</div>
                 <p>• Для МП5 установлен отдельный базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток). Первый участник «МегаСемьи» не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽. Цена тарифа и ежемесячная плата за участников не изменены.</p>
                 <p>• Исправлено количество SMS в тарифах МегаФона: 300 SMS в «Оптимальный», «Безлимит +», «ВИП +», «Максимум», «Продвинутый» и «Семейный +»; 100 SMS в МП5; 30 SMS в «Минимум» и «Минимум +».</p>
@@ -948,7 +961,7 @@
         <span>Yota</span>
     </button>
 </nav>
-<div class="app-version-footer">Версия 2.3 • Актуально на 10.12.2026</div>
+<div class="app-version-footer">Версия 2.4.1 • Актуально на 11.12.2026</div>
 
 <div id="clientBanner" class="banner-overlay">
     <div class="banner-card">
@@ -1319,6 +1332,120 @@ function calcManual() {
 }
 
 
+let selectedDeviceTariff = null;
+function selectDeviceTariff(btn, name, price, bonusGb) {
+    document.querySelectorAll('#tariffGrid .tariff-btn, #deviceTariffGrid .tariff-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedDeviceTariff = {name, price, bonusGb};
+    document.getElementById('selectedTariffTitle').textContent = 'Тариф «' + name + '»';
+    document.getElementById('tariffMsBox').style.display = 'none';
+    document.getElementById('tariffInetBox').style.display = 'none';
+    document.getElementById('tariffInetPanel').style.display = 'none';
+    document.getElementById('outputTariff').innerHTML = buildDeviceTariffHtml(selectedDeviceTariff);
+}
+function buildDeviceTariffHtml(t) {
+    if (t.bonusGb === -1) {
+        return `<div class="no-ab-box">
+            <div class="no-ab-title">Тариф без абонемента</div>
+            <div class="no-ab-row"><span>МАП (фиксированный):</span><span class="start-price">450 ₽</span></div>
+            <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">200 ₽/мес</span></div>
+            <div class="sub-sum">Состав: 2 ГБ • 100 мин • 100 SMS</div>
+        </div>
+        <div class="ab-section-title">Абонементы</div>
+        <div class="res-block">
+            <div class="res-main-line"><b>12 месяцев</b><span class="price">2 050 ₽</span></div>
+            <div class="sub-sum">Сотруднику: МАП 450 ₽ + абонемент 1 600 ₽</div>
+            <div class="sub-sum">Клиенту итого: <b>2 050 ₽</b></div>
+            <button class="banner-trigger-btn" onclick="openDeviceBanner('12', 450, 1600, 2050, 'Тариф 2 ГБ', 2, 100, 100, 0)">Показать баннер (12 мес.)</button>
+        </div>
+        <div class="res-block">
+            <div class="res-main-line"><b>Абонемент «Навсегда»</b><span class="price">5 250 ₽</span></div>
+            <div class="sub-sum">Сотруднику: МАП 450 ₽ + абонемент 4 800 ₽</div>
+            <div class="sub-sum">Клиенту итого: <b>5 250 ₽</b></div>
+            <button class="banner-trigger-btn" onclick="openDeviceBanner('forever', 450, 4800, 5250, 'Тариф 2 ГБ', 2, 100, 100, 0)">Показать баннер («Навсегда»)</button>
+        </div>`;
+    }
+    const map = roundMega((t.price / 2) + 150);
+    let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (30 дней)</div>
+        <div class="no-ab-row"><span>МАП (50% АП + 150 ₽ активация):</span><span class="start-price">${map} ₽</span></div>
+        <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">${t.price} ₽/мес</span></div>
+        <div class="sub-sum">Состав: ${t.price} ₽ тариф • ${t.name}</div>
+        <button class="banner-trigger-btn red-btn" onclick="openDeviceBanner(0, ${map}, ${t.price}, ${map+t.price}, '${t.name}', ${t.name.includes('35') ? 35 : t.name.includes('60') ? 60 : t.name.includes('100') ? 100 : 300}, 0, 0, ${t.bonusGb})">Показать баннер (без абонемента)</button></div>
+        <div class="ab-section-title">Абонементы со скидкой</div>`;
+    const plans = t.name.includes('300')
+        ? [{m:12,d:.70,l:'12 месяцев (-30%)'}]
+        : [{m:6,d:.80,l:'6 месяцев (-20%)'},{m:12,d:.70,l:'12 месяцев (-30%)'}];
+    plans.forEach(p=>{
+        // Full discounted abonement amount (rounded by the existing MegaFon rounding rule).
+        const abonFull = roundMega(t.price*p.m*p.d);
+        // Customer pays the abonement amount plus activation fee only. Half of the monthly AP
+        // is already included in MAP, so it is deducted from the employee abonement component.
+        const clientTotal = abonFull + 150;
+        const employeeAbon = clientTotal - map;
+        const monthly = Math.round(t.price*p.d);
+        const gb = t.name.includes('35') ? 35 : t.name.includes('60') ? 60 : t.name.includes('100') ? 100 : 300;
+        html+=`<div class="res-block">
+            <div class="res-main-line"><b>${p.l}${t.bonusGb>0 ? ` • +${t.bonusGb} ГБ` : ''}</b><span class="price">${clientTotal} ₽</span></div>
+            <div class="sub-sum">Сотруднику: МАП ${map} ₽ + абонемент ${employeeAbon} ₽</div>
+            <div class="sub-sum">Клиенту итого: <b>${clientTotal} ₽</b> • ${monthly} ₽/мес</div>
+            <span class="save-badge">Скидка: ${Math.round(t.price*p.m*(1-p.d))} ₽</span>
+            <button class="banner-trigger-btn" onclick="openDeviceBanner(${p.m}, ${map}, ${abonFull}, ${clientTotal}, '${t.name}', ${gb}, 0, 0, ${t.bonusGb})">Показать баннер (${p.m} мес.)</button>
+        </div>`;
+    });
+    return html;
+}
+function openDeviceBanner(months, mapFee, abonement, total, name, gb, min, sms, bonusGb) {
+    const banner = document.getElementById('clientBanner');
+    banner.classList.remove('yota-banner-theme');
+    banner.classList.add('green-banner-theme', 'open');
+
+    const sub = document.getElementById('bSubtitle');
+    sub.style.display = 'inline-block';
+    sub.textContent = 'Тарифы для устройств • МегаФон';
+    document.getElementById('bTitle').textContent = '📱 «' + name + '»';
+    const eligibleBonusGb = (months !== 0 && months !== 'none') ? bonusGb : 0;
+    document.getElementById('bGb').textContent = gb + (eligibleBonusGb > 0 ? ` ГБ (+${eligibleBonusGb} ГБ)` : ' ГБ');
+    document.getElementById('bMin').textContent = min ? String(min) : '—';
+    document.getElementById('bSms').textContent = sms ? String(sms) : '—';
+    document.getElementById('bSpecsGrid').style.display = 'grid';
+    document.getElementById('bExtra').style.display = 'none';
+    document.getElementById('bInetBox').style.display = 'none';
+
+    const priceLabel = document.getElementById('bPriceLabel');
+    const priceMain = document.getElementById('bPriceMain');
+    const priceSub = document.getElementById('bPriceSub');
+    const saveBox = document.getElementById('bSaveBox');
+
+    // Клиентский баннер: не раскрываем МАП и сотрудническую разбивку.
+    if (months === 0) {
+        priceLabel.style.display = 'block';
+        priceLabel.textContent = 'Абонентская плата за 30 дней';
+        priceMain.textContent = `${Math.round(abonement)} ₽ / мес`;
+        priceSub.textContent = `Стартовый платёж: ${Math.round(mapFee)} ₽`;
+        saveBox.style.display = 'none';
+    } else if (months === 'forever') {
+        priceLabel.style.display = 'block';
+        priceLabel.textContent = 'Абонемент «Навсегда»';
+        priceMain.textContent = `${Math.round(total)} ₽`;
+        priceSub.textContent = 'Единоразовый платёж';
+        saveBox.style.display = 'none';
+    } else {
+        priceLabel.style.display = 'block';
+        priceLabel.textContent = `Абонемент на ${months} мес.`;
+        priceMain.textContent = `${Math.round(total)} ₽`;
+        const monthly = Math.round(abonement / months);
+        priceSub.textContent = `Выходит ${monthly} ₽ / 30 дней`;
+        const baseMonthly = Math.round(abonement / (months === 6 ? 0.80 : 0.70) / months);
+        const savings = Math.max(0, Math.round((baseMonthly * months) - abonement));
+        saveBox.style.display = 'block';
+        saveBox.textContent = `🎉 Ваша выгода: ${savings} ₽`;
+    }
+
+    if (tg) {
+        if (tg.setHeaderColor) tg.setHeaderColor('#00b956');
+        if (tg.BackButton) tg.BackButton.show();
+    }
+}
 function selectMoscowTariff(btn, name, price) {
     const wasSelected = btn.classList.contains('selected');
     document.querySelectorAll('.tariff-btn').forEach(b => b.classList.remove('selected'));
