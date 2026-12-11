@@ -836,11 +836,11 @@
         </div>
         <h3 style="margin:18px 0 10px;">Тарифы для устройств</h3>
         <div class="tariff-grid" id="deviceTariffGrid">
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 35 ГБ', 700, 0)"><div><div class="t-name">Тариф 35 ГБ</div><div class="t-price">700 ₽</div></div></button>
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 60 ГБ', 1000, 30)"><div><div class="t-name">Тариф 60 ГБ</div><div class="t-price">1000 ₽</div><div class="t-specs">+30 ГБ с абонементом</div></div></button>
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 100 ГБ', 1300, 30)"><div><div class="t-name">Тариф 100 ГБ</div><div class="t-price">1300 ₽</div><div class="t-specs">+30 ГБ с абонементом</div></div></button>
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 300 ГБ', 3000, 50)"><div><div class="t-name">Тариф 300 ГБ</div><div class="t-price">3000 ₽</div><div class="t-specs">+50 ГБ с абонементом</div></div></button>
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 2 ГБ', 200, -1)"><div><div class="t-name">Тариф 2 ГБ</div><div class="t-price">200 ₽</div><div class="t-specs">2 ГБ • 100 мин • 100 SMS</div></div></button>
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 35 ГБ', 700, 0)"><div><div class="t-name">Тариф 35 ГБ</div><div class="t-price">700 ₽ за 30 дней</div></div></button>
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 60 ГБ', 1000, 30)"><div><div class="t-name">Тариф 60 ГБ</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонентом</div></div></button>
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 100 ГБ', 1300, 30)"><div><div class="t-name">Тариф 100 ГБ</div><div class="t-price">1300 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонементом</div></div></button>
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 300 ГБ', 3000, 50)"><div><div class="t-name">Тариф 300 ГБ</div><div class="t-price">3000 ₽ за 30 дней</div><div class="t-specs">+50 ГБ с абонементом</div></div></button>
+            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 2 ГБ', 200, -1)"><div><div class="t-name">Тариф 2 ГБ</div><div class="t-price">200 ₽ за 30 дней</div><div class="t-specs">2 ГБ • 100 мин • 100 SMS</div></div></button>
         </div>
     </div>
 
@@ -1022,8 +1022,6 @@ function toggleTheme() {
 (function initTheme() {
     let saved = 'light';
     try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (e) {}
-    // Применяем тему через общий обработчик, чтобы синхронизировать
-    // не только оформление страницы, но и положение/иконку переключателя.
     applyTheme(saved === 'dark');
 })();
 
@@ -1103,6 +1101,7 @@ function switchTab(tab) {
 }
 
 // Плавающая навигация скрывается при прокрутке вниз и возвращается при прокрутке вверх.
+// Я заебся с этой кнопкой :(
 (() => {
     const nav = document.querySelector('.bottom-nav');
     if (!nav) return;
