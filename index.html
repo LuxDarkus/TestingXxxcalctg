@@ -1,13 +1,286 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Калькулятор абонементов</title>
-    <script src="https://telegram.org/js/telegram-web-app.js">
-</script>
-    <style>
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+ <title>Калькулятор абонементов</title>
+ <script src="https://telegram.org/js/telegram-web-app.js">
+ </script>
+</head>
+
+<body>
+ <div id="page-clone" class="page">
+  <div class="card transfer-page-header">
+   <div class="page-heading-with-theme">
+    <h1 class="page-title-strip clone-title-strip">Копирование Тарифа</h1>
+    <div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div>
+   </div>
+  </div>
+  <div class="card">
+   <h2>Калькулятор абонементов</h2>
+   <div class="pkg-grid">
+    <div class="pkg-box">
+     <input type="number" id="cloneMin" placeholder="Минуты" value="2000" max="2000" oninput="enforceLimit(this, 2000, 'Максимум 2000 минут')">
+     <span class="pkg-limit-note">Максимум 2000 мин.</span>
+    </div>
+    <div class="pkg-box">
+     <input type="number" id="cloneGb" placeholder="ГБ интернета" max="300" disabled oninput="enforceLimit(this, 300, 'Максимум 300 ГБ (или Безлимит)')">
+     <label class="chk-label"><input type="checkbox" id="cloneGbUnlim" checked onchange="toggleUnlim('cloneGb', 'cloneGbUnlim')"> Безлимитно ГБ</label>
+    </div>
+   </div>
+   <div id="limitToast" class="limit-toast"></div>
+   <div class="sms-fixed-note">✉️ В любом варианте клона включено: <b>100 SMS</b></div>
+   <input type="number" id="fee" min="400" step="1" placeholder="Абон. плата (мин. 400)" oninput="onManualFeeInput()">
+   <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
+   <div id="cloneOutput" class="result clone-res" style="display:none;"></div>
+  </div>
+  <div class="card">
+   <button type="button" class="megafon-header-strip clone-accordion" id="cloneAccordionBtn" aria-expanded="false" aria-controls="cloneOptionalPanel" onclick="toggleCloneOptional()">
+Дополнительные параметры<span id="cloneAccordionArrow" aria-hidden="true">＋</span>
+</button>
+   <div class="clone-always-options">
+    <label class="ms-toggle-box" for="cloneMsCheck">
+<div class="ms-toggle-left">
+<input type="checkbox" id="cloneMsCheck" onchange="toggleMsCount('clone')">
+<div>
+<div class="ms-toggle-title">С МегаСемьёй</div>
+<div class="ms-toggle-sub">До 5 участников • +150 ₽ к МАП и +300 ₽/мес за каждого платного</div>
+</div>
+</div>
+<div class="ms-count-row" id="cloneMsCountRow" style="display:none;">
+<span>Участников в группе:</span>
+<select id="cloneMsCount" onchange="calcManual()">
+<option value="1">1 участник</option><option value="2">2 участника</option><option value="3">3 участника</option><option value="4">4 участника</option><option value="5">5 участников</option>
+</select>
+</div>
+</label>
+    <div class="inet-toggle-box">
+     <label class="inet-toggle-head" for="cloneInetCheck">
+<input type="checkbox" id="cloneInetCheck" onchange="toggleCloneInet()">
+<div>
+<div class="inet-toggle-title">Добавить домашний интернет</div>
+<div class="inet-toggle-sub">490 ₽ (100 Мбит) / 590 ₽ (500 Мбит)</div>
+</div>
+</label>
+     <div class="inet-sub-panel" id="cloneInetPanel">
+      <div class="speed-btns">
+       <button type="button" class="spd-btn active" id="cloneSpd100" onclick="setCloneInetSpeed(100)">100 Мбит/с (490 ₽)</button>
+       <button type="button" class="spd-btn" id="cloneSpd500" onclick="setCloneInetSpeed(500)">500 Мбит/с (590 ₽)</button>
+      </div>
+      <label class="chk-label" style="color:#1e40af;">
+<input type="checkbox" id="cloneInetPromo3" style="accent-color:#2563eb;" onchange="calcManual()">
+🎁 Первые 3 месяца бесплатно
+</label>
+     </div>
+    </div>
+   </div>
+   <div id="cloneOptionalPanel" class="clone-optional-panel" hidden>
+    <input type="number" id="baseFee" placeholder="Исходная цена тарифа (₽)" oninput="calcClone()">
+    <input type="number" id="cloneDiscount" min="0" max="99" step="1" inputmode="numeric" placeholder="Скидка на клон (%) — пусто = 0%" oninput="calcClone()">
+   </div>
+  </div>
+ </div>
+ <div id="page-tariffs" class="page active">
+  <div class="card" style="padding-bottom: 10px;">
+   <div class="page-heading-with-theme">
+    <h2 class="page-title-strip megafon-title-strip">Тарифы МегаФон</h2>
+    <div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div>
+   </div>
+   <div class="tariff-grid" id="tariffGrid">
+    <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
+<div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
+<span class="ms-tag">МегаСемья</span>
+</button>
+    <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум', 550)">
+<div><div class="t-name">Минимум</div><div class="t-price">550 ₽ за 30 дней</div><div class="t-specs">10 ГБ • 200 мин • 30 SMS</div></div>
+</button>
+    <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум +', 650)">
+<div><div class="t-name">Минимум +</div><div class="t-price">650 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 400 мин • 30 SMS</div></div>
+</button>
+    <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Максимум', 800)">
+<div><div class="t-name">Максимум</div><div class="t-price">800 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 800 мин • 300 SMS</div></div>
+</button>
+    <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Оптимальный', 950)">
+<div><div class="t-name">Оптимальный</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1500 мин • 300 SMS</div></div>
+</button>
+    <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Безлимит +', 950)">
+<div><div class="t-name">Безлимит +</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 800 мин • 300 SMS</div></div>
+</button>
+    <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Продвинутый', 1000)">
+<div><div class="t-name">Продвинутый</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2000 мин • 300 SMS</div></div>
+</button>
+    <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'Семейный +', 1250)">
+<div><div class="t-name">Семейный +</div><div class="t-price">1250 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2500 мин • 300 SMS</div></div>
+<span class="ms-tag">МегаСемья (1 бесплатно)</span>
+</button>
+    <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'ВИП +', 1600)">
+<div><div class="t-name">ВИП +</div><div class="t-price">1600 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 4000 мин • 300 SMS</div></div>
+<span class="ms-tag">МегаСемья (2 бесплатно)</span>
+</button>
+   </div>
+   <h3 style="margin:18px 0 10px;">Тарифы для устройств</h3>
+   <div class="tariff-grid" id="deviceTariffGrid">
+    <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 35 ГБ', 700, 0)"><div><div class="t-name">Тариф 35 ГБ</div><div class="t-price">700 ₽ за 30 дней</div></div></button>
+    <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 60 ГБ', 1000, 30)"><div><div class="t-name">Тариф 60 ГБ</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонентом</div></div></button>
+    <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 100 ГБ', 1300, 30)"><div><div class="t-name">Тариф 100 ГБ</div><div class="t-price">1300 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонементом</div></div></button>
+    <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 300 ГБ', 3000, 50)"><div><div class="t-name">Тариф 300 ГБ</div><div class="t-price">3000 ₽ за 30 дней</div><div class="t-specs">+50 ГБ с абонементом</div></div></button>
+    <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 2 ГБ', 200, -1)"><div><div class="t-name">Тариф 2 ГБ</div><div class="t-price">200 ₽ за 30 дней</div><div class="t-specs">2 ГБ • 100 мин • 100 SMS</div></div></button>
+   </div>
+  </div>
+  <div class="card">
+   <h2 id="selectedTariffTitle">Расчет по тарифу</h2>
+   <label class="ms-toggle-box" id="tariffMsBox" for="tariffMsCheck" style="display: none;">
+<div class="ms-toggle-left">
+<input type="checkbox" id="tariffMsCheck" onchange="toggleMsCount('msk')">
+<div>
+<div class="ms-toggle-title">С МегаСемьёй</div>
+<div class="ms-toggle-sub" id="tariffMsSub">До 5 участников в группе</div>
+</div>
+</div>
+<div class="ms-count-row" id="tariffMsCountRow" style="display:none;">
+<span>Участников в группе:</span>
+<select id="tariffMsCount" onchange="recalcMsk()">
+<option value="1">1 участник</option><option value="2">2 участника</option><option value="3">3 участника</option><option value="4">4 участника</option><option value="5">5 участников</option>
+</select>
+</div>
+</label>
+   <div class="inet-toggle-box" id="tariffInetBox" style="display: none;">
+    <label class="inet-toggle-head" for="tariffInetCheck">
+<input type="checkbox" id="tariffInetCheck" onchange="toggleMoscowInet()">
+<div>
+<div class="inet-toggle-title">Добавить домашний интернет</div>
+<div class="inet-toggle-sub" id="tariffInetSub">Спеццена к тарифу</div>
+</div>
+</label>
+    <div class="inet-sub-panel" id="tariffInetPanel">
+     <div class="speed-btns">
+      <button type="button" class="spd-btn active" id="mskSpd100" onclick="setMoscowInetSpeed(100)">100 Мбит/с</button>
+      <button type="button" class="spd-btn" id="mskSpd500" onclick="setMoscowInetSpeed(500)">500 Мбит/с</button>
+     </div>
+     <label class="chk-label" style="color:#1e40af;">
+<input type="checkbox" id="tariffInetPromo3" style="accent-color:#2563eb;" onchange="recalcMsk()">
+🎁 Первые 3 месяца бесплатно
+</label>
+    </div>
+   </div>
+   <div id="outputTariff" class="result">Нажмите на любой тариф выше</div>
+  </div>
+ </div>
+ <div id="page-yota" class="page yota-page">
+  <div class="card">
+   <div class="page-heading-with-theme">
+    <div class="page-title-strip yota-title-strip">YOTA</div>
+    <div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div>
+   </div>
+   <h2 id="yotaHeading">Выберите абонемент</h2>
+   <div class="yota-plan-grid">
+    <button class="yota-plan-btn" onclick="selectYotaPlan(this, 3)">
+<div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 3 месяца</span><span class="yota-plan-price">1 793 ₽</span></div>
+<div class="yota-plan-specs">100 минут • 50 ГБ</div>
+</button>
+    <button class="yota-plan-btn" onclick="selectYotaPlan(this, 6)">
+<div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 6 месяцев</span><span class="yota-plan-price">3 083 ₽</span></div>
+<div class="yota-plan-specs">100 минут • 50 ГБ</div>
+</button>
+    <button class="yota-plan-btn" onclick="selectYotaPlan(this, 12)">
+<div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 12 месяцев</span><span class="yota-plan-price">5 670 ₽</span></div>
+<div class="yota-plan-specs">100 минут • 50 ГБ</div>
+</button>
+    <button id="yotaMaxPlan" class="yota-plan-btn" onclick="selectYotaPlan(this, 'max')">
+<div class="yota-plan-top"><span class="yota-plan-name">Абонемент на Максимум</span><span class="yota-plan-price">1 350 ₽</span></div>
+<div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
+</button>
+   </div>
+   <details class="yota-changelog">
+    <summary>Список изменений</summary>
+    <div class="yota-changelog-content">
+     <div class="yota-changelog-version">Версия 2.4.1</div>
+     <p>• Добавлена отдельная линейка тарифов МегаФона для устройств: 2, 35, 60, 100 и 300 ГБ с отдельными правилами МАП и абонементов.</p>
+     <p>• Для тарифов 35, 60, 100 и 300 ГБ применяются абонементы со скидками 20% на 6 месяцев и 30% на 12 месяцев; тариф 300 ГБ доступен только с абонементом на 12 месяцев.</p>
+     <p>• Скорректирован расчёт МАП и абонемента: учтена половина месячной АП, уже включённая в МАП, а клиентский стартовый платёж рассчитывается с добавлением 150 ₽ активации.</p>
+     <p>• Дополнительные +30 ГБ для тарифов 60 и 100 ГБ и +50 ГБ для 300 ГБ показываются только при подключённом абонементе.</p>
+     <div class="yota-changelog-version">Версия 2.3</div>
+     <p>• Для МП5 установлен отдельный базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток). Первый участник «МегаСемьи» не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽. Цена тарифа и ежемесячная плата за участников не изменены.</p>
+     <p>• Исправлено количество SMS в тарифах МегаФона: 300 SMS в «Оптимальный», «Безлимит +», «ВИП +», «Максимум», «Продвинутый» и «Семейный +»; 100 SMS в МП5; 30 SMS в «Минимум» и «Минимум +».</p>
+     <p>• Поля минут, ГБ и переключатель «Безлимитно ГБ» перенесены на главный экран Клона — над полем цены для расчёта абонементов.</p>
+     <p>• Блоки «МегаСемья» и «Добавить домашний интернет» вынесены из спойлера и теперь всегда отображаются на экране.</p>
+     <p>• В спойлере «Дополнительные параметры» оставлены только исходная цена тарифа и поле ручного ввода скидки на клон.</p>
+     <p>• Фиксированная скидка 20% заменена на настраиваемый процент от 0 до 99%; пустое поле означает 0%.</p>
+     <p>• Убрана пустая подсказка о необходимости ввести исходную цену: результат клона не отображается до ввода цены.</p>
+     <div class="yota-changelog-version">Версия 2.2</div>
+     <p>• Восстановлено обязательное правило Клона: минимальная абонентская плата — 400 ₽/мес. Ручной ввод ниже минимума автоматически ограничивается; пустое поле не заполняется стартовой ценой.</p>
+     <p>• Кнопка закрытия клиентского баннера перенесена безопасную область чтобы не перекрываться интерфейсом Telegram и смартфона.</p>
+     <p>• Повторное нажатие на выбранный тариф МегаФона или Yota снимает выбор и возвращает экран в исходное состояние.</p>
+     <p>• Исправлено отображение ежемесячной цены абонементов Клона: для тарифа 400 ₽ цена составляет 360 ₽/мес за 3 месяца, 340 ₽/мес за 6 месяцев и 320 ₽/мес за 12 месяцев.</p>
+     <p>• Переключатель темы размещён рядом с заголовком страницы; заголовок адаптирован по ширине.</p>
+     <div class="changelog-version">Версия 2.1.10</div>
+     <p>• Переключатель темы заменён на компактный переключатель</p>
+     <p>• Переключатель размещён над содержимым страницы: он больше не закреплён поверх экрана и не перекрывает элементы при прокрутке.</p>
+     <div class="changelog-version">Версия 2.1.9</div>
+     <p>• Исправлена разовая стоимость SIM для «МегаСемьи»: +100 ₽ к МАП за каждую SIM-карту участника (включая бесплатные места в тарифах «Семейный +» и «ВИП +»).</p>
+     <p>• Добавлен выбор количества участников «МегаСемьи» — от 1 до 5.</p>
+     <p>• За каждого платного участника добавляется 150 ₽ к МАП за 15 дней и 300 ₽ к абонентской плате за 30 дней.</p>
+     <p>• Учтены бесплатные места: 1 участник в тарифе «Семейный +» и 2 участника в тарифе «ВИП +».</p>
+     <p>• Скидка абонемента применяется только к стоимости тарифа. АП платных участников добавляется отдельно, без скидки, за каждый месяц; расчётный итог и баннер используют одинаковую формулу.</p>
+     <p>• Разовая стоимость SIM и доплата за участников не участвуют в расчёте скидки и выгоды по абонементу.</p>
+    </div>
+   </details>
+  </div>
+ </div>
+ <nav class="bottom-nav" aria-label="Основная навигация">
+  <button type="button" class="nav-item" id="nav-clone" onclick="switchTab('clone')" aria-label="Клонирование">
+<span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></span>
+<span>Клон</span>
+</button>
+  <button type="button" class="nav-item active" id="nav-tariffs" onclick="switchTab('tariffs')" aria-label="МегаФон">
+<span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></span>
+<span>МегаФон</span>
+</button>
+  <button type="button" class="nav-item" id="nav-yota" onclick="switchTab('yota')" aria-label="Yota">
+<span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 7.9 7h-4.1c-.2-2.1-.8-4-1.7-5.5A8 8 0 0 1 12 4zm-2.1 1.5C9 7 8.4 8.9 8.2 11H4.1a8 8 0 0 1 5.8-5.5zM4.1 13h4.1c.2 2.1.8 4 1.7 5.5A8 8 0 0 1 4.1 13zm7.9 7c-1-1.3-1.6-3.9-1.8-7h3.6c-.2 3.1-.8 5.7-1.8 7zm1.8-9h-3.6c.2-3.1.8-5.7 1.8-7 1 1.3 1.6 3.9 1.8 7zm.3 7.5c.9-1.5 1.5-3.4 1.7-5.5h4.1a8 8 0 0 1-5.8 5.5z"/></svg></span>
+<span>Yota</span>
+</button>
+ </nav>
+ <div class="app-version-footer">Версия 2.4.1 • Актуально на 11.12.2026</div>
+ <div id="clientBanner" class="banner-overlay">
+  <div class="banner-card">
+   <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
+   <div class="b-subtitle" id="bSubtitle" style="display: none;"></div>
+   <h1 class="b-title" id="bTitle">Персональное предложение</h1>
+   <div class="b-specs-grid" id="bSpecsGrid">
+    <div class="b-spec-item">
+     <div class="b-spec-val" id="bGb">—</div>
+     <div class="b-spec-lbl">Интернет</div>
+    </div>
+    <div class="b-spec-item">
+     <div class="b-spec-val" id="bMin">—</div>
+     <div class="b-spec-lbl">Минуты</div>
+    </div>
+    <div class="b-spec-item">
+     <div class="b-spec-val" id="bSms">100</div>
+     <div class="b-spec-lbl">SMS</div>
+    </div>
+   </div>
+   <div id="bExtra" class="b-extra-badge" style="display: none;"></div>
+   <div id="bInetBox" class="b-inet-box" style="display: none;">
+    <div class="b-inet-head">
+     <span id="bInetTitle">🌐 Дом. интернет 100 Мбит/с</span>
+     <span id="bInetPrice">490 ₽/мес</span>
+    </div>
+    <div id="bInetPromo" class="b-inet-promo" style="display: none;">🎁 Первые 3 месяца бесплатно (0 ₽)</div>
+   </div>
+   <div class="b-price-box" id="bPriceBox">
+    <div class="b-price-label" id="bPriceLabel" style="display: none;"></div>
+    <div class="b-price-main" id="bPriceMain">0 ₽ / 30 дней</div>
+    <div class="b-price-sub" id="bPriceSub"></div>
+   </div>
+   <div id="bSaveBox" class="b-save-box" style="display: none;"></div>
+  </div>
+ </div>
+</body>
+
+<style>* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
             font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
             margin: 0;
@@ -718,286 +991,7 @@
         .theme-toggle[aria-pressed="true"] { background:#26364d; border-color:#526782; }
         .theme-toggle[aria-pressed="true"] .theme-toggle-thumb { transform:translateX(26px); background:#101b2c; color:#c4b5fd; }
         body.dark-theme .theme-toggle { box-shadow:0 2px 8px rgba(0,0,0,.3); }
-        @media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle-thumb { transition:none !important; } }
-
-    </style>
-</head>
-<body>
-<div id="page-clone" class="page">
-    <div class="card transfer-page-header">
-        <div class="page-heading-with-theme"><h1 class="page-title-strip clone-title-strip">Копирование Тарифа</h1><div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div></div>
-    </div>
-
-    <div class="card">
-        <h2>Калькулятор абонементов</h2>
-
-        <div class="pkg-grid">
-            <div class="pkg-box">
-                <input type="number" id="cloneMin" placeholder="Минуты" value="2000" max="2000" oninput="enforceLimit(this, 2000, 'Максимум 2000 минут')">
-                <span class="pkg-limit-note">Максимум 2000 мин.</span>
-            </div>
-            <div class="pkg-box">
-                <input type="number" id="cloneGb" placeholder="ГБ интернета" max="300" disabled oninput="enforceLimit(this, 300, 'Максимум 300 ГБ (или Безлимит)')">
-                <label class="chk-label"><input type="checkbox" id="cloneGbUnlim" checked onchange="toggleUnlim('cloneGb', 'cloneGbUnlim')"> Безлимитно ГБ</label>
-            </div>
-        </div>
-        <div id="limitToast" class="limit-toast"></div>
-        <div class="sms-fixed-note">✉️ В любом варианте клона включено: <b>100 SMS</b></div>
-
-        <input type="number" id="fee" min="400" step="1" placeholder="Абон. плата (мин. 400)" oninput="onManualFeeInput()">
-        <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
-        <div id="cloneOutput" class="result clone-res" style="display:none;"></div>
-    </div>
-
-    <div class="card">
-        <button type="button" class="megafon-header-strip clone-accordion" id="cloneAccordionBtn" aria-expanded="false" aria-controls="cloneOptionalPanel" onclick="toggleCloneOptional()">
-            Дополнительные параметры<span id="cloneAccordionArrow" aria-hidden="true">＋</span>
-        </button>
-        <div class="clone-always-options">
-        <label class="ms-toggle-box" for="cloneMsCheck">
-            <div class="ms-toggle-left">
-                <input type="checkbox" id="cloneMsCheck" onchange="toggleMsCount('clone')">
-                <div>
-                    <div class="ms-toggle-title">С МегаСемьёй</div>
-                    <div class="ms-toggle-sub">До 5 участников • +150 ₽ к МАП и +300 ₽/мес за каждого платного</div>
-                </div>
-            </div>
-            <div class="ms-count-row" id="cloneMsCountRow" style="display:none;">
-                <span>Участников в группе:</span>
-                <select id="cloneMsCount" onchange="calcManual()">
-                    <option value="1">1 участник</option><option value="2">2 участника</option><option value="3">3 участника</option><option value="4">4 участника</option><option value="5">5 участников</option>
-                </select>
-            </div>
-        </label>
-
-        <div class="inet-toggle-box">
-            <label class="inet-toggle-head" for="cloneInetCheck">
-                <input type="checkbox" id="cloneInetCheck" onchange="toggleCloneInet()">
-                <div>
-                    <div class="inet-toggle-title">Добавить домашний интернет</div>
-                    <div class="inet-toggle-sub">490 ₽ (100 Мбит) / 590 ₽ (500 Мбит)</div>
-                </div>
-            </label>
-            <div class="inet-sub-panel" id="cloneInetPanel">
-                <div class="speed-btns">
-                    <button type="button" class="spd-btn active" id="cloneSpd100" onclick="setCloneInetSpeed(100)">100 Мбит/с (490 ₽)</button>
-                    <button type="button" class="spd-btn" id="cloneSpd500" onclick="setCloneInetSpeed(500)">500 Мбит/с (590 ₽)</button>
-                </div>
-                <label class="chk-label" style="color:#1e40af;">
-                    <input type="checkbox" id="cloneInetPromo3" style="accent-color:#2563eb;" onchange="calcManual()">
-                    🎁 Первые 3 месяца бесплатно
-                </label>
-            </div>
-        </div>
-
-        </div>
-        <div id="cloneOptionalPanel" class="clone-optional-panel" hidden>
-        <input type="number" id="baseFee" placeholder="Исходная цена тарифа (₽)" oninput="calcClone()">
-        <input type="number" id="cloneDiscount" min="0" max="99" step="1" inputmode="numeric"
-               placeholder="Скидка на клон (%) — пусто = 0%" oninput="calcClone()">
-        
-        </div>
-    </div>
-</div>
-<div id="page-tariffs" class="page active">
-    <div class="card" style="padding-bottom: 10px;">
-        <div class="page-heading-with-theme"><h2 class="page-title-strip megafon-title-strip">Тарифы МегаФон</h2><div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div></div>
-        <div class="tariff-grid" id="tariffGrid">
-            <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
-                <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
-                <span class="ms-tag">МегаСемья</span>
-            </button>
-            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум', 550)">
-                <div><div class="t-name">Минимум</div><div class="t-price">550 ₽ за 30 дней</div><div class="t-specs">10 ГБ • 200 мин • 30 SMS</div></div>
-            </button>
-            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Минимум +', 650)">
-                <div><div class="t-name">Минимум +</div><div class="t-price">650 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 400 мин • 30 SMS</div></div>
-            </button>
-            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Максимум', 800)">
-                <div><div class="t-name">Максимум</div><div class="t-price">800 ₽ за 30 дней</div><div class="t-specs">50 ГБ • 800 мин • 300 SMS</div></div>
-            </button>
-            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Оптимальный', 950)">
-                <div><div class="t-name">Оптимальный</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1500 мин • 300 SMS</div></div>
-            </button>
-            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Безлимит +', 950)">
-                <div><div class="t-name">Безлимит +</div><div class="t-price">950 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 800 мин • 300 SMS</div></div>
-            </button>
-            <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Продвинутый', 1000)">
-                <div><div class="t-name">Продвинутый</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2000 мин • 300 SMS</div></div>
-            </button>
-            <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'Семейный +', 1250)">
-                <div><div class="t-name">Семейный +</div><div class="t-price">1250 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2500 мин • 300 SMS</div></div>
-                <span class="ms-tag">МегаСемья (1 бесплатно)</span>
-            </button>
-            <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'ВИП +', 1600)">
-                <div><div class="t-name">ВИП +</div><div class="t-price">1600 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 4000 мин • 300 SMS</div></div>
-                <span class="ms-tag">МегаСемья (2 бесплатно)</span>
-            </button>
-        </div>
-        <h3 style="margin:18px 0 10px;">Тарифы для устройств</h3>
-        <div class="tariff-grid" id="deviceTariffGrid">
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 35 ГБ', 700, 0)"><div><div class="t-name">Тариф 35 ГБ</div><div class="t-price">700 ₽ за 30 дней</div></div></button>
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 60 ГБ', 1000, 30)"><div><div class="t-name">Тариф 60 ГБ</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонентом</div></div></button>
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 100 ГБ', 1300, 30)"><div><div class="t-name">Тариф 100 ГБ</div><div class="t-price">1300 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонементом</div></div></button>
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 300 ГБ', 3000, 50)"><div><div class="t-name">Тариф 300 ГБ</div><div class="t-price">3000 ₽ за 30 дней</div><div class="t-specs">+50 ГБ с абонементом</div></div></button>
-            <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 2 ГБ', 200, -1)"><div><div class="t-name">Тариф 2 ГБ</div><div class="t-price">200 ₽ за 30 дней</div><div class="t-specs">2 ГБ • 100 мин • 100 SMS</div></div></button>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2 id="selectedTariffTitle">Расчет по тарифу</h2>
-
-        <label class="ms-toggle-box" id="tariffMsBox" for="tariffMsCheck" style="display: none;">
-            <div class="ms-toggle-left">
-                <input type="checkbox" id="tariffMsCheck" onchange="toggleMsCount('msk')">
-                <div>
-                    <div class="ms-toggle-title">С МегаСемьёй</div>
-                    <div class="ms-toggle-sub" id="tariffMsSub">До 5 участников в группе</div>
-                </div>
-            </div>
-            <div class="ms-count-row" id="tariffMsCountRow" style="display:none;">
-                <span>Участников в группе:</span>
-                <select id="tariffMsCount" onchange="recalcMsk()">
-                    <option value="1">1 участник</option><option value="2">2 участника</option><option value="3">3 участника</option><option value="4">4 участника</option><option value="5">5 участников</option>
-                </select>
-            </div>
-        </label>
-
-        <div class="inet-toggle-box" id="tariffInetBox" style="display: none;">
-            <label class="inet-toggle-head" for="tariffInetCheck">
-                <input type="checkbox" id="tariffInetCheck" onchange="toggleMoscowInet()">
-                <div>
-                    <div class="inet-toggle-title">Добавить домашний интернет</div>
-                    <div class="inet-toggle-sub" id="tariffInetSub">Спеццена к тарифу</div>
-                </div>
-            </label>
-            <div class="inet-sub-panel" id="tariffInetPanel">
-                <div class="speed-btns">
-                    <button type="button" class="spd-btn active" id="mskSpd100" onclick="setMoscowInetSpeed(100)">100 Мбит/с</button>
-                    <button type="button" class="spd-btn" id="mskSpd500" onclick="setMoscowInetSpeed(500)">500 Мбит/с</button>
-                </div>
-                <label class="chk-label" style="color:#1e40af;">
-                    <input type="checkbox" id="tariffInetPromo3" style="accent-color:#2563eb;" onchange="recalcMsk()">
-                    🎁 Первые 3 месяца бесплатно
-                </label>
-            </div>
-        </div>
-
-        <div id="outputTariff" class="result">Нажмите на любой тариф выше</div>
-    </div>
-</div>
-
-
-<div id="page-yota" class="page yota-page">
-    <div class="card">
-        <div class="page-heading-with-theme"><div class="page-title-strip yota-title-strip">YOTA</div><div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div></div>
-        <h2 id="yotaHeading">Выберите абонемент</h2>
-        <div class="yota-plan-grid">
-            <button class="yota-plan-btn" onclick="selectYotaPlan(this, 3)">
-                <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 3 месяца</span><span class="yota-plan-price">1 793 ₽</span></div>
-                <div class="yota-plan-specs">100 минут • 50 ГБ</div>
-            </button>
-            <button class="yota-plan-btn" onclick="selectYotaPlan(this, 6)">
-                <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 6 месяцев</span><span class="yota-plan-price">3 083 ₽</span></div>
-                <div class="yota-plan-specs">100 минут • 50 ГБ</div>
-            </button>
-            <button class="yota-plan-btn" onclick="selectYotaPlan(this, 12)">
-                <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 12 месяцев</span><span class="yota-plan-price">5 670 ₽</span></div>
-                <div class="yota-plan-specs">100 минут • 50 ГБ</div>
-            </button>
-            <button id="yotaMaxPlan" class="yota-plan-btn" onclick="selectYotaPlan(this, 'max')">
-                <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на Максимум</span><span class="yota-plan-price">1 350 ₽</span></div>
-                <div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
-            </button>
-        </div>
-        <details class="yota-changelog">
-            <summary>Список изменений</summary>
-            <div class="yota-changelog-content">
-                <div class="yota-changelog-version">Версия 2.4.1</div>
-                <p>• Добавлена отдельная линейка тарифов МегаФона для устройств: 2, 35, 60, 100 и 300 ГБ с отдельными правилами МАП и абонементов.</p>
-                <p>• Для тарифов 35, 60, 100 и 300 ГБ применяются абонементы со скидками 20% на 6 месяцев и 30% на 12 месяцев; тариф 300 ГБ доступен только с абонементом на 12 месяцев.</p>
-                <p>• Скорректирован расчёт МАП и абонемента: учтена половина месячной АП, уже включённая в МАП, а клиентский стартовый платёж рассчитывается с добавлением 150 ₽ активации.</p>
-                <p>• Дополнительные +30 ГБ для тарифов 60 и 100 ГБ и +50 ГБ для 300 ГБ показываются только при подключённом абонементе.</p>
-                <div class="yota-changelog-version">Версия 2.3</div>
-                <p>• Для МП5 установлен отдельный базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток). Первый участник «МегаСемьи» не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽. Цена тарифа и ежемесячная плата за участников не изменены.</p>
-                <p>• Исправлено количество SMS в тарифах МегаФона: 300 SMS в «Оптимальный», «Безлимит +», «ВИП +», «Максимум», «Продвинутый» и «Семейный +»; 100 SMS в МП5; 30 SMS в «Минимум» и «Минимум +».</p>
-                <p>• Поля минут, ГБ и переключатель «Безлимитно ГБ» перенесены на главный экран Клона — над полем цены для расчёта абонементов.</p>
-                <p>• Блоки «МегаСемья» и «Добавить домашний интернет» вынесены из спойлера и теперь всегда отображаются на экране.</p>
-                <p>• В спойлере «Дополнительные параметры» оставлены только исходная цена тарифа и поле ручного ввода скидки на клон.</p>
-                <p>• Фиксированная скидка 20% заменена на настраиваемый процент от 0 до 99%; пустое поле означает 0%.</p>
-                <p>• Убрана пустая подсказка о необходимости ввести исходную цену: результат клона не отображается до ввода цены.</p>
-                <div class="yota-changelog-version">Версия 2.2</div>
-                <p>• Восстановлено обязательное правило Клона: минимальная абонентская плата — 400 ₽/мес. Ручной ввод ниже минимума автоматически ограничивается; пустое поле не заполняется стартовой ценой.</p>
-                <p>• Кнопка закрытия клиентского баннера перенесена безопасную область чтобы не перекрываться интерфейсом Telegram и смартфона.</p>
-                <p>• Повторное нажатие на выбранный тариф МегаФона или Yota снимает выбор и возвращает экран в исходное состояние.</p>
-                <p>• Исправлено отображение ежемесячной цены абонементов Клона: для тарифа 400 ₽ цена составляет 360 ₽/мес за 3 месяца, 340 ₽/мес за 6 месяцев и 320 ₽/мес за 12 месяцев.</p>
-                <p>• Переключатель темы размещён рядом с заголовком страницы; заголовок адаптирован по ширине.</p>
-                <div class="changelog-version">Версия 2.1.10</div>
-                <p>• Переключатель темы заменён на компактный переключатель</p>
-                <p>• Переключатель размещён над содержимым страницы: он больше не закреплён поверх экрана и не перекрывает элементы при прокрутке.</p>
-                <div class="changelog-version">Версия 2.1.9</div>
-                <p>• Исправлена разовая стоимость SIM для «МегаСемьи»: +100 ₽ к МАП за каждую SIM-карту участника (включая бесплатные места в тарифах «Семейный +» и «ВИП +»).</p>
-                <p>• Добавлен выбор количества участников «МегаСемьи» — от 1 до 5.</p>
-                <p>• За каждого платного участника добавляется 150 ₽ к МАП за 15 дней и 300 ₽ к абонентской плате за 30 дней.</p>
-                <p>• Учтены бесплатные места: 1 участник в тарифе «Семейный +» и 2 участника в тарифе «ВИП +».</p>
-                <p>• Скидка абонемента применяется только к стоимости тарифа. АП платных участников добавляется отдельно, без скидки, за каждый месяц; расчётный итог и баннер используют одинаковую формулу.</p>
-                <p>• Разовая стоимость SIM и доплата за участников не участвуют в расчёте скидки и выгоды по абонементу.</p>
-            </div>
-        </details>
-    </div>
-</div>
-
-<nav class="bottom-nav" aria-label="Основная навигация">
-    <button type="button" class="nav-item" id="nav-clone" onclick="switchTab('clone')" aria-label="Клонирование">
-        <span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></span>
-        <span>Клон</span>
-    </button>
-    <button type="button" class="nav-item active" id="nav-tariffs" onclick="switchTab('tariffs')" aria-label="МегаФон">
-        <span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></span>
-        <span>МегаФон</span>
-    </button>
-    <button type="button" class="nav-item" id="nav-yota" onclick="switchTab('yota')" aria-label="Yota">
-        <span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 7.9 7h-4.1c-.2-2.1-.8-4-1.7-5.5A8 8 0 0 1 12 4zm-2.1 1.5C9 7 8.4 8.9 8.2 11H4.1a8 8 0 0 1 5.8-5.5zM4.1 13h4.1c.2 2.1.8 4 1.7 5.5A8 8 0 0 1 4.1 13zm7.9 7c-1-1.3-1.6-3.9-1.8-7h3.6c-.2 3.1-.8 5.7-1.8 7zm1.8-9h-3.6c.2-3.1.8-5.7 1.8-7 1 1.3 1.6 3.9 1.8 7zm.3 7.5c.9-1.5 1.5-3.4 1.7-5.5h4.1a8 8 0 0 1-5.8 5.5z"/></svg></span>
-        <span>Yota</span>
-    </button>
-</nav>
-<div class="app-version-footer">Версия 2.4.1 • Актуально на 11.12.2026</div>
-
-<div id="clientBanner" class="banner-overlay">
-    <div class="banner-card">
-        <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
-        <div class="b-subtitle" id="bSubtitle" style="display: none;"></div>
-        <h1 class="b-title" id="bTitle">Персональное предложение</h1>
-
-        <div class="b-specs-grid" id="bSpecsGrid">
-            <div class="b-spec-item"><div class="b-spec-val" id="bGb">—</div><div class="b-spec-lbl">Интернет</div></div>
-            <div class="b-spec-item"><div class="b-spec-val" id="bMin">—</div><div class="b-spec-lbl">Минуты</div></div>
-            <div class="b-spec-item"><div class="b-spec-val" id="bSms">100</div><div class="b-spec-lbl">SMS</div></div>
-        </div>
-
-        <div id="bExtra" class="b-extra-badge" style="display: none;"></div>
-
-        <div id="bInetBox" class="b-inet-box" style="display: none;">
-            <div class="b-inet-head">
-                <span id="bInetTitle">🌐 Дом. интернет 100 Мбит/с</span>
-                <span id="bInetPrice">490 ₽/мес</span>
-            </div>
-            <div id="bInetPromo" class="b-inet-promo" style="display: none;">🎁 Первые 3 месяца бесплатно (0 ₽)</div>
-        </div>
-
-        <div class="b-price-box" id="bPriceBox">
-            <div class="b-price-label" id="bPriceLabel" style="display: none;"></div>
-            <div class="b-price-main" id="bPriceMain">0 ₽ / 30 дней</div>
-            <div class="b-price-sub" id="bPriceSub"></div>
-        </div>
-
-        <div id="bSaveBox" class="b-save-box" style="display: none;"></div>
-    </div>
-</div>
-
-<script>
-
-const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+        @media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle-thumb { transition:none !important; } }</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-toggle').forEach(btn => {
@@ -1400,7 +1394,7 @@ function openDeviceBanner(months, mapFee, abonement, total, name, gb, min, sms, 
 
     const sub = document.getElementById('bSubtitle');
     sub.style.display = 'inline-block';
-    sub.textContent = 'Тарифы для устройств • МегаФон';
+    sub.textContent = 'Тарифы для устройств';
     document.getElementById('bTitle').textContent = '📱 «' + name + '»';
     const eligibleBonusGb = (months !== 0 && months !== 'none') ? bonusGb : 0;
     document.getElementById('bGb').textContent = gb + (eligibleBonusGb > 0 ? ` ГБ (+${eligibleBonusGb} ГБ)` : ' ГБ');
@@ -1415,7 +1409,7 @@ function openDeviceBanner(months, mapFee, abonement, total, name, gb, min, sms, 
     const priceSub = document.getElementById('bPriceSub');
     const saveBox = document.getElementById('bSaveBox');
 
-    // Клиентский баннер: не раскрываем МАП и сотрудническую разбивку.
+    // Клиентский баннер
     if (months === 0) {
         priceLabel.style.display = 'block';
         priceLabel.textContent = 'Абонентская плата за 30 дней';
@@ -1708,7 +1702,4 @@ if (tg) {
     // Красим шапку при старте
     if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
     if (tg.setBackgroundColor) tg.setBackgroundColor(getThemeHeaderColor());
-}
-</script>
-</body>
-</html>
+}</script></html>
