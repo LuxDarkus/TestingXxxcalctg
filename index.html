@@ -196,10 +196,10 @@
     <summary>Список изменений</summary>
     <div class="yota-changelog-content">
      <div class="yota-changelog-version">Версия 2.4.4</div>
-     <p>• Плавная прокрутка после выбора любого тарифа МегаФона, позиционирует заголовок выбранного тарифа у верхнего края экрана.</p>
-     <div class="yota-changelog-version">Версия 2.4.3</div>
-     <p>• Добавлена кнопка клиентского баннера для тарифа 2 ГБ без абонемента; повторное нажатие снимает выбор тарифа для устройств.</p>
-     <div class="yota-changelog-version">Версия 2.4.2</div>
+      <p>• Плавная прокрутка после выбора любого тарифа МегаФона, включая основную линейку, позиционирует заголовок выбранного тарифа у верхнего края экрана.</p>
+      <div class="yota-changelog-version">Версия 2.4.3</div>
+      <p>• Добавлена кнопка клиентского баннера для тарифа 2 ГБ без абонемента; повторное нажатие снимает выбор тарифа для устройств.</p>
+      <div class="yota-changelog-version">Версия 2.4.2</div>
      <p>• Исправлены незначительные ошибки оформления</p>
      <div class="yota-changelog-version">Версия 2.4.1</div>
      <p>• Добавлена отдельная линейка тарифов МегаФона для устройств: 2, 35, 60, 100 и 300 ГБ с отдельными правилами МАП и абонементов.</p>
@@ -1463,8 +1463,21 @@ function scrollToSelectedTariffHeading() {
     requestAnimationFrame(() => {
         const heading = document.getElementById('selectedTariffTitle');
         if (!heading) return;
-        const top = heading.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
+
+        // Telegram's top controls occupy the content-safe area. Align the heading
+        // directly below those controls rather than against the physical screen top.
+        const telegramContentInset = Number(tg && tg.contentSafeAreaInset && tg.contentSafeAreaInset.top) || 0;
+        const telegramSafeInset = Number(tg && tg.safeAreaInset && tg.safeAreaInset.top) || 0;
+        const topControlsFallback = 64;
+        const offset = telegramContentInset > 0
+            ? telegramContentInset
+            : telegramSafeInset + topControlsFallback;
+
+        const headingTop = heading.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+            top: Math.max(0, headingTop - offset),
+            behavior: 'smooth'
+        });
     });
 }
 
