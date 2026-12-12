@@ -1361,7 +1361,7 @@ function selectDeviceTariff(btn, name, price, bonusGb) {
 function buildDeviceTariffHtml(t) {
     if (t.bonusGb === -1) {
         return `<div class="no-ab-box">
-            <div class="no-ab-title">Тариф без абонемента</div>
+            <div class="no-ab-title">бБез абонемента (30 дней)</div>
             <div class="no-ab-row"><span>МАП:</span><span class="start-price">450 ₽</span></div>
             <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">200 ₽/мес</span></div>
             <button class="banner-trigger-btn red-btn" onclick="openDeviceBanner(0, 450, 200, 650, 'Тариф 2 ГБ', 2, 100, 100, 0)">Показать баннер (без абонемента)</button>
@@ -1402,7 +1402,7 @@ function buildDeviceTariffHtml(t) {
             <div class="res-main-line"><b>${p.l}${t.bonusGb>0 ? ` • +${t.bonusGb} ГБ` : ''}</b><span class="price">${clientTotal} ₽</span></div>
             <div class="sub-sum"> МАП ${map} ₽ + абонемент ${employeeAbon} ₽</div>
             <div class="sub-sum">Итого: <b>${clientTotal} ₽</b> • ${monthly} ₽/мес</div>
-            <span class="save-badge">Скидка: ${Math.round(t.price*p.m*(1-p.d))} ₽</span>
+            <span class="save-badge">Общая выгода: ${Math.round(t.price*p.m*(1-p.d))} ₽</span>
             <button class="banner-trigger-btn" onclick="openDeviceBanner(${p.m}, ${map}, ${abonFull}, ${clientTotal}, '${t.name}', ${gb}, 0, 0, ${t.bonusGb})">Показать баннер (${p.m} мес.)</button>
         </div>`;
     });
