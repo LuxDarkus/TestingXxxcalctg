@@ -195,7 +195,10 @@
    <details class="yota-changelog">
     <summary>Список изменений</summary>
     <div class="yota-changelog-content">
-     <div class="yota-changelog-version">Версия 2.4.4</div>
+     <div class="yota-changelog-version">Версия 2.4.5</div>
+       <p>• В тарифах для устройств округляется только МАП; стоимость абонемента рассчитывается без округления, к ней добавляется 150 ₽ активации.</p>
+       <p>• Убрана строка «Состав» из карточек тарифов для устройств.</p>
+       <div class="yota-changelog-version">Версия 2.4.4</div>
       <p>• Плавная прокрутка после выбора любого тарифа МегаФона, включая основную линейку, позиционирует заголовок выбранного тарифа у верхнего края экрана.</p>
       <div class="yota-changelog-version">Версия 2.4.3</div>
       <p>• Добавлена кнопка клиентского баннера для тарифа 2 ГБ без абонемента; повторное нажатие снимает выбор тарифа для устройств.</p>
@@ -249,7 +252,7 @@
 <span>Yota</span>
 </button>
  </nav>
- <div class="app-version-footer">Версия 2.4.4 • Актуально на 12.12.2026</div>
+ <div class="app-version-footer">Версия 2.4.5 • Актуально на 12.12.2026</div>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -1361,7 +1364,6 @@ function buildDeviceTariffHtml(t) {
             <div class="no-ab-title">Тариф без абонемента</div>
             <div class="no-ab-row"><span>МАП (фиксированный):</span><span class="start-price">450 ₽</span></div>
             <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">200 ₽/мес</span></div>
-            <div class="sub-sum">Состав: 2 ГБ • 100 мин • 100 SMS</div>
             <button class="banner-trigger-btn red-btn" onclick="openDeviceBanner(0, 450, 200, 650, 'Тариф 2 ГБ', 2, 100, 100, 0)">Показать баннер (без абонемента)</button>
         </div>
         <div class="ab-section-title">Абонементы</div>
@@ -1378,22 +1380,23 @@ function buildDeviceTariffHtml(t) {
             <button class="banner-trigger-btn" onclick="openDeviceBanner('forever', 450, 4800, 5250, 'Тариф 2 ГБ', 2, 100, 100, 0)">Показать баннер («Навсегда»)</button>
         </div>`;
     }
+    // Общее правило для всех тарифов устройств 35/60/100/300 ГБ:
+    // округляем только МАП; тариф 2 ГБ обработан отдельной веткой выше.
     const map = roundMega((t.price / 2) + 150);
     let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (30 дней)</div>
         <div class="no-ab-row"><span>МАП (50% АП + 150 ₽ активация):</span><span class="start-price">${map} ₽</span></div>
         <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">${t.price} ₽/мес</span></div>
-        <div class="sub-sum">Состав: ${t.price} ₽ тариф • ${t.name}</div>
         <button class="banner-trigger-btn red-btn" onclick="openDeviceBanner(0, ${map}, ${t.price}, ${map+t.price}, '${t.name}', ${t.name.includes('35') ? 35 : t.name.includes('60') ? 60 : t.name.includes('100') ? 100 : 300}, 0, 0, ${t.bonusGb})">Показать баннер (без абонемента)</button></div>
         <div class="ab-section-title">Абонементы со скидкой</div>`;
     const plans = t.name.includes('300')
         ? [{m:12,d:.70,l:'12 месяцев (-30%)'}]
         : [{m:6,d:.80,l:'6 месяцев (-20%)'},{m:12,d:.70,l:'12 месяцев (-30%)'}];
     plans.forEach(p=>{
-        // Full discounted abonement amount (rounded by the existing MegaFon rounding rule).
-        const abonFull = roundMega(t.price*p.m*p.d);
-        // Customer pays the abonement amount plus activation fee only. Half of the monthly AP
-        // is already included in MAP, so it is deducted from the employee abonement component.
-        const clientTotal = abonFull + 150;
+        // Для каждого тарифа устройств (35/60/100/300 ГБ) абонемент не округляем.
+        // Округление применяется только к МАП в переменной map выше.
+        const abonFull = Number((t.price * p.m * p.d).toFixed(2));
+        // К точной стоимости абонемента добавляется 150 ₽ активации.
+        const clientTotal = Number((abonFull + 150).toFixed(2));
         const employeeAbon = clientTotal - map;
         const monthly = Math.round(t.price*p.d);
         const gb = t.name.includes('35') ? 35 : t.name.includes('60') ? 60 : t.name.includes('100') ? 100 : 300;
