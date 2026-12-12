@@ -195,6 +195,10 @@
    <details class="yota-changelog">
     <summary>Список изменений</summary>
     <div class="yota-changelog-content">
+     <div class="yota-changelog-version">Версия 2.4.4</div>
+     <p>• Плавная прокрутка после выбора любого тарифа МегаФона, позиционирует заголовок выбранного тарифа у верхнего края экрана.</p>
+     <div class="yota-changelog-version">Версия 2.4.3</div>
+     <p>• Добавлена кнопка клиентского баннера для тарифа 2 ГБ без абонемента; повторное нажатие снимает выбор тарифа для устройств.</p>
      <div class="yota-changelog-version">Версия 2.4.2</div>
      <p>• Исправлены незначительные ошибки оформления</p>
      <div class="yota-changelog-version">Версия 2.4.1</div>
@@ -245,7 +249,7 @@
 <span>Yota</span>
 </button>
  </nav>
- <div class="app-version-footer">Версия 2.4.2 • Актуально на 12.12.2026</div>
+ <div class="app-version-footer">Версия 2.4.4 • Актуально на 12.12.2026</div>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -1330,7 +1334,17 @@ function calcManual() {
 
 let selectedDeviceTariff = null;
 function selectDeviceTariff(btn, name, price, bonusGb) {
+    const wasSelected = btn.classList.contains('selected');
     document.querySelectorAll('#tariffGrid .tariff-btn, #deviceTariffGrid .tariff-btn').forEach(b => b.classList.remove('selected'));
+    if (wasSelected) {
+        selectedDeviceTariff = null;
+        document.getElementById('selectedTariffTitle').textContent = 'Расчет по тарифу';
+        document.getElementById('tariffMsBox').style.display = 'none';
+        document.getElementById('tariffInetBox').style.display = 'none';
+        document.getElementById('tariffInetPanel').style.display = 'none';
+        document.getElementById('outputTariff').innerHTML = 'Нажмите на любой тариф выше';
+        return;
+    }
     btn.classList.add('selected');
     selectedDeviceTariff = {name, price, bonusGb};
     document.getElementById('selectedTariffTitle').textContent = 'Тариф «' + name + '»';
@@ -1338,6 +1352,8 @@ function selectDeviceTariff(btn, name, price, bonusGb) {
     document.getElementById('tariffInetBox').style.display = 'none';
     document.getElementById('tariffInetPanel').style.display = 'none';
     document.getElementById('outputTariff').innerHTML = buildDeviceTariffHtml(selectedDeviceTariff);
+    // Заголовок выбранного тарифа позиционируется у верхнего края экрана.
+    scrollToSelectedTariffHeading();
 }
 function buildDeviceTariffHtml(t) {
     if (t.bonusGb === -1) {
@@ -1346,6 +1362,7 @@ function buildDeviceTariffHtml(t) {
             <div class="no-ab-row"><span>МАП (фиксированный):</span><span class="start-price">450 ₽</span></div>
             <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">200 ₽/мес</span></div>
             <div class="sub-sum">Состав: 2 ГБ • 100 мин • 100 SMS</div>
+            <button class="banner-trigger-btn red-btn" onclick="openDeviceBanner(0, 450, 200, 650, 'Тариф 2 ГБ', 2, 100, 100, 0)">Показать баннер (без абонемента)</button>
         </div>
         <div class="ab-section-title">Абонементы</div>
         <div class="res-block">
@@ -1442,6 +1459,15 @@ function openDeviceBanner(months, mapFee, abonement, total, name, gb, min, sms, 
         if (tg.BackButton) tg.BackButton.show();
     }
 }
+function scrollToSelectedTariffHeading() {
+    requestAnimationFrame(() => {
+        const heading = document.getElementById('selectedTariffTitle');
+        if (!heading) return;
+        const top = heading.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
+    });
+}
+
 function selectMoscowTariff(btn, name, price) {
     const wasSelected = btn.classList.contains('selected');
     document.querySelectorAll('.tariff-btn').forEach(b => b.classList.remove('selected'));
@@ -1487,6 +1513,7 @@ function selectMoscowTariff(btn, name, price) {
     document.getElementById('mskSpd500').textContent = `500 Мбит/с (${mskTariff.inet500} ₽)`;
 
     recalcMsk();
+    scrollToSelectedTariffHeading();
 }
 
 function toggleMoscowInet() {
