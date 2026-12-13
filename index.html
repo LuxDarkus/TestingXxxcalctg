@@ -298,9 +298,11 @@
             background: #f1f5f9;
             color: #1e293b;
         }
-        .page { display: none; max-width: 420px; margin: 0 auto; }
-        .page.active { display: block; animation: fadeIn 0.2s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        .page { display: none; max-width: 420px; margin: 0 auto; touch-action: pan-y; overscroll-behavior-x: contain; }
+        .page.active { display: block; }
+        @media (prefers-reduced-motion: reduce) {
+            .page, .nav-item, .nav-pill { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+        }
 
         .card {
             background: #ffffff;
@@ -1097,12 +1099,128 @@ function enforceLimit(inp, maxVal, msg) {
     }
 }
 
+const TAB_ORDER = ['clone', 'tariffs', 'yota'];
+let currentTab = document.querySelector('.page.active')?.id.replace('page-', '') || 'tariffs';
+let tabSwitchLock = false;
+const tabScrollPositions = { clone: 0, tariffs: 0, yota: 0 };
+
 function switchTab(tab) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    document.getElementById('page-' + tab).classList.add('active');
-    document.getElementById('nav-' + tab).classList.add('active');
+    if (!TAB_ORDER.includes(tab) || tab === currentTab || tabSwitchLock) return;
+
+    const outgoing = document.getElementById('page-' + currentTab);
+    const incoming = document.getElementById('page-' + tab);
+    const navItems = document.querySelectorAll('.nav-item');
+    if (!outgoing || !incoming) return;
+
+    tabScrollPositions[currentTab] = window.scrollY || document.documentElement.scrollTop || 0;
+    navItems.forEach(item => item.classList.toggle('active', item.id === 'nav-' + tab));
+
+    const direction = TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(currentTab) ? 1 : -1;
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    currentTab = tab;
+
+    if (reduceMotion || typeof outgoing.animate !== 'function') {
+        outgoing.classList.remove('active');
+        incoming.classList.add('active');
+        window.scrollTo(0, tabScrollPositions[tab] || 0);
+        return;
+    }
+
+    tabSwitchLock = true;
+    const pageStyle = {
+        position: 'fixed',
+        top: '0',
+        left: '50%',
+        width: '100%',
+        maxWidth: '420px',
+        height: '100%',
+        maxHeight: '100dvh',
+        overflowY: 'auto',
+        overflowX: 'hidden',
+        margin: '0',
+        padding: '14px 16px 88px',
+        boxSizing: 'border-box',
+        zIndex: '20',
+        background: getComputedStyle(document.body).backgroundColor || '#f1f5f9',
+        WebkitOverflowScrolling: 'touch'
+    };
+    const previousBodyOverflow = document.body.style.overflow;
+    const outgoingStyle = outgoing.getAttribute('style');
+    const incomingStyle = incoming.getAttribute('style');
+
+    Object.assign(outgoing.style, pageStyle);
+    Object.assign(incoming.style, pageStyle);
+    outgoing.style.transform = 'translateX(-50%)';
+    incoming.style.transform = 'translateX(-50%)';
+    incoming.classList.add('active');
+    outgoing.scrollTop = tabScrollPositions[TAB_ORDER[TAB_ORDER.indexOf(tab) - direction]] || tabScrollPositions[tab] || 0;
+    incoming.scrollTop = tabScrollPositions[tab] || 0;
+    document.body.style.overflow = 'hidden';
+
+    const distance = Math.max(window.innerWidth, 320);
+    const duration = 290;
+    const easing = 'cubic-bezier(.22,.75,.25,1)';
+    const outAnimation = outgoing.animate([
+        { transform: 'translateX(-50%)', opacity: 1 },
+        { transform: `translateX(calc(-50% + ${-direction * distance}px))`, opacity: .72 }
+    ], { duration, easing, fill: 'forwards' });
+    const inAnimation = incoming.animate([
+        { transform: `translateX(calc(-50% + ${direction * distance}px))`, opacity: .72 },
+        { transform: 'translateX(-50%)', opacity: 1 }
+    ], { duration, easing, fill: 'forwards' });
+
+    Promise.all([outAnimation.finished, inAnimation.finished]).catch(() => {}).finally(() => {
+        outgoing.classList.remove('active');
+        if (outgoingStyle === null) outgoing.removeAttribute('style');
+        else outgoing.setAttribute('style', outgoingStyle);
+        if (incomingStyle === null) incoming.removeAttribute('style');
+        else incoming.setAttribute('style', incomingStyle);
+        document.body.style.overflow = previousBodyOverflow;
+        window.scrollTo(0, tabScrollPositions[tab] || 0);
+        tabSwitchLock = false;
+    });
 }
+
+// Горизонтальный свайп переключает соседнюю вкладку; вертикальная прокрутка остаётся нативной.
+(() => {
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    const ignored = 'input, textarea, select, button, a, summary, [contenteditable="true"], .bottom-nav, .banner-overlay';
+
+    document.addEventListener('touchstart', event => {
+        if (event.touches.length !== 1 || tabSwitchLock) {
+            tracking = false;
+            return;
+        }
+        const target = event.target;
+        if (!(target instanceof Element) || target.closest(ignored)) {
+            tracking = false;
+            return;
+        }
+        if (!target.closest('.page.active')) {
+            tracking = false;
+            return;
+        }
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+        tracking = true;
+    }, { passive: true });
+
+    document.addEventListener('touchend', event => {
+        if (!tracking || event.changedTouches.length !== 1) return;
+        tracking = false;
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) < 65 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
+
+        const index = TAB_ORDER.indexOf(currentTab);
+        const nextIndex = dx < 0 ? index + 1 : index - 1;
+        if (nextIndex >= 0 && nextIndex < TAB_ORDER.length) switchTab(TAB_ORDER[nextIndex]);
+    }, { passive: true });
+
+    document.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+})();
 
 // Плавающая навигация скрывается при прокрутке вниз и возвращается при прокрутке вверх.
 // Я заебся с этой кнопкой :(
