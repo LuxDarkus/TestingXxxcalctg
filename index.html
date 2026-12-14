@@ -1147,7 +1147,9 @@ window.addEventListener('resize', () => renderWorkspace(false), { passive: true 
 if (workspaceViewport && workspaceTrack) {
     let tracking = false, horizontal = false;
     let sx = 0, sy = 0, lx = 0, lt = 0, vx = 0;
-    const excluded = 'input,textarea,select,option,button,a,summary,[contenteditable="true"],.bottom-nav,.banner-overlay';
+    const excluded = 'input,textarea,select,option,summary,[contenteditable="true"],.bottom-nav,.banner-overlay';
+    // Карточки и кнопки тарифов не исключаем: короткое касание по-прежнему
+    // вызывает их click, а горизонтальное движение перехватывается как свайп страницы.
     workspaceViewport.addEventListener('touchstart', e => {
         if (e.touches.length !== 1 || (e.target instanceof Element && e.target.closest(excluded))) {
             tracking = false; horizontal = false; return;
