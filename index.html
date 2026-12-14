@@ -169,6 +169,15 @@
 </label>
        </div>
       </div>
+      <label class="autopay-toggle-box" id="tariffAutopayBox" for="tariffAutopayCheck" style="display:none;">
+<div class="autopay-toggle-left">
+<input type="checkbox" id="tariffAutopayCheck" onchange="toggleTariffAutopay()">
+<div>
+<div class="autopay-toggle-title">Скидка 20% с автоплатежом</div>
+<div class="autopay-toggle-sub">Скидка на тариф при автоплатеже и пополнении на 1000 ₽</div>
+</div>
+</div>
+</label>
       <div id="outputTariff" class="result">Нажмите на любой тариф выше</div>
      </div>
     </div>
@@ -202,9 +211,15 @@
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
-       <div class="yota-changelog-version">Версия 2.5.0</div>
-     <p>•Изменения в логике навигации.</p>
-         <div class="yota-changelog-version">Версия 2.4.5</div>
+        <div class="yota-changelog-version">Версия 2.5.2</div>
+        <p>• При переключении на тарифы для устройств скидка 20% с автоплатежом автоматически отключается, чекбокс и модификатор скрываются.</p>
+        <div class="yota-changelog-version">Версия 2.5.1</div>
+        <p>• Добавлен модификатор «Скидка 20% с автоплатежом» для тарифов Минимум, Максимум, Оптимальный, Безлимит Плюс, Семейный Плюс, Продвинутый и ВИП Плюс.</p>
+        <p>• При активации скидки абонементы скрываются как несовместимая акция; в МАП добавляется 1000 ₽ за условие автоплатежа и пополнения.</p>
+        <p>• В клиентском баннере отображается полная месячная цена тарифа зачёркнутой и цена со скидкой 20%; модификатор не снижает ежемесячные начисления за МегаСемью и домашний интернет.</p>
+        <div class="yota-changelog-version">Версия 2.5.0</div>
+        <p>•Изменения в логике навигации.</p>
+        <div class="yota-changelog-version">Версия 2.4.5</div>
         <p>• В тарифах для устройств округляется только МАП; стоимость абонемента рассчитывается без округления, к ней добавляется 150 ₽ активации.</p>
         <p>• Убрана строка «Состав» из карточек тарифов для устройств, так как не релевантна ввиду отсутствия модификаторов (МС,ДИ, скидка с автоплатежом)</p>
         <div class="yota-changelog-version">Версия 2.4.4</div>
@@ -264,7 +279,7 @@
 <span>Yota</span>
 </button>
  </nav>
- <div class="app-version-footer">Версия 2.5.0 • Актуально на 14.12.2026</div>
+ <div class="app-version-footer">Версия 2.5.2 • Актуально на 14.12.2026</div>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -473,6 +488,14 @@
             color: #3b82f6;
             font-weight: 500;
         }
+        .autopay-toggle-box { background:#fffbeb; border:1.5px solid #facc15; border-radius:12px; padding:11px 14px; margin:0 0 12px; display:flex; align-items:center; cursor:pointer; user-select:none; }
+        .autopay-toggle-left { display:flex; align-items:center; gap:10px; }
+        .autopay-toggle-box input[type="checkbox"] { width:19px; height:19px; accent-color:#ca8a04; margin:0; cursor:pointer; }
+        .autopay-toggle-title { font-size:15px; font-weight:700; color:#854d0e; }
+        .autopay-toggle-sub { font-size:11px; color:#a16207; font-weight:500; }
+        body.dark-theme .autopay-toggle-box { background:#3a3018 !important; border-color:#a16207 !important; }
+        body.dark-theme .autopay-toggle-title { color:#fde68a !important; }
+        body.dark-theme .autopay-toggle-sub { color:#facc15 !important; }
         .inet-sub-panel {
             display: none;
             margin-top: 10px;
@@ -829,6 +852,7 @@
         }
         .b-price-label { font-size: 13px; color: #475569; font-weight: 600; margin-bottom: 4px; }
         .b-price-main { font-size: 32px; font-weight: 900; color: #0f172a; line-height: 1.15; }
+        .autopay-banner-old-price { font-size:22px; color:#64748b; font-weight:700; margin-right:6px; white-space:nowrap; }
         .b-price-sub { font-size: 14px; color: #475569; margin-top: 8px; font-weight: 600; line-height: 1.45; }
         .b-save-box {
             background: #dcfce7;
@@ -1284,6 +1308,10 @@ function onManualFeeInput() {
     calcManual();
 }
 
+const AUTOPAY_DISCOUNT_TARIFFS = new Set(['Минимум', 'Максимум', 'Оптимальный', 'Безлимит +', 'Семейный +', 'Продвинутый', 'ВИП +']);
+function isAutopayDiscountEligible() { return !!(mskTariff && AUTOPAY_DISCOUNT_TARIFFS.has(mskTariff.name)); }
+function toggleTariffAutopay() { recalcMsk(); }
+
 function getOptionsState(mode) {
     if (mode === 'clone') {
         const msOn = document.getElementById('cloneMsCheck').checked;
@@ -1328,6 +1356,8 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     if (fee == null || Number.isNaN(fee) || fee < 0) return 'Введите сумму выше для расчета';
 
     const opts = getOptionsState(mode);
+    const autopayDiscount = mode === 'msk' && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
+    const discountedTariffFee = autopayDiscount ? Math.round(fee * 0.80) : fee;
     const isMp5 = mode === 'msk' && mskTariff && mskTariff.name === 'МП5';
     const msSimOnce = opts.msOn ? opts.msCount * 100 : 0;
     // Для платного участника МегаСемьи в МАП учитывается половина месячной платы (15 дней).
@@ -1335,9 +1365,9 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     const regularMsMapFee = opts.msOn && opts.msMonthly > 0 ? opts.msMonthly / 2 : opts.msMonthly;
     const msMapFee = isMp5 && opts.msOn ? Math.max(0, regularMsMapFee - 150) : regularMsMapFee;
     // У МП5 базовый МАП фиксированный: 600 ₽ (400 ₽ активация + 200 ₽ остаётся после активации).
-    const baseMapFee = isMp5 ? 600 : roundMega((fee / 2) + 150);
+    const baseMapFee = isMp5 ? 600 : roundMega((fee / 2) + 150) + (autopayDiscount ? 1000 : 0);
     const startFee = baseMapFee + msMapFee + msSimOnce + opts.inetMonthlyNow;
-    const nextMonthTotal = fee + opts.msMonthly + opts.inetMonthlyNow;
+    const nextMonthTotal = discountedTariffFee + opts.msMonthly + opts.inetMonthlyNow;
 
     let partsList = [isMp5 ? 'базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток)' : '50% АП + 150 ₽ активация'];
     if (opts.msOn) {
@@ -1347,7 +1377,7 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         partsList.push(`+ ${opts.inetPrice} ₽ ДИ`);
     }
 
-    let monthBreakdown = [`${fee} ₽ тариф`];
+    let monthBreakdown = [autopayDiscount ? `${fee} ₽ тариф → ${discountedTariffFee} ₽ с автоплатежом` : `${fee} ₽ тариф`];
     if (opts.msOn) {
         monthBreakdown.push(`${opts.msCount} уч. МС: ${opts.paidMsCount} платн. (${opts.msMonthly} ₽/мес)`);
     }
@@ -1360,11 +1390,13 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         : '';
 
     let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (30 дней)</div>
-        <div class="no-ab-row"><span>МАП (${partsList.join(' ')}):</span><span class="start-price">${startFee} ₽</span></div>
+        <div class="no-ab-row"><span>МАП (${partsList.join(' ')}${autopayDiscount ? ' + 1000 ₽ автоплатёж' : ''}):</span><span class="start-price">${startFee} ₽</span></div>
         <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">${nextMonthTotal} ₽/мес</span></div>
         <div class="sub-sum" style="font-size:12px; margin-top:4px;">Состав: ${monthBreakdown.join(' + ')}</div>
         ${promoLine}
-        <button class="banner-trigger-btn red-btn" onclick="openBanner('${mode}', 0, ${fee})">Показать баннер (без абонемента)</button></div>`;
+        <button class="banner-trigger-btn red-btn" onclick="openBanner('${mode}', 0, ${fee})">Показать баннер (без абонемента)</button>
+        ${autopayDiscount ? '<div class="warn-min" style="color:#a16207; margin-top:8px;">Абонементы скрыты: скидка 20% с автоплатежом несовместима с акцией «Абонемент на связь».</div>' : ''}</div>`;
+    if (autopayDiscount) return html;
 
     // На странице клонирования: если указан исходный тариф клиента, сравниваем с ним.
     // Если поле пустое — показываем выгоду именно от скидки абонемента (10/15/20%).
@@ -1426,11 +1458,19 @@ function calcManual() {
 let selectedDeviceTariff = null;
 function selectDeviceTariff(btn, name, price, bonusGb) {
     const wasSelected = btn.classList.contains('selected');
+    // Акция автоплатежа разрешена только для основной линейки МегаФона.
+    // При любом переходе в линейку устройств сбрасываем и чекбокс, и его модификатор.
+    document.getElementById('tariffAutopayCheck').checked = false;
+    document.getElementById('tariffAutopayBox').style.display = 'none';
     document.querySelectorAll('#tariffGrid .tariff-btn, #deviceTariffGrid .tariff-btn').forEach(b => b.classList.remove('selected'));
     if (wasSelected) {
         selectedDeviceTariff = null;
         document.getElementById('selectedTariffTitle').textContent = 'Расчет по тарифу';
         document.getElementById('tariffMsBox').style.display = 'none';
+    document.getElementById('tariffAutopayCheck').checked = false;
+    document.getElementById('tariffAutopayBox').style.display = 'none';
+        document.getElementById('tariffAutopayCheck').checked = false;
+        document.getElementById('tariffAutopayBox').style.display = 'none';
         document.getElementById('tariffInetBox').style.display = 'none';
         document.getElementById('tariffInetPanel').style.display = 'none';
         document.getElementById('outputTariff').innerHTML = 'Нажмите на любой тариф выше';
@@ -1580,6 +1620,8 @@ function selectMoscowTariff(btn, name, price) {
         document.getElementById('tariffMsBox').style.display = 'none';
         document.getElementById('tariffMsCountRow').style.display = 'none';
         document.getElementById('tariffInetCheck').checked = false;
+        document.getElementById('tariffAutopayCheck').checked = false;
+        document.getElementById('tariffAutopayBox').style.display = 'none';
         document.getElementById('tariffInetBox').style.display = 'none';
         document.getElementById('tariffInetPanel').style.display = 'none';
         mskInetSpeed = 100;
@@ -1608,6 +1650,12 @@ function selectMoscowTariff(btn, name, price) {
                 ? `${mskTariff.msFreeCount} участник(а) бесплатно • далее +150 ₽ к МАП и +300 ₽/мес за каждого`
                 : '+150 ₽ к МАП и +300 ₽/мес за каждого участника');
     }
+
+    const autopayBox = document.getElementById('tariffAutopayBox');
+    const autopayCheck = document.getElementById('tariffAutopayCheck');
+    const autopayEligible = isAutopayDiscountEligible();
+    autopayBox.style.display = autopayEligible ? 'flex' : 'none';
+    autopayCheck.checked = false;
 
     document.getElementById('tariffInetBox').style.display = 'block';
     document.getElementById('tariffInetSub').textContent = `${mskTariff.inet100} ₽ (100 Мбит) / ${mskTariff.inet500} ₽ (500 Мбит)`;
@@ -1755,16 +1803,26 @@ function openBanner(mode, months, fee) {
     const msMapFee = isMp5 && opts.msOn ? Math.max(0, regularMsMapFee - 150) : regularMsMapFee;
     // Базовый МАП МП5 фиксированный — 600 ₽; у остальных тарифов действует общая формула.
     const baseMapFee = isMp5 ? 600 : roundMega((fee / 2) + 150);
-    const startFee = baseMapFee + msMapFee + msSimOnce + opts.inetMonthlyNow;
+    // В клиентском баннере акция с автоплатежом требует стартового пополнения на 1000 ₽.
+    // Это добавляется только к стартовому платежу баннера; расчет сотрудника не меняется.
+    const bannerAutopayExtra = isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked ? 1000 : 0;
+    const startFee = baseMapFee + bannerAutopayExtra + msMapFee + msSimOnce + opts.inetMonthlyNow;
     const nextMonthFee = fee + opts.msMonthly;
 
     if (months === 0) {
-        const total30Days = nextMonthFee + opts.inetMonthlyNow;
+        const autopayDiscount = isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
+        const tariffMonthly = autopayDiscount ? Math.round(fee * 0.80) : fee;
+        const total30Days = tariffMonthly + opts.msMonthly + opts.inetMonthlyNow;
         bPriceLbl.style.display = 'block';
         bPriceLbl.textContent = 'Абонентская плата за 30 дней';
-        bPriceMain.textContent = `${total30Days} ₽ / 30 дней`;
+        bPriceMain.innerHTML = autopayDiscount
+            ? `<span class="autopay-banner-old-price"><del>${fee} ₽/мес</del></span> <span>${tariffMonthly} ₽/мес</span>`
+            : `${total30Days} ₽ / 30 дней`;
         
         let notes = [`Стартовый платёж: ${startFee} ₽`];
+        if (autopayDiscount && (opts.msMonthly > 0 || opts.inetMonthlyNow > 0)) {
+            notes.push(`Дополнительно: МегаСемья ${opts.msMonthly} ₽/мес, домашний интернет ${opts.inetMonthlyNow} ₽/мес`);
+        }
         if (opts.inetOn && opts.inetPromo) {
             notes.push(`С 4-го месяца: ${nextMonthFee + opts.inetPrice} ₽ / 30 дней`);
         }
