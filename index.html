@@ -208,10 +208,36 @@
 <div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
 </button>
       </div>
+
+     </div>
+    </div>
+   </div>
+   <div class="workspace-slide">
+    <div id="page-about" class="page about-page">
+     <div class="card">
+      <div class="page-heading-with-theme">
+       <h2 class="page-title-strip megafon-title-strip">О программе</h2>
+       <div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div>
+      </div>
+      <section class="about-content">
+       <h3>О приложении</h3>
+       <p>Приложение является программным обеспечением с открытым исходным кодом.</p>
+       <p>Информация о тарифах и предложениях получена из открытых источников.</p>
+       <p>Все права на товарные знаки, названия, тарифы, материалы и элементы брендинга принадлежат их законным правообладателям — Yota и МегаФон. Приложение не является официальным продуктом указанных компаний.</p>
+       <h3>Источники информации</h3>
+       <ul class="about-sources">
+        <li><a href="https://shop.megafon.ru/" target="_blank" rel="noopener noreferrer">https://shop.megafon.ru/</a></li>
+        <li><a href="https://moscow.megafon.ru/" target="_blank" rel="noopener noreferrer">https://moscow.megafon.ru/</a></li>
+        <li><a href="https://www.yota.ru/" target="_blank" rel="noopener noreferrer">https://www.yota.ru/</a></li>
+       </ul>
+      </section>
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
+        <div class="yota-changelog-version">Версия 2.5.3</div>
+     <p>• Добавлена четвёртая вкладка «О программе» с информацией об открытом исходном коде, источниках сведений и правообладателях.</p>
         <div class="yota-changelog-version">Версия 2.5.2</div>
+     <p>• Обновлена версия приложения до 2.5.2.</p>
      <p>• При переключении на тарифы для устройств скидка 20% с автоплатежом автоматически отключается, чекбокс и модификатор скрываются.</p>
         <div class="yota-changelog-version">Версия 2.5.1</div>
      <p>• Добавлен модификатор «Скидка 20% с автоплатежом» для тарифов Минимум, Максимум, Оптимальный, Безлимит Плюс, Семейный Плюс, Продвинутый и ВИП Плюс.</p>
@@ -278,8 +304,12 @@
 <span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 7.9 7h-4.1c-.2-2.1-.8-4-1.7-5.5A8 8 0 0 1 12 4zm-2.1 1.5C9 7 8.4 8.9 8.2 11H4.1a8 8 0 0 1 5.8-5.5zM4.1 13h4.1c.2 2.1.8 4 1.7 5.5A8 8 0 0 1 4.1 13zm7.9 7c-1-1.3-1.6-3.9-1.8-7h3.6c-.2 3.1-.8 5.7-1.8 7zm1.8-9h-3.6c.2-3.1.8-5.7 1.8-7 1 1.3 1.6 3.9 1.8 7zm.3 7.5c.9-1.5 1.5-3.4 1.7-5.5h4.1a8 8 0 0 1-5.8 5.5z"/></svg></span>
 <span>Yota</span>
 </button>
+  <button type="button" class="nav-item" id="nav-about" onclick="switchTab('about')" aria-label="О программе">
+<span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3h2v2h-2zm0 4h2v6h-2z"/></svg></span>
+<span>О программе</span>
+</button>
  </nav>
- <div class="app-version-footer">Версия 2.5.2 • Актуально на 14.12.2026</div>
+ <div class="app-version-footer">Версия 2.5.3 • Актуально на 14.12.2026</div>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -330,12 +360,12 @@
             touch-action: pan-y; overscroll-behavior-x: contain;
         }
         .workspace-track {
-            display: flex; align-items: flex-start; width: 300%;
+            display: flex; align-items: flex-start; width: 400%;
             transform: translate3d(0,0,0);
             transition: transform 360ms cubic-bezier(.22,.72,.18,1);
             will-change: transform;
         }
-        .workspace-slide { flex: 0 0 33.333333%; width: 33.333333%; min-width: 0; box-sizing: border-box; }
+        .workspace-slide { flex: 0 0 25%; width: 25%; min-width: 0; box-sizing: border-box; }
         .page { display: block; width: 100%; max-width: 420px; margin: 0 auto; touch-action: pan-y; }
         @media (prefers-reduced-motion: reduce) { .workspace-track { transition-duration: 1ms !important; } }
 
@@ -1047,7 +1077,16 @@
         .theme-toggle[aria-pressed="true"] { background:#26364d; border-color:#526782; }
         .theme-toggle[aria-pressed="true"] .theme-toggle-thumb { transform:translateX(26px); background:#101b2c; color:#c4b5fd; }
         body.dark-theme .theme-toggle { box-shadow:0 2px 8px rgba(0,0,0,.3); }
-        @media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle-thumb { transition:none !important; } }</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+        
+        .about-content { color:#334155; font-size:14px; line-height:1.65; padding: 4px 2px 8px; }
+        .about-content h3 { margin: 18px 0 8px; color:#1e293b; font-size:17px; font-weight:800; }
+        .about-content p { margin: 9px 0; }
+        .about-sources { list-style:none; padding:0; margin:8px 0; display:flex; flex-direction:column; gap:10px; }
+        .about-sources a { color:#2563eb; text-decoration:underline; overflow-wrap:anywhere; }
+        body.dark-theme .about-content { color:#c3d0e1 !important; }
+        body.dark-theme .about-content h3 { color:#e5edf7 !important; }
+        body.dark-theme .about-sources a { color:#93c5fd !important; }
+@media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle-thumb { transition:none !important; } }</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-toggle').forEach(btn => {
@@ -1143,12 +1182,12 @@ function enforceLimit(inp, maxVal, msg) {
     }
 }
 
-const WORKSPACE_TABS = ['clone', 'tariffs', 'yota'];
+const WORKSPACE_TABS = ['clone', 'tariffs', 'yota', 'about'];
 const workspaceViewport = document.getElementById('workspaceViewport');
 const workspaceTrack = document.getElementById('workspaceTrack');
 let activeWorkspace = document.querySelector('.page.active')?.id.replace('page-', '') || 'tariffs';
 let activeWorkspaceIndex = Math.max(0, WORKSPACE_TABS.indexOf(activeWorkspace));
-const workspaceScrollY = { clone: 0, tariffs: 0, yota: 0 };
+const workspaceScrollY = { clone: 0, tariffs: 0, yota: 0, about: 0 };
 function workspaceWidth() { return workspaceViewport?.getBoundingClientRect().width || window.innerWidth; }
 function renderWorkspace(animate = true, delta = 0) {
     if (!workspaceTrack) return;
@@ -1203,7 +1242,7 @@ if (workspaceViewport && workspaceTrack) {
         const dx = lx - sx;
         const commit = Math.abs(dx) >= workspaceWidth() * .20 || (Math.abs(vx) >= .38 && Math.abs(dx) >= 24);
         workspaceScrollY[activeWorkspace] = window.scrollY || document.documentElement.scrollTop || 0;
-        if (commit && dx < 0 && activeWorkspaceIndex < 2) {
+        if (commit && dx < 0 && activeWorkspaceIndex < WORKSPACE_TABS.length - 1) {
             activateWorkspace(WORKSPACE_TABS[activeWorkspaceIndex + 1]);
             window.scrollTo(0, workspaceScrollY[activeWorkspace] || 0);
         } else if (commit && dx > 0 && activeWorkspaceIndex > 0) {
