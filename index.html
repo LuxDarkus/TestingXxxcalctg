@@ -10,7 +10,7 @@
 </head>
 
 <body>
- <div id="page-clone" class="page">
+ <div class="workspace-viewport" id="workspaceViewport"><div class="workspace-track" id="workspaceTrack"><div class="workspace-slide"><div id="page-clone" class="page">
   <div class="card transfer-page-header">
    <div class="page-heading-with-theme">
     <h1 class="page-title-strip clone-title-strip">Копирование Тарифа</h1>
@@ -80,8 +80,8 @@
     <input type="number" id="cloneDiscount" min="0" max="99" step="1" inputmode="numeric" placeholder="Скидка на клон (%) — пусто = 0%" oninput="calcClone()">
    </div>
   </div>
- </div>
- <div id="page-tariffs" class="page active">
+ </div></div>
+ <div class="workspace-slide"><div id="page-tariffs" class="page active">
   <div class="card" style="padding-bottom: 10px;">
    <div class="page-heading-with-theme">
     <h2 class="page-title-strip megafon-title-strip">Тарифы МегаФон</h2>
@@ -166,8 +166,8 @@
    </div>
    <div id="outputTariff" class="result">Нажмите на любой тариф выше</div>
   </div>
- </div>
- <div id="page-yota" class="page yota-page">
+ </div></div>
+ <div class="workspace-slide"><div id="page-yota" class="page yota-page">
   <div class="card">
    <div class="page-heading-with-theme">
     <div class="page-title-strip yota-title-strip">YOTA</div>
@@ -237,7 +237,7 @@
     </div>
    </details>
   </div>
- </div>
+ </div></div></div></div>
  <nav class="bottom-nav" aria-label="Основная навигация">
   <button type="button" class="nav-item" id="nav-clone" onclick="switchTab('clone')" aria-label="Клонирование">
 <span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></span>
@@ -298,21 +298,19 @@
             background: #f1f5f9;
             color: #1e293b;
         }
-        .page { display: none; width: 100%; max-width: 420px; margin: 0 auto; touch-action: pan-y; }
-        .page.active { display: block; }
-        .page.tab-enter-next { animation: pageEnterNext 220ms ease-out both; }
-        .page.tab-enter-prev { animation: pageEnterPrev 220ms ease-out both; }
-        @keyframes pageEnterNext {
-            from { opacity: .72; transform: translateX(28px); }
-            to { opacity: 1; transform: translateX(0); }
+        .workspace-viewport {
+            width: calc(100% + 32px); margin-left: -16px; overflow: hidden;
+            touch-action: pan-y; overscroll-behavior-x: contain;
         }
-        @keyframes pageEnterPrev {
-            from { opacity: .72; transform: translateX(-28px); }
-            to { opacity: 1; transform: translateX(0); }
+        .workspace-track {
+            display: flex; align-items: flex-start; width: 300%;
+            transform: translate3d(0,0,0);
+            transition: transform 360ms cubic-bezier(.22,.72,.18,1);
+            will-change: transform;
         }
-        @media (prefers-reduced-motion: reduce) {
-            .page.tab-enter-next, .page.tab-enter-prev { animation: none !important; }
-        }
+        .workspace-slide { flex: 0 0 33.333333%; width: 33.333333%; min-width: 0; box-sizing: border-box; }
+        .page { display: block; width: 100%; max-width: 420px; margin: 0 auto; touch-action: pan-y; }
+        @media (prefers-reduced-motion: reduce) { .workspace-track { transition-duration: 1ms !important; } }
 
         .card {
             background: #ffffff;
@@ -1109,82 +1107,76 @@ function enforceLimit(inp, maxVal, msg) {
     }
 }
 
-const TAB_ORDER = ['clone', 'tariffs', 'yota'];
-let currentTab = document.querySelector('.page.active')?.id.replace('page-', '') || 'tariffs';
-let tabSwitchLock = false;
-const tabScrollPositions = { clone: 0, tariffs: 0, yota: 0 };
-
-function switchTab(tab) {
-    if (!TAB_ORDER.includes(tab) || tab === currentTab || tabSwitchLock) return;
-
-    const outgoing = document.getElementById('page-' + currentTab);
-    const incoming = document.getElementById('page-' + tab);
-    if (!outgoing || !incoming) return;
-
-    const oldIndex = TAB_ORDER.indexOf(currentTab);
-    const newIndex = TAB_ORDER.indexOf(tab);
-    const enterClass = newIndex > oldIndex ? 'tab-enter-next' : 'tab-enter-prev';
-
-    tabScrollPositions[currentTab] = window.scrollY || document.documentElement.scrollTop || 0;
-    document.querySelectorAll('.nav-item').forEach(item => {
-        item.classList.toggle('active', item.id === 'nav-' + tab);
-    });
-
-    currentTab = tab;
-    outgoing.classList.remove('active', 'tab-enter-next', 'tab-enter-prev');
-    incoming.classList.add('active');
-    incoming.classList.remove('tab-enter-next', 'tab-enter-prev');
-
-    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        // Перезапускаем только анимацию входящей страницы; геометрию и позиционирование не меняем.
-        void incoming.offsetWidth;
-        incoming.classList.add(enterClass);
-        window.setTimeout(() => {
-            incoming.classList.remove('tab-enter-next', 'tab-enter-prev');
-        }, 260);
-    }
-
-    window.scrollTo(0, tabScrollPositions[tab] || 0);
+const WORKSPACE_TABS = ['clone', 'tariffs', 'yota'];
+const workspaceViewport = document.getElementById('workspaceViewport');
+const workspaceTrack = document.getElementById('workspaceTrack');
+let activeWorkspace = document.querySelector('.page.active')?.id.replace('page-', '') || 'tariffs';
+let activeWorkspaceIndex = Math.max(0, WORKSPACE_TABS.indexOf(activeWorkspace));
+const workspaceScrollY = { clone: 0, tariffs: 0, yota: 0 };
+function workspaceWidth() { return workspaceViewport?.getBoundingClientRect().width || window.innerWidth; }
+function renderWorkspace(animate = true, delta = 0) {
+    if (!workspaceTrack) return;
+    workspaceTrack.style.transition = animate ? 'transform 360ms cubic-bezier(.22,.72,.18,1)' : 'none';
+    workspaceTrack.style.transform = `translate3d(${-activeWorkspaceIndex * workspaceWidth() + delta}px,0,0)`;
 }
+function activateWorkspace(tab) {
+    activeWorkspace = tab; activeWorkspaceIndex = WORKSPACE_TABS.indexOf(tab);
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + tab));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.id === 'nav-' + tab));
+}
+function switchTab(tab) {
+    if (!WORKSPACE_TABS.includes(tab) || tab === activeWorkspace) return;
+    workspaceScrollY[activeWorkspace] = window.scrollY || document.documentElement.scrollTop || 0;
+    activateWorkspace(tab); renderWorkspace(true); window.scrollTo(0, workspaceScrollY[tab] || 0);
+}
+renderWorkspace(false);
+window.addEventListener('resize', () => renderWorkspace(false), { passive: true });
 
-// Свайп переключает соседнюю вкладку. Вертикальная прокрутка остаётся нативной.
-(() => {
-    let startX = 0;
-    let startY = 0;
-    let tracking = false;
-    const ignored = 'input, textarea, select, button, a, summary, [contenteditable="true"], .bottom-nav, .banner-overlay';
-
-    document.addEventListener('touchstart', event => {
-        if (event.touches.length !== 1) {
-            tracking = false;
-            return;
+if (workspaceViewport && workspaceTrack) {
+    let tracking = false, horizontal = false;
+    let sx = 0, sy = 0, lx = 0, lt = 0, vx = 0;
+    const excluded = 'input,textarea,select,option,button,a,summary,[contenteditable="true"],.bottom-nav,.banner-overlay';
+    workspaceViewport.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1 || (e.target instanceof Element && e.target.closest(excluded))) {
+            tracking = false; horizontal = false; return;
         }
-        const target = event.target;
-        if (!(target instanceof Element) || target.closest(ignored) || !target.closest('.page.active')) {
-            tracking = false;
-            return;
-        }
-        startX = event.touches[0].clientX;
-        startY = event.touches[0].clientY;
-        tracking = true;
+        const t = e.touches[0]; sx = lx = t.clientX; sy = t.clientY;
+        lt = performance.now(); vx = 0; tracking = true; horizontal = false;
+        workspaceTrack.style.transition = 'none';
     }, { passive: true });
-
-    document.addEventListener('touchend', event => {
-        if (!tracking || event.changedTouches.length !== 1) return;
-        tracking = false;
-        const dx = event.changedTouches[0].clientX - startX;
-        const dy = event.changedTouches[0].clientY - startY;
-        if (Math.abs(dx) < 65 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
-
-        const index = TAB_ORDER.indexOf(currentTab);
-        const nextIndex = dx < 0 ? index + 1 : index - 1;
-        if (nextIndex >= 0 && nextIndex < TAB_ORDER.length) {
-            switchTab(TAB_ORDER[nextIndex]);
+    workspaceViewport.addEventListener('touchmove', e => {
+        if (!tracking || e.touches.length !== 1) return;
+        const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (!horizontal) {
+            if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx) * 1.12) { tracking = false; return; }
+            if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.12) return;
+            horizontal = true;
         }
-    }, { passive: true });
-
-    document.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
-})();
+        e.preventDefault();
+        const edge = (activeWorkspaceIndex === 0 && dx > 0) ||
+                     (activeWorkspaceIndex === WORKSPACE_TABS.length - 1 && dx < 0);
+        renderWorkspace(false, edge ? dx * .22 : dx);
+        const now = performance.now(); vx = (t.clientX - lx) / Math.max(1, now - lt);
+        lx = t.clientX; lt = now;
+    }, { passive: false });
+    function settle() {
+        if (!tracking) return; tracking = false;
+        if (!horizontal) { renderWorkspace(true); return; }
+        const dx = lx - sx;
+        const commit = Math.abs(dx) >= workspaceWidth() * .20 || (Math.abs(vx) >= .38 && Math.abs(dx) >= 24);
+        workspaceScrollY[activeWorkspace] = window.scrollY || document.documentElement.scrollTop || 0;
+        if (commit && dx < 0 && activeWorkspaceIndex < 2) {
+            activateWorkspace(WORKSPACE_TABS[activeWorkspaceIndex + 1]);
+            window.scrollTo(0, workspaceScrollY[activeWorkspace] || 0);
+        } else if (commit && dx > 0 && activeWorkspaceIndex > 0) {
+            activateWorkspace(WORKSPACE_TABS[activeWorkspaceIndex - 1]);
+            window.scrollTo(0, workspaceScrollY[activeWorkspace] || 0);
+        }
+        renderWorkspace(true); horizontal = false;
+    }
+    workspaceViewport.addEventListener('touchend', settle, { passive: true });
+    workspaceViewport.addEventListener('touchcancel', settle, { passive: true });
+}
 
 // Плавающая навигация скрывается при прокрутке вниз и возвращается при прокрутке вверх.
 // Я заебся с этой кнопкой :(
