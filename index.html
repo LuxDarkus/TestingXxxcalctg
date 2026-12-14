@@ -170,14 +170,14 @@
        </div>
       </div>
       <label class="autopay-toggle-box" id="tariffAutopayBox" for="tariffAutopayCheck" style="display:none;">
-<div class="autopay-toggle-left">
-<input type="checkbox" id="tariffAutopayCheck" onchange="toggleTariffAutopay()">
-<div>
-<div class="autopay-toggle-title">Скидка 20% с автоплатежом</div>
-<div class="autopay-toggle-sub">Скидка на тариф при автоплатеже и пополнении на 1000 ₽</div>
-</div>
-</div>
-</label>
+       <div class="autopay-toggle-left">
+        <input type="checkbox" id="tariffAutopayCheck" onchange="toggleTariffAutopay()">
+        <div>
+         <div class="autopay-toggle-title">Скидка 20% с автоплатежом</div>
+         <div class="autopay-toggle-sub">Скидка на тариф при автоплатеже и пополнении на 1000 ₽</div>
+        </div>
+       </div>
+      </label>
       <div id="outputTariff" class="result">Нажмите на любой тариф выше</div>
      </div>
     </div>
@@ -212,14 +212,14 @@
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
         <div class="yota-changelog-version">Версия 2.5.2</div>
-        <p>• При переключении на тарифы для устройств скидка 20% с автоплатежом автоматически отключается, чекбокс и модификатор скрываются.</p>
+     <p>• При переключении на тарифы для устройств скидка 20% с автоплатежом автоматически отключается, чекбокс и модификатор скрываются.</p>
         <div class="yota-changelog-version">Версия 2.5.1</div>
-        <p>• Добавлен модификатор «Скидка 20% с автоплатежом» для тарифов Минимум, Максимум, Оптимальный, Безлимит Плюс, Семейный Плюс, Продвинутый и ВИП Плюс.</p>
-        <p>• При активации скидки абонементы скрываются как несовместимая акция; в МАП добавляется 1000 ₽ за условие автоплатежа и пополнения.</p>
-        <p>• В клиентском баннере отображается полная месячная цена тарифа зачёркнутой и цена со скидкой 20%; модификатор не снижает ежемесячные начисления за МегаСемью и домашний интернет.</p>
+     <p>• Добавлен модификатор «Скидка 20% с автоплатежом» для тарифов Минимум, Максимум, Оптимальный, Безлимит Плюс, Семейный Плюс, Продвинутый и ВИП Плюс.</p>
+     <p>• При активации скидки абонементы скрываются как несовместимая акция; в МАП добавляется 1000 ₽ за условие автоплатежа и пополнения.</p>
+     <p>• В клиентском баннере отображается полная месячная цена тарифа зачёркнутой и цена со скидкой 20%; модификатор не снижает ежемесячные начисления за МегаСемью и домашний интернет.</p>
         <div class="yota-changelog-version">Версия 2.5.0</div>
-        <p>•Изменения в логике навигации.</p>
-        <div class="yota-changelog-version">Версия 2.4.5</div>
+     <p>•Изменения в логике навигации.</p>
+         <div class="yota-changelog-version">Версия 2.4.5</div>
         <p>• В тарифах для устройств округляется только МАП; стоимость абонемента рассчитывается без округления, к ней добавляется 150 ₽ активации.</p>
         <p>• Убрана строка «Состав» из карточек тарифов для устройств, так как не релевантна ввиду отсутствия модификаторов (МС,ДИ, скидка с автоплатежом)</p>
         <div class="yota-changelog-version">Версия 2.4.4</div>
@@ -1812,11 +1812,13 @@ function openBanner(mode, months, fee) {
     if (months === 0) {
         const autopayDiscount = isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
         const tariffMonthly = autopayDiscount ? Math.round(fee * 0.80) : fee;
-        const total30Days = tariffMonthly + opts.msMonthly + opts.inetMonthlyNow;
+        const fullMonthlyTotal = fee + opts.msMonthly + opts.inetMonthlyNow;
+        const discountedMonthlyTotal = tariffMonthly + opts.msMonthly + opts.inetMonthlyNow;
+        const total30Days = discountedMonthlyTotal;
         bPriceLbl.style.display = 'block';
         bPriceLbl.textContent = 'Абонентская плата за 30 дней';
         bPriceMain.innerHTML = autopayDiscount
-            ? `<span class="autopay-banner-old-price"><del>${fee} ₽/мес</del></span> <span>${tariffMonthly} ₽/мес</span>`
+            ? `<span class="autopay-banner-old-price"><del>${fullMonthlyTotal} ₽/мес</del></span> <span>${discountedMonthlyTotal} ₽/мес</span>`
             : `${total30Days} ₽ / 30 дней`;
         
         let notes = [`Стартовый платёж: ${startFee} ₽`];
