@@ -209,7 +209,7 @@
 <div class="yota-plan-specs">100 минут • 50 ГБ</div>
 </button>
        <button id="yotaMaxPlan" class="yota-plan-btn" onclick="selectYotaPlan(this, 'max')">
-<div class="yota-plan-top"><span class="yota-plan-name">Абонемент на Максимум</span><span class="yota-plan-price">1 350 ₽</span></div>
+<div class="yota-plan-top"><span class="yota-plan-name">Абонемент на Максимум</span><span class="yota-plan-price">1 250 ₽</span></div>
 <div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
 </button>
        <button id="yotaProstoPlan" class="yota-plan-btn" onclick="selectYotaProsto(this)">
@@ -2064,10 +2064,11 @@ function roundMega(val) {
 }
 
 // Абонементная скидка применяется только к стоимости самого тарифа.
-// Сначала считаем весь срок тарифа со скидкой и округляем МАП,
+// Сначала считаем весь срок тарифа со скидкой и округляем только МАП,
 // затем отдельно прибавляем полную АП платных участников за каждый месяц.
-function calcAbonementTotal(tariffFee, months, discount, paidParticipantsMonthly, inetPrice = 0, inetPromo = false) {
-    const tariffPart = roundMega((tariffFee * months * discount) + 150);
+function calcAbonementTotal(tariffFee, months, discount, paidParticipantsMonthly, inetPrice = 0, inetPromo = false, shouldRound = true) {
+    const rawTariffPart = (tariffFee * months * discount) + 150;
+    const tariffPart = shouldRound ? roundMega(rawTariffPart) : Math.round(rawTariffPart);
     const participantsPart = paidParticipantsMonthly * months;
     const paidInetMonths = inetPromo ? Math.max(0, months - 3) : months;
     const inetPart = inetPrice * paidInetMonths;
@@ -2366,7 +2367,7 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     plans.forEach(p => {
         const mPrice = fee * p.d;
         const monthlyAb = mPrice + opts.msMonthly;
-        const total = calcAbonementTotal(fee, p.m, p.d, opts.msMonthly, opts.inetPrice, opts.inetPromo);
+                const total = calcAbonementTotal(fee, p.m, p.d, opts.msMonthly, opts.inetPrice, opts.inetPromo, mode === 'clone');
         const save = (mode === 'clone' && !hasReferenceTariff)
             ? Math.round(fee * p.m * (1 - p.d))
             : Math.max(0, (baseCompare * p.m) - (mPrice * p.m));
@@ -2654,7 +2655,7 @@ function openYotaBanner(planKey) {
         3: { title: 'Абонемент на 3 месяца', price: '1 793 ₽', internet: '50 ГБ', minutes: '100', sms: '—' },
         6: { title: 'Абонемент на 6 месяцев', price: '3 083 ₽', internet: '50 ГБ', minutes: '100', sms: '—' },
         12: { title: 'Абонемент на 12 месяцев', price: '5 670 ₽', internet: '50 ГБ', minutes: '100', sms: '—' },
-        max: { title: 'Абонемент на Максимум', price: '1 350 ₽', internet: 'Безлимитный', minutes: '800', sms: 'Безлимитные' }
+        max: { title: 'Абонемент на Максимум', price: '1 250 ₽', internet: 'Безлимитный', minutes: '800', sms: 'Безлимитные' }
     };
     const plan = plans[planKey];
     if (!plan) return;
