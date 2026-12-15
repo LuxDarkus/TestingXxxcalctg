@@ -236,7 +236,7 @@
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
         <div class="yota-changelog-version">Версия 3.0.1</div>
-        <p>• Повешена производительность CSS</p> 
+        <p>• Повешена производительность CSS</p>
         <div class="yota-changelog-version">Версия 3.0 Beta</div>
         <p>• Полный визуальный редизайн Liquid Glass.</p>
         <p>• Обновлены навигация, поверхности, кнопки, переключатели и анимации.</p>
@@ -1783,8 +1783,7 @@ body.dark-theme .theme-toggle {
 }
 body.dark-theme .theme-toggle[aria-pressed="true"] .theme-toggle-thumb {
   background: #131316 !important;
-}
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-toggle').forEach(btn => {
@@ -2607,7 +2606,7 @@ function closeBanner() {
 function getThemeHeaderColor() {
     // Проверяем, включена ли темная тема (обычно класс dark-theme или dark  body)
     const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
-    return isDark ? '#0f172a' : '#f1f5f9';
+    return isDark ? '#000000' : '#f1f5f9';
 }
 
 // Настройка отступов  шапки при запуске
