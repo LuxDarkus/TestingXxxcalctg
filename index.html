@@ -94,20 +94,17 @@
       </div>
       <h3 style="margin:6px 0 10px;">Основная линейка</h3>
       <div class="tariff-grid" id="tariffGrid">
-          <!--
-      1. Заблокировать тариф (красная рамка + замочек 🔒):
-         добавить tariff-locked в class="..."
-         Пример: <button class="tariff-btn tariff-locked" ...>
-
-      2. Совсем скрыть тариф с экрана:
-         добавить style="display:none;" внутрь <button ...>
-         Пример: <button class="tariff-btn" style="display:none;" ...>
-
-      3. Вернуть тариф в работу:
-         удалить tariff-locked или style="display:none;"
-      -->
- 
-        <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
+       <!--
+1. Заблокировать тариф (красная рамка + замочек 🔒):
+добавить tariff-locked в class="..."
+Пример: <button class="tariff-btn tariff-locked" ...>
+2. Совсем скрыть тариф с экрана:
+добавить style="display:none;" внутрь <button ...>
+Пример: <button class="tariff-btn" style="display:none;" ...>
+3. Вернуть тариф в работу:
+удалить tariff-locked или style="display:none;"
+-->
+       <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
 <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
 <span class="ms-tag">МегаСемья</span>
 </button>
@@ -1971,10 +1968,13 @@ body.dark-theme .theme-circle-btn .theme-toggle-thumb {
 .bottom-nav .nav-glass-lens {
   z-index: 3 !important;
   transform-origin: center center !important;
-  transition: left .42s cubic-bezier(.22, 1.25, .36, 1),
-              width .42s cubic-bezier(.22, 1.25, .36, 1),
-              transform .24s cubic-bezier(.2, 1.45, .35, 1),
+  transition: left .46s cubic-bezier(.22, 1.32, .36, 1),
+              width .46s cubic-bezier(.22, 1.32, .36, 1),
+              transform .32s cubic-bezier(.2, 1.45, .35, 1),
               box-shadow .24s ease !important;
+}
+.bottom-nav.is-jumping .nav-glass-lens {
+  transform: scaleX(1.22) scaleY(0.90) !important;
 }
 .bottom-nav.is-dragging .nav-glass-lens {
   transition: transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease !important;
@@ -2991,13 +2991,16 @@ if (tg) {
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
   function metrics(){const nr=nav.getBoundingClientRect();const first=items[0].getBoundingClientRect();return {nr,w:first.width-4};}
 
- function hapticTick(ms=10){
+  let lastHaptic=0;
+ function hapticTick(ms=7){
+  const now=performance.now();
+  if(now-lastHaptic<35) return;
+  lastHaptic=now;
   try {
-   if(tg?.HapticFeedback?.selectionChanged) tg.HapticFeedback.selectionChanged();
-   if(navigator.vibrate) navigator.vibrate(ms);
+   if(navigator.vibrate) navigator.vibrate(Math.max(6, Math.min(ms, 8)));
   } catch(e) {}
  }
-
+  
  function magnifyItems(lensCenterX, active){
   items.forEach(el=>{
    if(!active){ el.style.removeProperty('--item-scale'); return; }
@@ -3009,35 +3012,63 @@ if (tg) {
    el.style.setProperty('--item-scale', scale.toFixed(3));
   });
  }
-
+ let jumpTimer=null;
  function place(index,animate=true){
+  const prevIndex=targetIndex;
   targetIndex=clamp(index,0,items.length-1);
   const {nr}=metrics(),r=items[targetIndex].getBoundingClientRect();
-  if(!animate) lens.style.transition='none';
-  lens.style.left=(r.left-nr.left+2)+'px';
-  lens.style.width=Math.max(0,r.width-4)+'px';
-  if(!animate){void lens.offsetWidth;lens.style.transition='';}
+  if(!animate){
+   lens.style.transition='none';
+   lens.style.left=(r.left-nr.left+2)+'px';
+   lens.style.width=Math.max(0,r.width-4)+'px';
+   void lens.offsetWidth;
+   lens.style.transition='';
+  } else {
+   lens.style.transition='';
+   if(prevIndex!==targetIndex){
+    nav.classList.add('is-jumping');
+    clearTimeout(jumpTimer);
+    jumpTimer=setTimeout(()=>nav.classList.remove('is-jumping'), 210);
+   }
+   lens.style.left=(r.left-nr.left+2)+'px';
+   lens.style.width=Math.max(0,r.width-4)+'px';
+  }
   nav.classList.add('lens-ready');
  }
 
  function closestIndex(x){let best=0,dist=Infinity;items.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<dist){dist=d;best=i;}});return best;}
 
+  let startX=0, moved=false, holdTimer=null;
+ function engageLens(clientX){
+  if(moved) return;
+  moved=true;
+  nav.classList.add('is-dragging');
+  lens.style.transition='transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease';
+  hapticTick(12);
+  const {nr,w}=metrics();
+  const x=clamp(clientX-nr.left-w/2,2,nr.width-w-2);
+  lens.style.left=x+'px';
+  lens.style.width=w+'px';
+  magnifyItems(nr.left + x + w/2, true);
+ }
+
  function down(e){
   if(e.button!==undefined&&e.button!==0)return;
   const hit=e.target.closest('.nav-item,.nav-glass-lens');
   if(!hit)return;
-  dragging=true; pointerId=e.pointerId;
-  targetIndex=closestIndex(e.clientX);
-  nav.classList.add('is-dragging');
+  dragging=true; moved=false; startX=e.clientX; pointerId=e.pointerId;
   nav.setPointerCapture?.(pointerId);
-  hapticTick(12);
-  lens.style.transition='transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease';
-  move(e);
-  e.preventDefault();
+  clearTimeout(holdTimer);
+  holdTimer=setTimeout(()=>engageLens(startX), 110);
  }
 
  function move(e){
   if(!dragging||e.pointerId!==pointerId)return;
+  if(!moved && Math.abs(e.clientX-startX)>6){
+   clearTimeout(holdTimer);
+   engageLens(e.clientX);
+  }
+  if(!moved)return;
   const {nr,w}=metrics();
   const x=clamp(e.clientX-nr.left-w/2,2,nr.width-w-2);
   lens.style.left=x+'px';
@@ -3052,17 +3083,18 @@ if (tg) {
 
  function up(e){
   if(!dragging||e.pointerId!==pointerId)return;
-  move(e);
+  clearTimeout(holdTimer);
   dragging=false;
   nav.classList.remove('is-dragging');
   magnifyItems(0, false);
-  const idx=targetIndex;
   lens.style.transition='';
-  place(idx,true);
+  const idx=moved ? targetIndex : closestIndex(e.clientX);
   const tab=items[idx].id.replace('nav-','');
   if(typeof switchTab==='function')switchTab(tab);
+  place(idx,true);
   hapticTick(15);
   pointerId=null;
+  moved=false;
  }
 
  nav.addEventListener('pointerdown',down);
