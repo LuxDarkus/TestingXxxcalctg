@@ -1795,7 +1795,7 @@ function applyTheme(isDark) {
     });
     try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     if (window.Telegram && window.Telegram.WebApp) {
-        const color = isDark ? '#000000' : '#f1f5f9';
+        const color = isDark ? '#000000' : '#f2f2f7';
         try {
             if (window.Telegram.WebApp.setHeaderColor) window.Telegram.WebApp.setHeaderColor(color);
             if (window.Telegram.WebApp.setBackgroundColor) window.Telegram.WebApp.setBackgroundColor(color);
@@ -1817,7 +1817,7 @@ if (tg) {
     tg.ready();
     tg.expand();
     if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
-    const initialThemeColor = document.body.classList.contains('dark-theme') ? '#000000' : '#f1f5f9';
+    const initialThemeColor = document.body.classList.contains('dark-theme') ? '#000000' : '#f2f2f7';
     if (tg.setHeaderColor) tg.setHeaderColor(initialThemeColor);
     if (tg.setBackgroundColor) tg.setBackgroundColor(initialThemeColor);
     if (tg.BackButton) {
@@ -2606,7 +2606,7 @@ function closeBanner() {
 function getThemeHeaderColor() {
     // Проверяем, включена ли темная тема (обычно класс dark-theme или dark  body)
     const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
-    return isDark ? '#000000' : '#f1f5f9';
+    return isDark ? '#000000' : '#f2f2f7';
 }
 
 // Настройка отступов  шапки при запуске
