@@ -211,6 +211,41 @@
 <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на Максимум</span><span class="yota-plan-price">1 350 ₽</span></div>
 <div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
 </button>
+       <button id="yotaProstoPlan" class="yota-plan-btn" onclick="selectYotaProsto(this)">
+<div class="yota-plan-top"><span class="yota-plan-name">Тариф «Просто»</span><span class="yota-plan-price">560 ₽ / мес</span></div>
+<div class="yota-plan-specs">400 минут • 50 ГБ</div>
+</button>
+      </div>
+      <div class="card" id="yotaProstoCard" style="display:none;">
+       <h2 id="yotaProstoTitle">Тариф «Просто»</h2>
+       <label class="yota-opt-box" for="yotaProstoUnlim">
+<div class="yota-opt-left">
+<input type="checkbox" id="yotaProstoUnlim" onchange="recalcYotaProsto()">
+<div>
+<div class="yota-opt-title">Безлимитный интернет</div>
+<div class="yota-opt-sub">+300 ₽ к ежемесячной плате</div>
+</div>
+</div>
+</label>
+       <label class="yota-opt-box" for="yotaProstoAutopay">
+<div class="yota-opt-left">
+<input type="checkbox" id="yotaProstoAutopay" onchange="recalcYotaProsto()">
+<div>
+<div class="yota-opt-title">Скидка 20% при подключении автоплатежа</div>
+<div class="yota-opt-sub">Скидка 20% на базовые 560 ₽ • Стартовый платёж 1000 ₽</div>
+</div>
+</div>
+</label>
+       <label class="yota-opt-box" for="yotaProstoSms">
+<div class="yota-opt-left">
+<input type="checkbox" id="yotaProstoSms" onchange="recalcYotaProsto()">
+<div>
+<div class="yota-opt-title">Безлимитные СМС</div>
+<div class="yota-opt-sub">+200 ₽ к ежемесячной плате</div>
+</div>
+</div>
+</label>
+       <div id="outputYotaProsto" class="result"></div>
       </div>
      </div>
     </div>
@@ -239,6 +274,8 @@
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
+         <div class="yota-changelog-version">Версия 3.0.3</div>
+         <p>•Добавлен тариф Yota Просто</p>
         <div class="yota-changelog-version">Версия 3.0.2</div>
         <p>• Добавлен тариф Премиум</p>
         <div class="yota-changelog-version">Версия 3.0.1</div>
@@ -321,7 +358,7 @@
 <span>О программе</span>
 </button>
  </nav>
- <div class="app-version-footer">Версия 3.0.2</div>
+ <div class="app-version-footer">Версия 3.0.3</div>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -1801,7 +1838,28 @@ body.dark-theme #tariffGrid button.tariff-btn.ms-highlight.selected {
 body.dark-theme #tariffGrid .ms-tag {
   background: rgba(139, 92, 246, 0.22) !important;
   color: #d8b4fe !important;
-}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}
+/* Опции тарифа Yota Просто */
+.yota-opt-box {
+  background: #eff8ff;
+  border: 1px solid #bae6fd;
+  border-radius: 17px;
+  padding: 13px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.yota-opt-left { display: flex; align-items: center; gap: 10px; }
+.yota-opt-title { font-size: 15px; font-weight: 700; color: #0369a1; }
+.yota-opt-sub { font-size: 11px; color: #0284c7; font-weight: 500; margin-top: 2px; }
+body.dark-theme .yota-opt-box {
+  background: #131316 !important;
+  border-color: #303036 !important;
+}
+body.dark-theme .yota-opt-title { color: #38bdf8 !important; }
+body.dark-theme .yota-opt-sub { color: #98989f !important; }</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-toggle').forEach(btn => {
@@ -2432,6 +2490,7 @@ function toggleMoscowInet() {
 }
 
 function setMoscowInetSpeed(spd) {
+  
     mskInetSpeed = spd;
     document.getElementById('mskSpd100').classList.toggle('active', spd === 100);
     document.getElementById('mskSpd500').classList.toggle('active', spd === 500);
@@ -2444,6 +2503,7 @@ function recalcMsk() {
 }
 
 function selectYotaPlan(btn, planKey) {
+      document.getElementById('yotaProstoCard').style.display = 'none';
     const wasSelected = btn.classList.contains('selected');
     document.querySelectorAll('.yota-plan-btn').forEach(b => b.classList.remove('selected'));
     if (wasSelected) {
@@ -2478,6 +2538,90 @@ function openYotaBanner(planKey) {
     document.getElementById('bPriceLabel').textContent = 'Стоимость абонемента';
     document.getElementById('bPriceMain').textContent = plan.price;
     document.getElementById('bPriceSub').textContent = '';
+    document.getElementById('bSaveBox').style.display = 'none';
+
+    const banner = document.getElementById('clientBanner');
+    banner.classList.remove('green-banner-theme');
+    banner.classList.add('yota-banner-theme', 'open');
+    if (tg) {
+        if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
+        if (tg.BackButton) tg.BackButton.show();
+    }
+}
+function selectYotaProsto(btn) {
+    const wasSelected = btn.classList.contains('selected');
+    document.querySelectorAll('.yota-plan-btn').forEach(b => b.classList.remove('selected'));
+    const card = document.getElementById('yotaProstoCard');
+    if (wasSelected) {
+        card.style.display = 'none';
+        closeBanner();
+        return;
+    }
+    btn.classList.add('selected');
+    card.style.display = 'block';
+    recalcYotaProsto();
+    requestAnimationFrame(() => {
+        const heading = document.getElementById('yotaProstoTitle');
+        if (!heading) return;
+        const offset = (Number(tg?.contentSafeAreaInset?.top) || 0) || ((Number(tg?.safeAreaInset?.top) || 0) + 64);
+        window.scrollTo({ top: Math.max(0, heading.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+    });
+}
+
+function recalcYotaProsto() {
+    const base = 560;
+    const unlim = document.getElementById('yotaProstoUnlim').checked;
+    const autopay = document.getElementById('yotaProstoAutopay').checked;
+    const sms = document.getElementById('yotaProstoSms').checked;
+
+    const discountedBase = autopay ? Math.round(base * 0.80) : base;
+    const startFee = autopay ? 1000 : 450;
+    const monthlyTotal = discountedBase + (unlim ? 300 : 0) + (sms ? 200 : 0);
+
+    let parts = [autopay ? `${base} ₽ → ${discountedBase} ₽ (-20% автоплатёж)` : `${base} ₽ тариф`];
+    if (unlim) parts.push('+ 300 ₽ Безлимитный интернет');
+    if (sms) parts.push('+ 200 ₽ Безлимитные SMS');
+
+    document.getElementById('outputYotaProsto').innerHTML = `
+        <div class="no-ab-box" style="margin-bottom:0;">
+            <div class="no-ab-title">Тариф YOTA «Просто»</div>
+            <div class="no-ab-row"><span>Стартовый платёж${autopay ? ' (условие автоплатежа)' : ''}:</span><span class="start-price">${startFee} ₽</span></div>
+            <div class="no-ab-ap"><span>Абонентская плата (30 дней):</span><span class="monthly-price" style="color:#0284c7;">${monthlyTotal} ₽/мес</span></div>
+            <div class="sub-sum" style="font-size:12px; margin-top:4px;">Состав: ${parts.join(' ')}</div>
+            <button class="banner-trigger-btn" style="background:linear-gradient(135deg,#171717,#00aaff)!important;" onclick="openYotaProstoBanner()">Показать баннер клиенту</button>
+        </div>`;
+}
+
+function openYotaProstoBanner() {
+    const base = 560;
+    const unlim = document.getElementById('yotaProstoUnlim').checked;
+    const autopay = document.getElementById('yotaProstoAutopay').checked;
+    const sms = document.getElementById('yotaProstoSms').checked;
+
+    const discountedBase = autopay ? Math.round(base * 0.80) : base;
+    const fullMonthly = base + (unlim ? 300 : 0) + (sms ? 200 : 0);
+    const finalMonthly = discountedBase + (unlim ? 300 : 0) + (sms ? 200 : 0);
+    const startFee = autopay ? 1000 : 450;
+
+    const bSub = document.getElementById('bSubtitle');
+    bSub.style.display = 'inline-block';
+    bSub.textContent = 'YOTA • ТАРИФ';
+    document.getElementById('bTitle').textContent = 'Тариф «Просто»';
+    document.getElementById('bGb').textContent = unlim ? 'Безлимитный' : '50 ГБ';
+    document.getElementById('bMin').textContent = '400';
+    document.getElementById('bSms').textContent = sms ? 'Безлимитные' : '—';
+    document.getElementById('bSpecsGrid').style.display = 'grid';
+    document.getElementById('bExtra').style.display = 'none';
+    document.getElementById('bInetBox').style.display = 'none';
+
+    const priceLabel = document.getElementById('bPriceLabel');
+    const priceMain = document.getElementById('bPriceMain');
+    priceLabel.style.display = 'block';
+    priceLabel.textContent = 'Абонентская плата за 30 дней';
+    priceMain.innerHTML = autopay
+        ? `<span class="autopay-banner-old-price"><del>${fullMonthly} ₽/мес</del></span> <span>${finalMonthly} ₽/мес</span>`
+        : `${finalMonthly} ₽ / 30 дней`;
+    document.getElementById('bPriceSub').textContent = `Стартовый платёж: ${startFee} ₽`;
     document.getElementById('bSaveBox').style.display = 'none';
 
     const banner = document.getElementById('clientBanner');
