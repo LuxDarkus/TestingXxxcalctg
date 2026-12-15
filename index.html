@@ -2320,7 +2320,7 @@ function openDeviceBanner(months, mapFee, abonement, total, name, gb, min, sms, 
     }
 
     if (tg) {
-        if (tg.setHeaderColor) tg.setHeaderColor('#00b956');
+        if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
         if (tg.BackButton) tg.BackButton.show();
     }
 }
@@ -2461,7 +2461,7 @@ function openYotaBanner(planKey) {
     banner.classList.remove('green-banner-theme');
     banner.classList.add('yota-banner-theme', 'open');
     if (tg) {
-        if (tg.setHeaderColor) tg.setHeaderColor('#171717');
+        if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
         if (tg.BackButton) tg.BackButton.show();
     }
 }
@@ -2590,7 +2590,7 @@ function openBanner(mode, months, fee) {
 
     document.getElementById('clientBanner').classList.add('open');
     if (tg) {
-        if (tg.setHeaderColor) tg.setHeaderColor('#00b956');
+        if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
         if (tg.BackButton) tg.BackButton.show();
     }
 }
