@@ -123,6 +123,10 @@
 <div><div class="t-name">ВИП +</div><div class="t-price">1600 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 4000 мин • 300 SMS</div></div>
 <span class="ms-tag">МегаСемья (2 бесплатно)</span>
 </button>
+       <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'Премиум', 3000)">
+<div><div class="t-name">Премиум</div><div class="t-price">3000 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 6000 мин • 1000 SMS</div></div>
+<span class="ms-tag">МегаСемья (3 бесплатно)</span>
+</button>
       </div>
       <h3 style="margin:18px 0 10px;">Тарифы для устройств</h3>
       <div class="tariff-grid" id="deviceTariffGrid">
@@ -235,6 +239,8 @@
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
+        <div class="yota-changelog-version">Версия 3.0.2</div>
+        <p>• Добавлен тариф Премиум</p>
         <div class="yota-changelog-version">Версия 3.0.1</div>
         <p>• Повешена производительность CSS</p>
         <div class="yota-changelog-version">Версия 3.0 Beta</div>
@@ -315,7 +321,7 @@
 <span>О программе</span>
 </button>
  </nav>
- <div class="app-version-footer">Версия 3.0.1</div>
+ <div class="app-version-footer">Версия 3.0.2</div>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -1795,8 +1801,7 @@ body.dark-theme #tariffGrid button.tariff-btn.ms-highlight.selected {
 body.dark-theme #tariffGrid .ms-tag {
   background: rgba(139, 92, 246, 0.22) !important;
   color: #d8b4fe !important;
-}
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-toggle').forEach(btn => {
@@ -1849,7 +1854,8 @@ const moscowTariffsData = {
     'Безлимит +': { gb: 'Безлимитный', min: '800', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
     'Продвинутый': { gb: 'Безлимитный', min: '2000', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
     'Семейный +': { gb: 'Безлимитный', min: '2500', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 1 },
-    'ВИП +': { gb: 'Безлимитный', min: '4000', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 2 }
+    'ВИП +': { gb: 'Безлимитный', min: '4000', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 2 },
+    'Премиум': { gb: 'Безлимитный', min: '6000', sms: '1000', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 3, noAbonement: true }
 };
 
 let cloneInetSpeed = 100;
@@ -2147,7 +2153,9 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         ${promoLine}
         <button class="banner-trigger-btn red-btn" onclick="openBanner('${mode}', 0, ${fee})">Показать баннер (без абонемента)</button>
         ${autopayDiscount ? '<div class="warn-min" style="color:#a16207; margin-top:8px;">Абонементы скрыты: скидка 20% с автоплатежом несовместима с акцией «Абонемент на связь».</div>' : ''}</div>`;
-    if (autopayDiscount) return html;
+        const noAbonement = mode === 'msk' && mskTariff && mskTariff.noAbonement;
+    if (autopayDiscount || noAbonement) return html;
+  
 
     // На странице клонирования: если указан исходный тариф клиента, сравниваем с ним.
     // Если поле пустое — показываем выгоду именно от скидки абонемента (10/15/20%).
@@ -2388,7 +2396,7 @@ function selectMoscowTariff(btn, name, price) {
 
     const msBox = document.getElementById('tariffMsBox');
     const msSub = document.getElementById('tariffMsSub');
-    const canMs = (name === 'МП5' || name === 'Семейный +' || name === 'ВИП +');
+      const canMs = (name === 'МП5' || name === 'Семейный +' || name === 'ВИП +' || name === 'Премиум');
     msBox.style.display = canMs ? 'flex' : 'none';
     if (!canMs) {
         document.getElementById('tariffMsCheck').checked = false;
