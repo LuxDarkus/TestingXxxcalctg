@@ -1854,10 +1854,12 @@ function roundMega(val) {
 // Абонементная скидка применяется только к стоимости самого тарифа.
 // Сначала считаем весь срок тарифа со скидкой и округляем МАП,
 // затем отдельно прибавляем полную АП платных участников за каждый месяц.
-function calcAbonementTotal(tariffFee, months, discount, paidParticipantsMonthly) {
+function calcAbonementTotal(tariffFee, months, discount, paidParticipantsMonthly, inetPrice = 0, inetPromo = false) {
     const tariffPart = roundMega((tariffFee * months * discount) + 150);
     const participantsPart = paidParticipantsMonthly * months;
-    return tariffPart + participantsPart;
+    const paidInetMonths = inetPromo ? Math.max(0, months - 3) : months;
+    const inetPart = inetPrice * paidInetMonths;
+    return tariffPart + participantsPart + inetPart;
 }
 
 function showLimitToast(msg) {
@@ -2150,7 +2152,7 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     plans.forEach(p => {
         const mPrice = fee * p.d;
         const monthlyAb = mPrice + opts.msMonthly;
-        const total = calcAbonementTotal(fee, p.m, p.d, opts.msMonthly);
+        const total = calcAbonementTotal(fee, p.m, p.d, opts.msMonthly, opts.inetPrice, opts.inetPromo);
         const save = (mode === 'clone' && !hasReferenceTariff)
             ? Math.round(fee * p.m * (1 - p.d))
             : Math.max(0, (baseCompare * p.m) - (mPrice * p.m));
@@ -2570,7 +2572,7 @@ function openBanner(mode, months, fee) {
         const discMap = { 3: 0.90, 6: 0.85, 12: 0.80 };
         const mPrice = fee * discMap[months];
         const monthlyAb = mPrice + opts.msMonthly;
-        const total = calcAbonementTotal(fee, months, discMap[months], opts.msMonthly);
+        const total = calcAbonementTotal(fee, months, discMap[months], opts.msMonthly, opts.inetPrice, opts.inetPromo);
         const save = (mode === 'clone' && !(parseFloat(document.getElementById('baseFee').value) > 0))
             ? Math.round(fee * months * (1 - discMap[months]))
             : Math.max(0, (baseCompare * months) - (mPrice * months));
