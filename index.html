@@ -1777,6 +1777,13 @@ body.no-liquid-glass .bottom-nav #nav-about.active .nav-pill {
   contain: layout style;
   backface-visibility: hidden;
 }
+body.dark-theme .theme-toggle {
+  background: #252529 !important;
+  border-color: #38383f !important;
+}
+body.dark-theme .theme-toggle[aria-pressed="true"] .theme-toggle-thumb {
+  background: #131316 !important;
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
@@ -1789,7 +1796,7 @@ function applyTheme(isDark) {
     });
     try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     if (window.Telegram && window.Telegram.WebApp) {
-        const color = isDark ? '#0b1220' : '#f1f5f9';
+        const color = isDark ? '#000000' : '#f1f5f9';
         try {
             if (window.Telegram.WebApp.setHeaderColor) window.Telegram.WebApp.setHeaderColor(color);
             if (window.Telegram.WebApp.setBackgroundColor) window.Telegram.WebApp.setBackgroundColor(color);
@@ -1811,7 +1818,7 @@ if (tg) {
     tg.ready();
     tg.expand();
     if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
-    const initialThemeColor = document.body.classList.contains('dark-theme') ? '#0b1220' : '#f1f5f9';
+    const initialThemeColor = document.body.classList.contains('dark-theme') ? '#000000' : '#f1f5f9';
     if (tg.setHeaderColor) tg.setHeaderColor(initialThemeColor);
     if (tg.setBackgroundColor) tg.setBackgroundColor(initialThemeColor);
     if (tg.BackButton) {
