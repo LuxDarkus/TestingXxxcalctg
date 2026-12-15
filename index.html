@@ -16,8 +16,8 @@
     <div id="page-clone" class="page">
      <div class="card transfer-page-header">
       <div class="page-heading-with-theme">
-       <h1 class="page-title-strip clone-title-strip">Копирование Тарифа</h1>
-       <div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div>
+       <h1 class="page-title-strip clone-title-strip"><span class="strip-badge badge-mf">K</span><span class="strip-title-text">Копирование Тарифа</span></h1>
+       <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
      </div>
      <div class="card">
@@ -89,9 +89,10 @@
     <div id="page-tariffs" class="page active">
      <div class="card" style="padding-bottom: 10px;">
       <div class="page-heading-with-theme">
-       <h2 class="page-title-strip megafon-title-strip">Тарифы МегаФон</h2>
-       <div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div>
+       <h2 class="page-title-strip megafon-title-strip"><span class="strip-badge badge-mf">M</span><span class="strip-title-text">Тарифы МегаФон</span></h2>
+       <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
+      <h3 style="margin:6px 0 10px;">Основная линейка</h3>
       <div class="tariff-grid" id="tariffGrid">
        <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
 <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
@@ -190,8 +191,8 @@
     <div id="page-yota" class="page yota-page">
      <div class="card">
       <div class="page-heading-with-theme">
-       <div class="page-title-strip yota-title-strip">YOTA</div>
-       <div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div>
+       <div class="page-title-strip yota-title-strip"><span class="strip-badge badge-yota">Y</span><span class="strip-title-text">Тарифы Yota</span></div>
+       <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
       <h2 id="yotaHeading">Выберите абонемент</h2>
       <div class="yota-plan-grid">
@@ -254,8 +255,8 @@
     <div id="page-about" class="page about-page">
      <div class="card">
       <div class="page-heading-with-theme">
-       <h2 class="page-title-strip megafon-title-strip">О приложении</h2>
-       <div class="theme-toggle-row"><button type="button" class="theme-toggle" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-track"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></span></button></div>
+       <h2 class="page-title-strip about-title-strip"><span class="strip-badge badge-about">i</span><span class="strip-title-text">О приложении</span></h2>
+       <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
       <section class="about-content">
        <h3>О приложении</h3>
@@ -274,8 +275,10 @@
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
-         <div class="yota-changelog-version">Версия 3.0.3</div>
-         <p>•Добавлен тариф Yota Просто</p>
+         <div class="yota-changelog-version">Версия 3.0.4</div>
+        <p>• Обновлён дизайн заголовков вкладок и добавлен подзаголовок «Основная линейка».</p>
+        <div class="yota-changelog-version">Версия 3.0.3</div>
+        <p>•Добавлен тариф Yota Просто</p>
         <div class="yota-changelog-version">Версия 3.0.2</div>
         <p>• Добавлен тариф Премиум</p>
         <div class="yota-changelog-version">Версия 3.0.1</div>
@@ -358,7 +361,7 @@
 <span>О программе</span>
 </button>
  </nav>
- <div class="app-version-footer">Версия 3.0.3</div>
+ <div class="app-version-footer">Версия 3.0.4</div>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -1859,10 +1862,98 @@ body.dark-theme .yota-opt-box {
   border-color: #303036 !important;
 }
 body.dark-theme .yota-opt-title { color: #38bdf8 !important; }
-body.dark-theme .yota-opt-sub { color: #98989f !important; }</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+body.dark-theme .yota-opt-sub { color: #98989f !important; }
+/* Капсульные заголовки со значками и круглая кнопка темы (Light + OLED Dark) */
+.page-heading-with-theme {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 14px !important;
+}
+.page-title-strip {
+  flex: 1 1 auto !important;
+  min-height: 48px !important;
+  padding: 6px 16px 6px 8px !important;
+  border-radius: 999px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  background: #f5f5f8 !important;
+  border: 1px solid rgba(20, 20, 30, 0.08) !important;
+  color: #111114 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(20, 25, 40, 0.04) !important;
+}
+.strip-title-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.strip-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex: 0 0 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.badge-mf {
+  background: #00b956;
+  box-shadow: 0 0 12px rgba(0, 185, 86, 0.45);
+}
+.badge-yota {
+  background: #00aaff;
+  box-shadow: 0 0 12px rgba(0, 170, 255, 0.45);
+}
+.badge-about {
+  background: #8b5cf6;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+}
+.theme-circle-btn {
+  width: 48px !important;
+  height: 48px !important;
+  flex: 0 0 48px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #f5f5f8 !important;
+  border: 1px solid rgba(20, 20, 30, 0.08) !important;
+  box-shadow: 0 2px 8px rgba(20, 25, 40, 0.04) !important;
+  cursor: pointer;
+}
+.theme-circle-btn .theme-toggle-thumb {
+  position: static !important;
+  transform: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  width: auto !important;
+  height: auto !important;
+  font-size: 20px !important;
+  color: #f59e0b !important;
+}
+
+/* Тёмная тема для капсул и круглой кнопки */
+body.dark-theme .page-title-strip,
+body.dark-theme .theme-circle-btn {
+  background: #17171a !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #f5f5f7 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+body.dark-theme .theme-circle-btn .theme-toggle-thumb {
+  color: #f5f5f7 !important;
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
-    document.querySelectorAll('.theme-toggle').forEach(btn => {
+    document.querySelectorAll('.theme-circle-btn').forEach(btn => {
         btn.setAttribute('aria-pressed', String(isDark));
         btn.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить ночную тему');
     });
