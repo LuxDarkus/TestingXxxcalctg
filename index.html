@@ -1766,12 +1766,10 @@ body.no-liquid-glass .bottom-nav #nav-about.active .nav-pill {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   will-change: left, width;
-  transform: translateZ(0);
 }
 .bottom-nav {
   -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
   backdrop-filter: blur(18px) saturate(165%) !important;
-  transform: translateZ(0);
 }
 .workspace-slide {
   contain: layout style;
@@ -1783,7 +1781,22 @@ body.dark-theme .theme-toggle {
 }
 body.dark-theme .theme-toggle[aria-pressed="true"] .theme-toggle-thumb {
   background: #131316 !important;
-}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}
+/* Фиолетовая обводка и подсветка тарифов с МегаСемьёй в тёмной теме */
+body.dark-theme #tariffGrid button.tariff-btn.ms-highlight {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  border-color: #8b5cf6 !important;
+}
+body.dark-theme #tariffGrid button.tariff-btn.ms-highlight.selected {
+  background: rgba(139, 92, 246, 0.16) !important;
+  border-color: #a78bfa !important;
+}
+body.dark-theme #tariffGrid .ms-tag {
+  background: rgba(139, 92, 246, 0.22) !important;
+  color: #d8b4fe !important;
+}
+</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-toggle').forEach(btn => {
