@@ -275,7 +275,7 @@
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
-         <div class="yota-changelog-version">Версия 3.0.4</div>
+        <div class="yota-changelog-version">Версия 3.0.4</div>
         <p>• Обновлён дизайн заголовков вкладок и добавлен подзаголовок «Основная линейка».</p>
         <div class="yota-changelog-version">Версия 3.0.3</div>
         <p>•Добавлен тариф Yota Просто</p>
@@ -1950,6 +1950,50 @@ body.dark-theme .theme-circle-btn {
 }
 body.dark-theme .theme-circle-btn .theme-toggle-thumb {
   color: #f5f5f7 !important;
+}
+/* Оптическая лупа iOS 26/27: выход за пределы навбара и увеличение иконок/текста */
+.bottom-nav {
+  overflow: visible !important;
+}
+.bottom-nav .nav-glass-lens {
+  z-index: 3 !important;
+  transform-origin: center center !important;
+  transition: left .42s cubic-bezier(.22, 1.25, .36, 1),
+              width .42s cubic-bezier(.22, 1.25, .36, 1),
+              transform .24s cubic-bezier(.2, 1.45, .35, 1),
+              box-shadow .24s ease !important;
+}
+.bottom-nav.is-dragging .nav-glass-lens {
+  transition: transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease !important;
+  transform: scale(1.24, 1.46) !important;
+  border-radius: 34px !important;
+  background: linear-gradient(165deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.16) 100%) !important;
+  border: 1.5px solid rgba(255,255,255,.9) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .16),
+              inset 0 2px 3px rgba(255, 255, 255, 1),
+              inset 0 -2px 4px rgba(0, 0, 0, .08),
+              inset 0 0 12px rgba(255, 255, 255, .25) !important;
+}
+body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
+  background: linear-gradient(165deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.015) 48%, rgba(255,255,255,.08) 100%) !important;
+  border: 1.5px solid rgba(255,255,255,.68) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .65),
+              inset 0 2px 2px rgba(255, 255, 255, .75),
+              inset 0 -2px 3px rgba(255, 255, 255, .15),
+              inset 0 0 14px rgba(255, 255, 255, .06) !important;
+}
+
+.bottom-nav .nav-item,
+.bottom-nav .nav-item.active,
+body.dark-theme .bottom-nav .nav-item,
+body.dark-theme .bottom-nav .nav-item.active {
+  z-index: 2 !important;
+  transform: scale(var(--item-scale, 1)) !important;
+  transition: transform .12s ease-out, color .18s ease !important;
+  will-change: transform;
+}
+.bottom-nav.is-dragging .nav-item {
+  transition: none !important;
 }</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
@@ -2891,8 +2935,7 @@ if (tg) {
 }
 
 
-// Continuous, finger-draggable glass lens. The old active pill is visually
-// suppressed while dragging; only the moving lens carries the highlight.
+// iOS 26/27 Liquid Glass lens: раздувается при касании, увеличивает кнопку под собой и пружинит при отпускании
 (function initDraggableNavLens(){
  const nav=document.querySelector('.bottom-nav');
  if(!nav) return;
@@ -2901,20 +2944,86 @@ if (tg) {
  const lens=document.createElement('span'); lens.className='nav-glass-lens'; lens.setAttribute('aria-hidden','true'); nav.prepend(lens);
  let dragging=false, pointerId=null, targetIndex=items.findIndex(x=>x.classList.contains('active'));
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
- function metrics(){const nr=nav.getBoundingClientRect();const first=items[0].getBoundingClientRect();return {nr,w:first.width-4};}
+  function metrics(){const nr=nav.getBoundingClientRect();const first=items[0].getBoundingClientRect();return {nr,w:first.width-4};}
+
+ function hapticTick(ms=10){
+  try {
+   if(tg?.HapticFeedback?.selectionChanged) tg.HapticFeedback.selectionChanged();
+   if(navigator.vibrate) navigator.vibrate(ms);
+  } catch(e) {}
+ }
+
+ function magnifyItems(lensCenterX, active){
+  items.forEach(el=>{
+   if(!active){ el.style.removeProperty('--item-scale'); return; }
+   const r=el.getBoundingClientRect();
+   const itemCenter=r.left+r.width/2;
+   const dist=Math.abs(lensCenterX-itemCenter);
+   const factor=Math.max(0, 1 - dist/(r.width*1.05));
+   const scale=1 + Math.pow(factor, 1.3)*0.34;
+   el.style.setProperty('--item-scale', scale.toFixed(3));
+  });
+ }
+
  function place(index,animate=true){
   targetIndex=clamp(index,0,items.length-1);
   const {nr}=metrics(),r=items[targetIndex].getBoundingClientRect();
-  lens.style.transition=animate?'':'none';
-  lens.style.left=(r.left-nr.left+2)+'px'; lens.style.width=Math.max(0,r.width-4)+'px';
+  if(!animate) lens.style.transition='none';
+  lens.style.left=(r.left-nr.left+2)+'px';
+  lens.style.width=Math.max(0,r.width-4)+'px';
   if(!animate){void lens.offsetWidth;lens.style.transition='';}
   nav.classList.add('lens-ready');
  }
+
  function closestIndex(x){let best=0,dist=Infinity;items.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<dist){dist=d;best=i;}});return best;}
- function down(e){if(e.button!==undefined&&e.button!==0)return;const hit=e.target.closest('.nav-item,.nav-glass-lens');if(!hit)return;dragging=true;pointerId=e.pointerId;targetIndex=closestIndex(e.clientX);nav.classList.add('is-dragging');nav.setPointerCapture?.(pointerId);move(e);e.preventDefault();}
- function move(e){if(!dragging||e.pointerId!==pointerId)return;const {nr,w}=metrics();const x=clamp(e.clientX-nr.left-w/2,2,nr.width-w-2);lens.style.transition='none';lens.style.left=x+'px';lens.style.width=w+'px';targetIndex=closestIndex(e.clientX);}
- function up(e){if(!dragging||e.pointerId!==pointerId)return;move(e);dragging=false;nav.classList.remove('is-dragging');const idx=targetIndex;place(idx,true);const tab=items[idx].id.replace('nav-','');if(typeof switchTab==='function')switchTab(tab);pointerId=null;}
- nav.addEventListener('pointerdown',down);nav.addEventListener('pointermove',move);nav.addEventListener('pointerup',up);nav.addEventListener('pointercancel',up);
+
+ function down(e){
+  if(e.button!==undefined&&e.button!==0)return;
+  const hit=e.target.closest('.nav-item,.nav-glass-lens');
+  if(!hit)return;
+  dragging=true; pointerId=e.pointerId;
+  targetIndex=closestIndex(e.clientX);
+  nav.classList.add('is-dragging');
+  nav.setPointerCapture?.(pointerId);
+  hapticTick(12);
+  lens.style.transition='transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease';
+  move(e);
+  e.preventDefault();
+ }
+
+ function move(e){
+  if(!dragging||e.pointerId!==pointerId)return;
+  const {nr,w}=metrics();
+  const x=clamp(e.clientX-nr.left-w/2,2,nr.width-w-2);
+  lens.style.left=x+'px';
+  lens.style.width=w+'px';
+  magnifyItems(nr.left + x + w/2, true);
+  const nextIdx=closestIndex(e.clientX);
+  if(nextIdx!==targetIndex){
+   targetIndex=nextIdx;
+   hapticTick(8);
+  }
+ }
+
+ function up(e){
+  if(!dragging||e.pointerId!==pointerId)return;
+  move(e);
+  dragging=false;
+  nav.classList.remove('is-dragging');
+  magnifyItems(0, false);
+  const idx=targetIndex;
+  lens.style.transition='';
+  place(idx,true);
+  const tab=items[idx].id.replace('nav-','');
+  if(typeof switchTab==='function')switchTab(tab);
+  hapticTick(15);
+  pointerId=null;
+ }
+
+ nav.addEventListener('pointerdown',down);
+ nav.addEventListener('pointermove',move);
+ nav.addEventListener('pointerup',up);
+ nav.addEventListener('pointercancel',up);
  items.forEach((el,i)=>el.addEventListener('click',()=>{if(!dragging)place(i,true);}));
  const active=items.findIndex(x=>x.classList.contains('active'));place(active<0?0:active,false);
  const observer=new MutationObserver(()=>{const i=items.findIndex(x=>x.classList.contains('active'));if(i>=0&&!dragging)place(i,true);});
