@@ -2159,33 +2159,37 @@ body.dark-theme #tariffInetPanel .router-btns button.spd-btn.active {
 }
 /* Независимый скролл каждой вкладки на 100dvh — убирает прыжки и пустоту внизу */
 html, body {
-  height: 100dvh !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: var(--app-height, 100%) !important;
+  margin: 0 !important;
+  padding: 0 !important;
   overflow: hidden !important;
+  overscroll-behavior: none !important;
 }
 .workspace-viewport {
-  height: 100dvh !important;
-  overflow-x: hidden !important;
-  overflow-y: hidden !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: var(--app-height, 100%) !important;
+  margin-left: 0 !important;
+  overflow: hidden !important;
 }
 .workspace-track {
-  height: 100dvh !important;
+  height: 100% !important;
   align-items: stretch !important;
 }
 .workspace-slide {
-  height: 100dvh !important;
+  height: 100% !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: contain !important;
   -webkit-overflow-scrolling: touch;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
   padding-top: max(14px, calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px) + 14px)) !important;
   padding-bottom: calc(96px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) !important;
-}
-.workspace-slide .page,
-.workspace-slide .page:not(.active),
-.workspace-slide .page.active {
-  max-height: none !important;
-  overflow: visible !important;
-  transition: none !important;
 }</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
@@ -3217,14 +3221,17 @@ if (tg) {
     tg.ready();
     tg.expand();
 
-    function updateSafeArea() {
+        function updateSafeArea() {
         const top = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
         const bottom = tg.safeAreaInset?.bottom || 0;
-        
-        document.body.style.paddingTop = (top + 14) + 'px';
-        document.body.style.paddingBottom = (bottom + 88) + 'px';
-    }
-
+        const h = tg.viewportStableHeight || window.innerHeight;
+        document.documentElement.style.setProperty('--app-height', h + 'px');
+        document.documentElement.style.setProperty('--tg-safe-area-inset-top', (tg.safeAreaInset?.top || 0) + 'px');
+        document.documentElement.style.setProperty('--tg-content-safe-area-inset-top', (tg.contentSafeAreaInset?.top || 0) + 'px');
+        document.documentElement.style.setProperty('--tg-safe-area-inset-bottom', bottom + 'px');
+        window.scrollTo(0, 0);
+        }
+  
     updateSafeArea();
     tg.onEvent('safeAreaChanged', updateSafeArea);
     tg.onEvent('contentSafeAreaChanged', updateSafeArea);
