@@ -63,7 +63,7 @@
 <input type="checkbox" id="cloneInetCheck" onchange="toggleCloneInet()">
 <div>
 <div class="inet-toggle-title">Добавить домашний интернет</div>
-<div class="inet-toggle-sub">490 ₽ (100 Мбит) / 590 ₽ (500 Мбит)</div>
+<div class="inet-toggle-sub">490₽ (100 Мбит) / 590 ₽ (500 Мбит)</div>
 </div>
 </label>
         <div class="inet-sub-panel" id="cloneInetPanel">
@@ -74,6 +74,19 @@
          <label class="chk-label" style="color:#1e40af;">
 <input type="checkbox" id="cloneInetPromo3" style="accent-color:#2563eb;" onchange="calcManual()">
 🎁 Первые 3 месяца бесплатно
+</label>
+         <label class="chk-label" style="color:#64748b;">
+<input type="checkbox" id="cloneRouterInstallment" onchange="toggleCloneRouter()">
+📡 Роутер в рассрочку 36 мес
+</label>
+         <div class="router-btns" id="cloneRouterPanel" style="display:none;">
+          <button type="button" class="spd-btn" id="cloneRtr180" onclick="setCloneRouterPrice(180)">МФ (180 ₽)</button>
+          <button type="button" class="spd-btn active" id="cloneRtr200" onclick="setCloneRouterPrice(200)">РТК (200 ₽)</button>
+          <button type="button" class="spd-btn" id="cloneRtr230" onclick="setCloneRouterPrice(230)">ONT (230 ₽)</button>
+         </div>
+         <label class="chk-label" style="color:#64748b;">
+<input type="checkbox" id="cloneTvBox" onchange="calcManual()">
+📺 ТВ-приставка (+99 ₽/мес к АП)
 </label>
         </div>
        </div>
@@ -182,6 +195,19 @@
 <input type="checkbox" id="tariffInetPromo3" style="accent-color:#2563eb;" onchange="recalcMsk()">
 🎁 Первые 3 месяца бесплатно
 </label>
+        <label class="chk-label" style="color:#64748b;">
+<input type="checkbox" id="tariffRouterInstallment" onchange="toggleMoscowRouter()">
+📡 Роутер в рассрочку 36 мес
+</label>
+        <div class="router-btns" id="mskRouterPanel" style="display:none;">
+         <button type="button" class="spd-btn" id="mskRtr180" onclick="setMoscowRouterPrice(180)">МФ (180 ₽)</button>
+         <button type="button" class="spd-btn active" id="mskRtr200" onclick="setMoscowRouterPrice(200)">РТК (200 ₽)</button>
+         <button type="button" class="spd-btn" id="mskRtr230" onclick="setMoscowRouterPrice(230)">ONT (230 ₽)</button>
+        </div>
+        <label class="chk-label" style="color:#64748b;">
+<input type="checkbox" id="tariffTvBox" onchange="recalcMsk()">
+📺 ТВ-приставка (+99 ₽/мес к АП)
+</label>
        </div>
       </div>
       <label class="autopay-toggle-box" id="tariffAutopayBox" for="tariffAutopayCheck" style="display:none;">
@@ -215,7 +241,7 @@
 <div class="yota-plan-specs">100 минут • 50 ГБ</div>
 </button>
        <button class="yota-plan-btn" onclick="selectYotaPlan(this, 12)">
-<div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 12 месяцев</span><span class="yota-plan-price">5 670 ₽</span></div>
+<div class="yota-plan-top"><span class="yota-plan-name">Абонемент на 12 месяцев</span><span class="yota-plan-price">5 590 ₽</span></div>
 <div class="yota-plan-specs">100 минут • 50 ГБ</div>
 </button>
        <button id="yotaMaxPlan" class="yota-plan-btn" onclick="selectYotaPlan(this, 'max')">
@@ -282,9 +308,14 @@
         <li><a href="https://www.yota.ru/" target="_blank" rel="noopener noreferrer">https://www.yota.ru/</a></li>
        </ul>
       </section>
+      </section>
+      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.1.0</div>
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
+        <div class="yota-changelog-version">Версия 3.1.0</div>
+        <p>• Добавлены отложенные изменения</p>
+        <p>• Каждая страница теперь имеет независимую подложку, что исключает пустые места внизу страниц</p>
         <div class="yota-changelog-version">Версия 3.0.4</div>
         <p>• Обновлён дизайн заголовков вкладок и добавлен подзаголовок «Основная линейка».</p>
         <div class="yota-changelog-version">Версия 3.0.3</div>
@@ -371,7 +402,6 @@
 <span>О программе</span>
 </button>
  </nav>
- <div class="app-version-footer">Версия 3.0.4</div>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
    <button class="banner-close-stealth" onclick="closeBanner()" aria-label="Закрыть">✕</button>
@@ -1961,53 +1991,109 @@ body.dark-theme .theme-circle-btn {
 body.dark-theme .theme-circle-btn .theme-toggle-thumb {
   color: #f5f5f7 !important;
 }
-/* Оптическая лупа iOS 26/27: выход за пределы навбара и увеличение иконок/текста */
+/* Оптическая лупа iOS 26/27: настоящий эффект увеличительной линзы + хроматическая дисперсия */
 .bottom-nav {
   overflow: visible !important;
 }
-.bottom-nav .nav-glass-lens {
-  z-index: 3 !important;
+
+/* Сама стеклянная капля — выступает как оптическое окно (viewport) */
+body .bottom-nav .nav-glass-lens,
+body.dark-theme .bottom-nav .nav-glass-lens {
+  z-index: 4 !important;
+  overflow: hidden !important;
   transform-origin: center center !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12) !important;
   transition: left .46s cubic-bezier(.22, 1.32, .36, 1),
               width .46s cubic-bezier(.22, 1.32, .36, 1),
-              transform .32s cubic-bezier(.2, 1.45, .35, 1),
+              transform .28s cubic-bezier(.2, 1.45, .35, 1),
               box-shadow .24s ease !important;
 }
-.bottom-nav.is-jumping .nav-glass-lens {
-  transform: scaleX(1.22) scaleY(0.90) !important;
-}
-.bottom-nav.is-dragging .nav-glass-lens {
-  transition: transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease !important;
-  transform: scale(1.24, 1.46) !important;
-  border-radius: 34px !important;
-  background: linear-gradient(165deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.16) 100%) !important;
-  border: 1.5px solid rgba(255,255,255,.9) !important;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, .16),
-              inset 0 2px 3px rgba(255, 255, 255, 1),
-              inset 0 -2px 4px rgba(0, 0, 0, .08),
-              inset 0 0 12px rgba(255, 255, 255, .25) !important;
-}
-body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
-  background: linear-gradient(165deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.015) 48%, rgba(255,255,255,.08) 100%) !important;
-  border: 1.5px solid rgba(255,255,255,.68) !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, .65),
-              inset 0 2px 2px rgba(255, 255, 255, .75),
-              inset 0 -2px 3px rgba(255, 255, 255, .15),
-              inset 0 0 14px rgba(255, 255, 255, .06) !important;
+
+body:not(.dark-theme) .bottom-nav .nav-glass-lens {
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    0 3px 10px rgba(20, 25, 40, 0.08),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.95) !important;
 }
 
+.bottom-nav.is-jumping .nav-glass-lens {
+  transform: scaleX(1.20) scaleY(0.92) !important;
+}
+
+/* Внутренний увеличительный слой (в покое скрыт, при зажатии показывает увеличенную синюю проекцию) */
+.nav-lens-magnifier { padding: 5px; box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center center;
+  transition: opacity .16s ease;
+}
+
+.bottom-nav.is-dragging .nav-lens-magnifier {
+  opacity: 1;
+}
+
+.nav-lens-magnifier .nav-item {
+  color: #2ea6ff !important;
+  font-weight: 700 !important;
+  filter: drop-shadow(-1.2px 0 0 rgba(255, 55, 110, 0.55))
+          drop-shadow(1.2px 0 0 rgba(0, 210, 255, 0.65));
+}
+
+/* Состояние зажатия / перетаскивания: линза раздувается и преломляет контент */
+body .bottom-nav.is-dragging .nav-glass-lens,
+body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
+  transition: transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease !important;
+  transform: scale(1.25, 1.46) !important;
+  border-radius: 36px !important;
+
+  /* Лёгкое затемнение/подложка стекла, чтобы увеличенный слой внутри не накладывался кашей на нижний */
+  background-color: #1f1f24 !important; background: radial-gradient(
+    90% 85% at 50% 50%,
+    rgba(28, 28, 33, 0.99) 0%,
+    rgba(22, 22, 26, 0.72) 70%,
+    rgba(255, 255, 255, 0.14) 100%
+  ) !important;
+
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.50),
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.45),
+    inset 3px 0 6px rgba(0, 180, 255, 0.50),
+    inset -3px 0 6px rgba(255, 65, 130, 0.50) !important;
+}
+
+body:not(.dark-theme) .bottom-nav.is-dragging .nav-glass-lens {
+  background-color: #f8f9fc !important; background: radial-gradient(
+    90% 85% at 50% 50%,
+    rgba(248, 249, 252, 0.99) 0%,
+    rgba(248, 249, 252, 0.76) 70%,
+    rgba(255, 255, 255, 0.95) 100%
+  ) !important;
+}
+
+/* Нижние базовые иконки остаются на месте, без дёрганья */
 .bottom-nav .nav-item,
 .bottom-nav .nav-item.active,
 body.dark-theme .bottom-nav .nav-item,
 body.dark-theme .bottom-nav .nav-item.active {
   z-index: 2 !important;
-  transform: scale(var(--item-scale, 1)) !important;
-  transition: transform .12s ease-out, color .18s ease !important;
-  will-change: transform;
+  transform: none !important;
 }
-.bottom-nav.is-dragging .nav-item {
-  transition: none !important;
-}
+
 /* Заблокированный тариф с красной обводкой и замочком (класс tariff-locked) */
 .tariff-btn.tariff-locked,
 .yota-plan-btn.tariff-locked,
@@ -2039,6 +2125,14 @@ body.dark-theme button.yota-plan-btn.tariff-locked {
   line-height: 1;
   z-index: 3;
 }
+/* Ровные отступы между всеми галочками и кнопками роутера в панели домашнего интернета */
+.inet-sub-panel .chk-label {
+  margin-top: 10px !important;
+}
+.inet-sub-panel .router-btns {
+  margin: 8px 0 4px !important;
+}
+/* Выделение выбранной скорости домашнего интернета в тёмной теме */
 body.dark-theme #cloneInetPanel .speed-btns button.spd-btn.active,
 body.dark-theme #tariffInetPanel .speed-btns button.spd-btn.active {
   background: #00b956 !important;
@@ -2046,8 +2140,53 @@ body.dark-theme #tariffInetPanel .speed-btns button.spd-btn.active {
   border-color: #00d964 !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(0, 185, 86, 0.35) !important;
+}/* Панель выбора модели роутера (3 кнопки) и подсветка активных кнопок в тёмной теме */
+.router-btns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0 2px;
 }
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+body.dark-theme #cloneInetPanel .speed-btns button.spd-btn.active,
+body.dark-theme #tariffInetPanel .speed-btns button.spd-btn.active,
+body.dark-theme #cloneInetPanel .router-btns button.spd-btn.active,
+body.dark-theme #tariffInetPanel .router-btns button.spd-btn.active {
+  background: #00b956 !important;
+  background-color: #00b956 !important;
+  border-color: #00d964 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 185, 86, 0.35) !important;
+}
+/* Независимый скролл каждой вкладки на 100dvh — убирает прыжки и пустоту внизу */
+html, body {
+  height: 100dvh !important;
+  overflow: hidden !important;
+}
+.workspace-viewport {
+  height: 100dvh !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+}
+.workspace-track {
+  height: 100dvh !important;
+  align-items: stretch !important;
+}
+.workspace-slide {
+  height: 100dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-top: max(14px, calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px) + 14px)) !important;
+  padding-bottom: calc(96px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) !important;
+}
+.workspace-slide .page,
+.workspace-slide .page:not(.active),
+.workspace-slide .page.active {
+  max-height: none !important;
+  overflow: visible !important;
+  transition: none !important;
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -2104,8 +2243,8 @@ const moscowTariffsData = {
     'Премиум': { gb: 'Безлимитный', min: '6000', sms: '1000', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 3, noAbonement: true }
 };
 
-let cloneInetSpeed = 100;
-let mskTariff = null, mskInetSpeed = 100;
+let cloneInetSpeed = 100, cloneRouterPrice = 200;
+let mskTariff = null, mskInetSpeed = 100, mskRouterPrice = 200;
 let toastTimer = null;
 
 function roundMega(val) {
@@ -2159,15 +2298,22 @@ function renderWorkspace(animate = true, delta = 0) {
     workspaceTrack.style.transition = animate ? 'transform 360ms cubic-bezier(.22,.72,.18,1)' : 'none';
     workspaceTrack.style.transform = `translate3d(${-activeWorkspaceIndex * workspaceWidth() + delta}px,0,0)`;
 }
+let scrollResetTimer = null;
+function scheduleScrollReset() {
+    clearTimeout(scrollResetTimer);
+    scrollResetTimer = setTimeout(() => {
+        window.scrollTo(0, 0);
+    }, 370);
+}
 function activateWorkspace(tab) {
     activeWorkspace = tab; activeWorkspaceIndex = WORKSPACE_TABS.indexOf(tab);
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + tab));
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.id === 'nav-' + tab));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.id === 'nav-' + tab)); document.querySelector('.bottom-nav')?.classList.remove('nav-hidden');
 }
 function switchTab(tab) {
     if (!WORKSPACE_TABS.includes(tab) || tab === activeWorkspace) return;
     workspaceScrollY[activeWorkspace] = window.scrollY || document.documentElement.scrollTop || 0;
-    activateWorkspace(tab); renderWorkspace(true); window.scrollTo(0, workspaceScrollY[tab] || 0);
+    activateWorkspace(tab); renderWorkspace(true);
 }
 renderWorkspace(false);
 window.addEventListener('resize', () => renderWorkspace(false), { passive: true });
@@ -2209,10 +2355,10 @@ if (workspaceViewport && workspaceTrack) {
         workspaceScrollY[activeWorkspace] = window.scrollY || document.documentElement.scrollTop || 0;
         if (commit && dx < 0 && activeWorkspaceIndex < WORKSPACE_TABS.length - 1) {
             activateWorkspace(WORKSPACE_TABS[activeWorkspaceIndex + 1]);
-            window.scrollTo(0, workspaceScrollY[activeWorkspace] || 0);
+            
         } else if (commit && dx > 0 && activeWorkspaceIndex > 0) {
             activateWorkspace(WORKSPACE_TABS[activeWorkspaceIndex - 1]);
-            window.scrollTo(0, workspaceScrollY[activeWorkspace] || 0);
+            
         }
         renderWorkspace(true); horizontal = false;
     }
@@ -2221,24 +2367,25 @@ if (workspaceViewport && workspaceTrack) {
 }
 
 // Плавающая навигация скрывается при прокрутке вниз и возвращается при прокрутке вверх.
-// Я заебся с этой кнопкой :(
+// Я устал с этой кнопкой :(
 (() => {
     const nav = document.querySelector('.bottom-nav');
     if (!nav) return;
-    let lastY = window.scrollY || 0;
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(() => {
-            const currentY = window.scrollY || 0;
-            const delta = currentY - lastY;
-            if (currentY < 24 || delta < -3) nav.classList.remove('nav-hidden');
-            else if (delta > 3) nav.classList.add('nav-hidden');
-            lastY = currentY;
-            ticking = false;
-        });
-    }, { passive: true });
+    document.querySelectorAll('.workspace-slide').forEach(slide => {
+        let lastY = 0, ticking = false;
+        slide.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(() => {
+                const currentY = slide.scrollTop || 0;
+                const delta = currentY - lastY;
+                if (currentY < 24 || delta < -3) nav.classList.remove('nav-hidden');
+                else if (delta > 3) nav.classList.add('nav-hidden');
+                lastY = currentY;
+                ticking = false;
+            });
+        }, { passive: true });
+    });
 })();
 
 function toggleUnlim(inpId, chkId) {
@@ -2251,6 +2398,25 @@ function toggleUnlim(inpId, chkId) {
 function toggleCloneInet() {
     const on = document.getElementById('cloneInetCheck').checked;
     document.getElementById('cloneInetPanel').style.display = on ? 'block' : 'none';
+    if (!on) {
+        document.getElementById('cloneRouterInstallment').checked = false;
+        document.getElementById('cloneRouterPanel').style.display = 'none';
+        document.getElementById('cloneTvBox').checked = false;
+    }
+    calcManual();
+}
+
+function toggleCloneRouter() {
+    const on = document.getElementById('cloneRouterInstallment').checked;
+    document.getElementById('cloneRouterPanel').style.display = on ? 'grid' : 'none';
+    calcManual();
+}
+
+function setCloneRouterPrice(price) {
+    cloneRouterPrice = price;
+    [180, 200, 230].forEach(p => {
+        document.getElementById('cloneRtr' + p).classList.toggle('active', p === price);
+    });
     calcManual();
 }
 
@@ -2314,9 +2480,36 @@ function onManualFeeInput() {
 
 const AUTOPAY_DISCOUNT_TARIFFS = new Set(['Минимум', 'Максимум', 'Оптимальный', 'Безлимит +', 'Семейный +', 'Продвинутый', 'ВИП +']);
 function isAutopayDiscountEligible() { return !!(mskTariff && AUTOPAY_DISCOUNT_TARIFFS.has(mskTariff.name)); }
+  // Переключатель Скидка с ДИ.
+const ENABLE_MSK_INET_DISCOUNT = false; function isMoscowInetDiscountOn() { return ENABLE_MSK_INET_DISCOUNT && !!(mskTariff && mskTariff.name !== 'Премиум' && document.getElementById('tariffInetCheck').checked); }
+function getMoscowTariffDiscountRate() {
+    // Скидки не складываются: выбирается наибольшая применимая скидка к самому тарифу.
+    if (isMoscowInetDiscountOn()) return 0.35;
+    if (isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked) return 0.20;
+    return 0;
+}
+function getMoscowTariffFeeAfterDiscount(fee) {
+    return Math.round(fee * (1 - getMoscowTariffDiscountRate()));
+}
+function updateAutopayModifierState() {
+    const box = document.getElementById('tariffAutopayBox');
+    const check = document.getElementById('tariffAutopayCheck');
+    const disabledByInet = isMoscowInetDiscountOn();
+    check.disabled = disabledByInet;
+    if (disabledByInet) check.checked = false;
+    box.style.opacity = disabledByInet ? '0.45' : '1';
+    box.style.cursor = disabledByInet ? 'not-allowed' : 'pointer';
+    box.style.filter = disabledByInet ? 'grayscale(1)' : 'none';
+    box.setAttribute('aria-disabled', disabledByInet ? 'true' : 'false');
+    const subtitle = box.querySelector('.autopay-toggle-sub');
+    if (subtitle) subtitle.textContent = disabledByInet
+        ? 'Недоступно при подключенном домашнем интернете (действует скидка 35%)'
+        : 'Скидка на тариф при автоплатеже и пополнении на 1000 ₽';
+}
 function toggleTariffAutopay() { recalcMsk(); }
 
 function getOptionsState(mode) {
+    const rtrLabels = { 180: 'МФ', 200: 'РТК', 230: 'ONT' };
     if (mode === 'clone') {
         const msOn = document.getElementById('cloneMsCheck').checked;
         const msCount = msOn ? Math.min(5, Math.max(1, parseInt(document.getElementById('cloneMsCount').value, 10) || 1)) : 0;
@@ -2324,11 +2517,19 @@ function getOptionsState(mode) {
         const inetOn = document.getElementById('cloneInetCheck').checked;
         const inetPrice = inetOn ? (cloneInetSpeed === 100 ? 490 : 590) : 0;
         const inetPromo = inetOn && document.getElementById('cloneInetPromo3').checked;
+        const routerOn = inetOn && document.getElementById('cloneRouterInstallment').checked;
+        const routerMonthly = routerOn ? cloneRouterPrice : 0;
+        const routerName = rtrLabels[cloneRouterPrice] || 'РТК';
+        const tvOn = inetOn && document.getElementById('cloneTvBox').checked;
+        const tvMonthly = tvOn ? 99 : 0;
+        const equipMonthly = routerMonthly + tvMonthly;
         return {
             msOn, msCount, paidMsCount,
             msMonthly: paidMsCount * 300,
             msFreeCount: 0,
             inetOn, inetPrice, inetPromo,
+            routerOn, routerMonthly, routerName,
+            tvOn, tvMonthly, equipMonthly,
             inetMonthlyNow: (inetOn && !inetPromo) ? inetPrice : 0
         };
     } else {
@@ -2339,11 +2540,19 @@ function getOptionsState(mode) {
         const inetOn = document.getElementById('tariffInetCheck').checked;
         const inetPrice = inetOn ? (mskInetSpeed === 100 ? mskTariff.inet100 : mskTariff.inet500) : 0;
         const inetPromo = inetOn && document.getElementById('tariffInetPromo3').checked;
+        const routerOn = inetOn && document.getElementById('tariffRouterInstallment').checked;
+        const routerMonthly = routerOn ? mskRouterPrice : 0;
+        const routerName = rtrLabels[mskRouterPrice] || 'РТК';
+        const tvOn = inetOn && document.getElementById('tariffTvBox').checked;
+        const tvMonthly = tvOn ? 99 : 0;
+        const equipMonthly = routerMonthly + tvMonthly;
         return {
             msOn, msCount, paidMsCount,
             msMonthly: paidMsCount * 300,
             msFreeCount,
             inetOn, inetPrice, inetPromo,
+            routerOn, routerMonthly, routerName,
+            tvOn, tvMonthly, equipMonthly,
             inetMonthlyNow: (inetOn && !inetPromo) ? inetPrice : 0
         };
     }
@@ -2360,8 +2569,10 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     if (fee == null || Number.isNaN(fee) || fee < 0) return 'Введите сумму выше для расчета';
 
     const opts = getOptionsState(mode);
-    const autopayDiscount = mode === 'msk' && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
-    const discountedTariffFee = autopayDiscount ? Math.round(fee * 0.80) : fee;
+    const autopayDiscount = mode === 'msk' && !isMoscowInetDiscountOn() && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
+    const discountedTariffFee = mode === 'msk' ? getMoscowTariffFeeAfterDiscount(fee) : (autopayDiscount ? Math.round(fee * 0.80) : fee);
+    const inetTariffDiscount = mode === 'msk' && isMoscowInetDiscountOn();
+    const discountedAfterAbonementFee = mode === 'msk' && inetTariffDiscount ? Math.round(fee * 0.65) : fee;
     const isMp5 = mode === 'msk' && mskTariff && mskTariff.name === 'МП5';
     const msSimOnce = opts.msOn ? opts.msCount * 100 : 0;
     // Для платного участника МегаСемьи в МАП учитывается половина месячной платы (15 дней).
@@ -2370,15 +2581,12 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     const msMapFee = isMp5 && opts.msOn ? Math.max(0, regularMsMapFee - 150) : regularMsMapFee;
     // У МП5 базовый МАП фиксированный: 600 ₽ (400 ₽ активация + 200 ₽ остаётся после активации).
     const baseMapFee = isMp5 ? 600 : roundMega((fee / 2) + 150) + (autopayDiscount ? 1000 : 0);
-    const startFee = baseMapFee + msMapFee + msSimOnce + opts.inetMonthlyNow;
-    const nextMonthTotal = discountedTariffFee + opts.msMonthly + opts.inetMonthlyNow;
+            const startFee = baseMapFee + msMapFee + msSimOnce;
+    const nextMonthTotal = discountedTariffFee + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
 
     let partsList = [isMp5 ? 'базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток)' : '50% АП + 150 ₽ активация'];
     if (opts.msOn) {
         partsList.push(`${opts.msCount} уч. МегаСемьи: ${opts.paidMsCount} платн. • + ${msMapFee} ₽ МС (15 дней) + ${msSimOnce} ₽ SIM (по 100 ₽ за участника)`);
-    }
-    if (opts.inetOn && !opts.inetPromo) {
-        partsList.push(`+ ${opts.inetPrice} ₽ ДИ`);
     }
 
     let monthBreakdown = [autopayDiscount ? `${fee} ₽ тариф → ${discountedTariffFee} ₽ с автоплатежом` : `${fee} ₽ тариф`];
@@ -2388,9 +2596,11 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     if (opts.inetOn) {
         monthBreakdown.push(opts.inetPromo ? 'ДИ 0 ₽ (3 мес.)' : `${opts.inetPrice} ₽ ДИ`);
     }
+    if (opts.routerOn) monthBreakdown.push(`роутер ${opts.routerName} +${opts.routerMonthly} ₽/мес (36 мес.)`);
+    if (opts.tvOn) monthBreakdown.push('ТВ-приставка +99 ₽/мес');
 
     let promoLine = (opts.inetOn && opts.inetPromo)
-        ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">С 4-го месяца: ${fee + opts.msMonthly + opts.inetPrice} ₽/мес (+${opts.inetPrice} ₽ ДИ)</div>`
+        ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">С 4-го месяца: ${discountedTariffFee + opts.msMonthly + opts.inetPrice + opts.equipMonthly} ₽/мес (+${opts.inetPrice} ₽ ДИ)</div>`
         : '';
 
     let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (30 дней)</div>
@@ -2418,14 +2628,15 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         { m: 12, d: 0.80, lbl: '12 месяцев (-20%)' }
     ];
     plans.forEach(p => {
-        const mPrice = fee * p.d;
-        const monthlyAb = mPrice + opts.msMonthly;
-                const total = calcAbonementTotal(fee, p.m, p.d, opts.msMonthly, opts.inetPrice, opts.inetPromo, mode === 'clone');
+                        const mPrice = fee * p.d;
+        const monthlyAb = mPrice + opts.msMonthly + opts.equipMonthly;
+        const total = calcAbonementTotal(fee, p.m, p.d, opts.msMonthly, opts.inetPrice, opts.inetPromo, mode === 'clone') + (opts.equipMonthly * p.m);
         const save = (mode === 'clone' && !hasReferenceTariff)
             ? Math.round(fee * p.m * (1 - p.d))
             : Math.max(0, (baseCompare * p.m) - (mPrice * p.m));
 
         const monthlyWithAll = monthlyAb + opts.inetMonthlyNow;
+
         let abBreakdown = [`${mPrice} ₽ тариф`];
         if (opts.msOn) {
             abBreakdown.push(`${opts.msCount} уч. МС: ${opts.msMonthly} ₽ МС`);
@@ -2433,6 +2644,8 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
         if (opts.inetOn) {
             abBreakdown.push(opts.inetPromo ? 'ДИ 0 ₽ (3 мес.)' : `${opts.inetPrice} ₽ ДИ`);
         }
+        if (opts.routerOn) abBreakdown.push(`роутер ${opts.routerName} +${opts.routerMonthly} ₽/мес`);
+        if (opts.tvOn) abBreakdown.push('ТВ-приставка +99 ₽/мес');
         let abPromoLine = (opts.inetOn && opts.inetPromo)
             ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-bottom:6px;">С 4-го месяца: ${monthlyAb + opts.inetPrice} ₽/мес (+${opts.inetPrice} ₽ ДИ)</div>`
             : '';
@@ -2441,6 +2654,7 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
             <div class="res-main-line"><b>${p.lbl}</b><span class="price">${total} ₽</span></div>
             <div class="sub-sum" style="margin-bottom:${abPromoLine ? '2px' : '6px'};">Выходит <b>${monthlyWithAll} ₽/мес</b> (${abBreakdown.join(' + ')})</div>
             ${abPromoLine}
+            ${mode === 'msk' && inetTariffDiscount ? `<div style="font-size:12px; color:#15803d; font-weight:700; margin-bottom:6px;">После окончания абонемента: ${discountedAfterAbonementFee + opts.msMonthly + opts.inetPrice + opts.equipMonthly} ₽/мес (скидка 35% на тариф, МегаСемья и ДИ без скидки)</div>` : ''}
             <span class="save-badge">Общая выгода: ${save} ₽</span>
             <button class="banner-trigger-btn" onclick="openBanner('${mode}', ${p.m}, ${fee})">Показать баннер (${p.m} мес.)</button>
         </div>`;
@@ -2608,11 +2822,11 @@ function scrollToSelectedTariffHeading() {
             ? telegramContentInset
             : telegramSafeInset + topControlsFallback;
 
-        const headingTop = heading.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({
-            top: Math.max(0, headingTop - offset),
-            behavior: 'smooth'
-        });
+                const slide = heading.closest('.workspace-slide');
+        if (slide) {
+            const headingTop = heading.getBoundingClientRect().top + slide.scrollTop;
+            slide.scrollTo({ top: Math.max(0, headingTop - offset), behavior: 'smooth' });
+        }
     });
 }
 
@@ -2662,6 +2876,8 @@ function selectMoscowTariff(btn, name, price) {
     const autopayEligible = isAutopayDiscountEligible();
     autopayBox.style.display = autopayEligible ? 'flex' : 'none';
     autopayCheck.checked = false;
+    autopayCheck.disabled = false;
+    updateAutopayModifierState();
 
     document.getElementById('tariffInetBox').style.display = 'block';
     document.getElementById('tariffInetSub').textContent = `${mskTariff.inet100} ₽ (100 Мбит) / ${mskTariff.inet500} ₽ (500 Мбит)`;
@@ -2675,6 +2891,26 @@ function selectMoscowTariff(btn, name, price) {
 function toggleMoscowInet() {
     const on = document.getElementById('tariffInetCheck').checked;
     document.getElementById('tariffInetPanel').style.display = on ? 'block' : 'none';
+    if (!on) {
+        document.getElementById('tariffRouterInstallment').checked = false;
+        document.getElementById('mskRouterPanel').style.display = 'none';
+        document.getElementById('tariffTvBox').checked = false;
+    }
+    updateAutopayModifierState();
+    recalcMsk();
+}
+
+function toggleMoscowRouter() {
+    const on = document.getElementById('tariffRouterInstallment').checked;
+    document.getElementById('mskRouterPanel').style.display = on ? 'grid' : 'none';
+    recalcMsk();
+}
+
+function setMoscowRouterPrice(price) {
+    mskRouterPrice = price;
+    [180, 200, 230].forEach(p => {
+        document.getElementById('mskRtr' + p).classList.toggle('active', p === price);
+    });
     recalcMsk();
 }
 
@@ -2897,36 +3133,42 @@ function openBanner(mode, months, fee) {
     const baseMapFee = isMp5 ? 600 : roundMega((fee / 2) + 150);
     // В клиентском баннере акция с автоплатежом требует стартового пополнения на 1000 ₽.
     // Это добавляется только к стартовому платежу баннера; расчет сотрудника не меняется.
-    const bannerAutopayExtra = isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked ? 1000 : 0;
-    const startFee = baseMapFee + bannerAutopayExtra + msMapFee + msSimOnce + opts.inetMonthlyNow;
-    const nextMonthFee = fee + opts.msMonthly;
+    const bannerAutopayExtra = !isMoscowInetDiscountOn() && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked ? 1000 : 0;
+    const startFee = baseMapFee + bannerAutopayExtra + msMapFee + msSimOnce;
+    const nextMonthFee = (mode === 'msk' ? getMoscowTariffFeeAfterDiscount(fee) : fee) + opts.msMonthly + opts.equipMonthly;
 
     if (months === 0) {
-        const autopayDiscount = isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
-        const tariffMonthly = autopayDiscount ? Math.round(fee * 0.80) : fee;
-        const fullMonthlyTotal = fee + opts.msMonthly + opts.inetMonthlyNow;
-        const discountedMonthlyTotal = tariffMonthly + opts.msMonthly + opts.inetMonthlyNow;
+        const autopayDiscount = !isMoscowInetDiscountOn() && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
+        const tariffMonthly = mode === 'msk' ? getMoscowTariffFeeAfterDiscount(fee) : (autopayDiscount ? Math.round(fee * 0.80) : fee);
+        const fullMonthlyTotal = fee + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
+        const discountedMonthlyTotal = tariffMonthly + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
+        const anyTariffDiscount = mode === 'msk' ? getMoscowTariffDiscountRate() > 0 : autopayDiscount;
         const total30Days = discountedMonthlyTotal;
         bPriceLbl.style.display = 'block';
         bPriceLbl.textContent = 'Абонентская плата за 30 дней';
-        bPriceMain.innerHTML = autopayDiscount
+        bPriceMain.innerHTML = anyTariffDiscount
             ? `<span class="autopay-banner-old-price"><del>${fullMonthlyTotal} ₽/мес</del></span> <span>${discountedMonthlyTotal} ₽/мес</span>`
             : `${total30Days} ₽ / 30 дней`;
         
         let notes = [`Стартовый платёж: ${startFee} ₽`];
-        if (autopayDiscount && (opts.msMonthly > 0 || opts.inetMonthlyNow > 0)) {
-            notes.push(`Дополнительно: МегаСемья ${opts.msMonthly} ₽/мес, домашний интернет ${opts.inetMonthlyNow} ₽/мес`);
-        }
+        let extraParts = [];
+        if (opts.msMonthly > 0) extraParts.push(`МегаСемья ${opts.msMonthly} ₽/мес`);
+        if (opts.inetMonthlyNow > 0) extraParts.push(`домашний интернет ${opts.inetMonthlyNow} ₽/мес`);
+        if (opts.routerMonthly > 0) extraParts.push(`роутер ${opts.routerName} ${opts.routerMonthly} ₽/мес`);
+        if (opts.tvMonthly > 0) extraParts.push('ТВ-приставка 99 ₽/мес');
+        if (extraParts.length > 0) notes.push(`Дополнительно: ${extraParts.join(', ')}`);
         if (opts.inetOn && opts.inetPromo) {
             notes.push(`С 4-го месяца: ${nextMonthFee + opts.inetPrice} ₽ / 30 дней`);
         }
+        if (mode === 'msk' && isMoscowInetDiscountOn()) notes.push('Скидка 35% на тариф при подключенном домашнем интернете');
         bPriceSub.innerHTML = notes.join('<br>');
         bSave.style.display = 'none';
     } else {
         const discMap = { 3: 0.90, 6: 0.85, 12: 0.80 };
         const mPrice = fee * discMap[months];
-        const monthlyAb = mPrice + opts.msMonthly;
-        const total = calcAbonementTotal(fee, months, discMap[months], opts.msMonthly, opts.inetPrice, opts.inetPromo);
+        const monthlyAb = mPrice + opts.msMonthly + opts.equipMonthly;
+        const total = calcAbonementTotal(fee, months, discMap[months], opts.msMonthly, opts.inetPrice, opts.inetPromo, mode === 'clone') + (opts.equipMonthly * months);
+
         const save = (mode === 'clone' && !(parseFloat(document.getElementById('baseFee').value) > 0))
             ? Math.round(fee * months * (1 - discMap[months]))
             : Math.max(0, (baseCompare * months) - (mPrice * months));
@@ -2936,8 +3178,13 @@ function openBanner(mode, months, fee) {
         bPriceMain.textContent = `${total} ₽`;
 
         let subLines = [`Выходит ${monthlyAb + opts.inetMonthlyNow} ₽ / 30 дней`];
+        if (opts.routerOn) subLines.push(`Роутер ${opts.routerName} (рассрочка 36 мес.): +${opts.routerMonthly} ₽/мес к АП.`);
+        if (opts.tvOn) subLines.push('ТВ-приставка: +99 ₽/мес к АП.');
         if (opts.inetOn && opts.inetPromo) {
             subLines.push(`С 4-го месяца: ${monthlyAb + opts.inetPrice} ₽ / 30 дней`);
+        }
+        if (mode === 'msk' && isMoscowInetDiscountOn()) {
+            subLines.push(`После окончания абонемента: ${Math.round(fee * 0.65) + opts.msMonthly + opts.inetPrice + opts.equipMonthly} ₽ / 30 дней (скидка 35% на тариф; МегаСемья и ДИ без скидки)`);
         }
         bPriceSub.innerHTML = subLines.join('<br>');
         bSave.style.display = 'block';
@@ -2989,18 +3236,34 @@ if (tg) {
 }
 
 
-// iOS 26/27 Liquid Glass lens: раздувается при касании, увеличивает кнопку под собой и пружинит при отпускании
+// Линза навигации,  раздувается при касании, увеличивает кнопку под собой и пружинит при отпускании
 (function initDraggableNavLens(){
  const nav=document.querySelector('.bottom-nav');
  if(!nav) return;
  const items=Array.from(nav.querySelectorAll('.nav-item'));
  if(!items.length) return;
- const lens=document.createElement('span'); lens.className='nav-glass-lens'; lens.setAttribute('aria-hidden','true'); nav.prepend(lens);
+
+ const lens=document.createElement('span');
+ lens.className='nav-glass-lens';
+ lens.setAttribute('aria-hidden','true');
+
+ // Создаём оптическую проекцию кнопок внутри самой линзы
+ const magnifier=document.createElement('div');
+ magnifier.className='nav-lens-magnifier';
+ items.forEach(item=>{
+  const clone=item.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.removeAttribute('onclick');
+  magnifier.appendChild(clone);
+ });
+ lens.appendChild(magnifier);
+ nav.prepend(lens);
+
  let dragging=false, pointerId=null, targetIndex=items.findIndex(x=>x.classList.contains('active'));
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-  function metrics(){const nr=nav.getBoundingClientRect();const first=items[0].getBoundingClientRect();return {nr,w:first.width-4};}
+ function metrics(){const nr=nav.getBoundingClientRect();const first=items[0].getBoundingClientRect();return {nr,w:first.width-4};}
 
-  let lastHaptic=0;
+ let lastHaptic=0;
  function hapticTick(ms=7){
   const now=performance.now();
   if(now-lastHaptic<35) return;
@@ -3009,27 +3272,31 @@ if (tg) {
    if(navigator.vibrate) navigator.vibrate(Math.max(6, Math.min(ms, 8)));
   } catch(e) {}
  }
-  
- function magnifyItems(lensCenterX, active){
-  items.forEach(el=>{
-   if(!active){ el.style.removeProperty('--item-scale'); return; }
-   const r=el.getBoundingClientRect();
-   const itemCenter=r.left+r.width/2;
-   const dist=Math.abs(lensCenterX-itemCenter);
-   const factor=Math.max(0, 1 - dist/(r.width*1.05));
-   const scale=1 + Math.pow(factor, 1.3)*0.34;
-   el.style.setProperty('--item-scale', scale.toFixed(3));
-  });
+
+ // Синхронизация внутреннего слоя с положением линзы (эффект преломляющей лупы)
+  function syncMagnifier(lensLeft, lensWidth, navWidth){
+  magnifier.style.width = navWidth + 'px';
+  const lensCenter = lensLeft + lensWidth / 2;
+  const scaleX = 1.22;
+  const scaleY = 1.14;
+  // Сдвигаем так, чтобы точка lensCenter оставалась строго в центре капли после масштабирования
+  const offsetX = (lensWidth / 2) - lensCenter * scaleX;
+  magnifier.style.transformOrigin = '0 50%';
+  magnifier.style.transform = `translate3d(${offsetX}px, 0, 0) scale(${scaleX}, ${scaleY})`;
  }
+
  let jumpTimer=null;
  function place(index,animate=true){
   const prevIndex=targetIndex;
   targetIndex=clamp(index,0,items.length-1);
   const {nr}=metrics(),r=items[targetIndex].getBoundingClientRect();
+  const left=r.left-nr.left+2;
+  const width=Math.max(0,r.width-4);
   if(!animate){
    lens.style.transition='none';
-   lens.style.left=(r.left-nr.left+2)+'px';
-   lens.style.width=Math.max(0,r.width-4)+'px';
+   lens.style.left=left+'px';
+   lens.style.width=width+'px';
+   syncMagnifier(left, width, nr.width);
    void lens.offsetWidth;
    lens.style.transition='';
   } else {
@@ -3039,15 +3306,16 @@ if (tg) {
     clearTimeout(jumpTimer);
     jumpTimer=setTimeout(()=>nav.classList.remove('is-jumping'), 210);
    }
-   lens.style.left=(r.left-nr.left+2)+'px';
-   lens.style.width=Math.max(0,r.width-4)+'px';
+   lens.style.left=left+'px';
+   lens.style.width=width+'px';
+   syncMagnifier(left, width, nr.width);
   }
   nav.classList.add('lens-ready');
  }
 
  function closestIndex(x){let best=0,dist=Infinity;items.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<dist){dist=d;best=i;}});return best;}
 
-  let startX=0, moved=false, holdTimer=null;
+ let startX=0, moved=false, holdTimer=null;
  function engageLens(clientX){
   if(moved) return;
   moved=true;
@@ -3058,7 +3326,7 @@ if (tg) {
   const x=clamp(clientX-nr.left-w/2,2,nr.width-w-2);
   lens.style.left=x+'px';
   lens.style.width=w+'px';
-  magnifyItems(nr.left + x + w/2, true);
+  syncMagnifier(x, w, nr.width);
  }
 
  function down(e){
@@ -3082,7 +3350,7 @@ if (tg) {
   const x=clamp(e.clientX-nr.left-w/2,2,nr.width-w-2);
   lens.style.left=x+'px';
   lens.style.width=w+'px';
-  magnifyItems(nr.left + x + w/2, true);
+  syncMagnifier(x, w, nr.width);
   const nextIdx=closestIndex(e.clientX);
   if(nextIdx!==targetIndex){
    targetIndex=nextIdx;
@@ -3095,7 +3363,6 @@ if (tg) {
   clearTimeout(holdTimer);
   dragging=false;
   nav.classList.remove('is-dragging');
-  magnifyItems(0, false);
   lens.style.transition='';
   const idx=moved ? targetIndex : closestIndex(e.clientX);
   const tab=items[idx].id.replace('nav-','');
