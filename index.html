@@ -2038,7 +2038,16 @@ body.dark-theme button.yota-plan-btn.tariff-locked {
   font-size: 12px;
   line-height: 1;
   z-index: 3;
-}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}
+body.dark-theme #cloneInetPanel .speed-btns button.spd-btn.active,
+body.dark-theme #tariffInetPanel .speed-btns button.spd-btn.active {
+  background: #00b956 !important;
+  background-color: #00b956 !important;
+  border-color: #00d964 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 185, 86, 0.35) !important;
+}
+</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
