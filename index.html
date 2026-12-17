@@ -2669,6 +2669,76 @@ body.dark-theme .bottom-nav.nav-theme-about {
   border: 1.5px solid rgba(167, 139, 250, 0.80) !important;
   box-shadow: 0 12px 34px rgba(139, 92, 246, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
+/* Неоновое свечение только иконки и текста активной вкладки в нижней навигации */
+.bottom-nav .nav-item.active,
+body.dark-theme .bottom-nav .nav-item.active {
+  font-weight: 700 !important;
+  transition: color 0.3s ease, filter 0.3s ease, text-shadow 0.3s ease !important;
+}
+
+/* 1. Клонирование — изумрудно-зелёный неон */
+.bottom-nav #nav-clone.active {
+  color: #059669 !important;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.38) !important;
+}
+.bottom-nav #nav-clone.active .nav-icon {
+  filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55)) !important;
+}
+body.dark-theme .bottom-nav #nav-clone.active {
+  color: #34d399 !important;
+  text-shadow: 0 0 12px rgba(52, 211, 153, 0.65) !important;
+}
+body.dark-theme .bottom-nav #nav-clone.active .nav-icon {
+  filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.85)) !important;
+}
+
+/* 2. МегаФон — фирменный зелёный неон */
+.bottom-nav #nav-tariffs.active {
+  color: #00a84f !important;
+  text-shadow: 0 0 10px rgba(0, 185, 86, 0.38) !important;
+}
+.bottom-nav #nav-tariffs.active .nav-icon {
+  filter: drop-shadow(0 0 6px rgba(0, 185, 86, 0.55)) !important;
+}
+body.dark-theme .bottom-nav #nav-tariffs.active {
+  color: #00d964 !important;
+  text-shadow: 0 0 12px rgba(0, 217, 100, 0.65) !important;
+}
+body.dark-theme .bottom-nav #nav-tariffs.active .nav-icon {
+  filter: drop-shadow(0 0 8px rgba(0, 217, 100, 0.85)) !important;
+}
+
+/* 3. Yota — фирменный голубой неон */
+.bottom-nav #nav-yota.active {
+  color: #0088cc !important;
+  text-shadow: 0 0 10px rgba(0, 170, 255, 0.40) !important;
+}
+.bottom-nav #nav-yota.active .nav-icon {
+  filter: drop-shadow(0 0 6px rgba(0, 170, 255, 0.55)) !important;
+}
+body.dark-theme .bottom-nav #nav-yota.active {
+  color: #38bdf8 !important;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.70) !important;
+}
+body.dark-theme .bottom-nav #nav-yota.active .nav-icon {
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.90)) !important;
+}
+
+/* 4. О программе — фиолетовый неон */
+.bottom-nav #nav-about.active {
+  color: #7c3aed !important;
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.40) !important;
+}
+.bottom-nav #nav-about.active .nav-icon {
+  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.55)) !important;
+}
+body.dark-theme .bottom-nav #nav-about.active {
+  color: #a78bfa !important;
+  text-shadow: 0 0 12px rgba(167, 139, 250, 0.70) !important;
+}
+body.dark-theme .bottom-nav #nav-about.active .nav-icon {
+  filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.90)) !important;
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
