@@ -118,8 +118,10 @@
 Пример: <button class="tariff-btn" style="display:none;" ...>
 3. Вернуть тариф в работу:
 удалить tariff-locked или style="display:none;"
+
+        Повесть молнию - tariff-hot
 -->
-       <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'МП5', 500)">
+       <button class="tariff-btn ms-highlight tariff-hot" onclick="selectMoscowTariff(this, 'МП5', 500)">
 <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
 <span class="ms-tag">МегаСемья</span>
 </button>
@@ -141,7 +143,7 @@
        <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Продвинутый', 1000)">
 <div><div class="t-name">Продвинутый</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2000 мин • 300 SMS</div></div>
 </button>
-       <button class="tariff-btn ms-highlight" onclick="selectMoscowTariff(this, 'Семейный +', 1250)">
+       <button class="tariff-btn ms-highlight tariff-hot" onclick="selectMoscowTariff(this, 'Семейный +', 1250)">
 <div><div class="t-name">Семейный +</div><div class="t-price">1250 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 2500 мин • 300 SMS</div></div>
 <span class="ms-tag">МегаСемья (1 бесплатно)</span>
 </button>
@@ -320,7 +322,7 @@
        <div class="yota-changelog-content">
         <div class="yota-changelog-version">Версия 3.2.0</div>
         <p>• Добалены цвета акцента</p>
-        <p> Вырезаной старый дизайн для исключения двойной прорисовки</p>
+        <p>• Вырезан старый дизайн для исключения двойной отрисовки</p>
         <p>• Абонементы Йота теперь расположены в одной карточке</p>
         <div class="yota-changelog-version">Версия 3.1.0</div>
         <p>• Добавлены незначительные изменения логики</p>
@@ -1499,6 +1501,28 @@ body.dark-theme .nav-lens-magnifier .nav-item:nth-child(1) { color: #34d399 !imp
 body.dark-theme .nav-lens-magnifier .nav-item:nth-child(2) { color: #00d964 !important; }
 body.dark-theme .nav-lens-magnifier .nav-item:nth-child(3) { color: #38bdf8 !important; }
 body.dark-theme .nav-lens-magnifier .nav-item:nth-child(4) { color: #a78bfa !important; }
+.tariff-btn.tariff-hot,
+.yota-plan-btn.tariff-hot {
+  overflow: visible !important;
+}
+
+.tariff-btn.tariff-hot::before,
+.yota-plan-btn.tariff-hot::before {
+  content: "⚡";
+  position: absolute;
+  top: -10px;
+  right: -4px;
+  font-size: 18px;
+  line-height: 1;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.65));
+}
+
+body.dark-theme .tariff-btn.tariff-hot::before,
+body.dark-theme .yota-plan-btn.tariff-hot::before {
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.85));
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
