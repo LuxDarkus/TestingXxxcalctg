@@ -1817,10 +1817,43 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     padding: 4px 0 0 !important;
   }
 
-  /* 5. Вкладка «Yota»: аккуратно по центру */
+    /* 5. Вкладка «Yota»: во всю ширину экрана (на ПК — сетка карточек в ряд) */
   #page-yota {
-    max-width: 680px !important;
-    margin: 0 auto !important;
+    max-width: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+  }
+  #page-yota > .card {
+    min-height: 100% !important;
+    margin-bottom: 0 !important;
+  }
+  @media screen and (min-width: 860px) {
+    #page-yota .yota-plan-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+      align-items: stretch !important;
+    }
+    #page-yota .yota-plan-btn {
+      min-height: 124px !important;
+    }
+    #page-yota #yotaProstoCard {
+      margin-top: 16px !important;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 10px 14px !important;
+    }
+    #page-yota #yotaProstoCard[style*="display:none"],
+    #page-yota #yotaProstoCard[style*="display: none"] {
+      display: none !important;
+    }
+    #page-yota #yotaProstoCard h2,
+    #page-yota #yotaProstoCard #outputYotaProsto {
+      grid-column: 1 / -1 !important;
+    }
+    #page-yota #yotaProstoCard .yota-opt-box {
+      margin-bottom: 0 !important;
+    }
   }
 
   /* 6. Адаптация клиентского баннера под низкую высоту в ландшафте */
@@ -3428,5 +3461,4 @@ window.addEventListener('resize', () => {
     const isLand = window.matchMedia('(orientation: landscape) and (min-width: 600px)').matches;
     if (isLand) details.setAttribute('open', '');
     else details.removeAttribute('open');
-}, { passive: true });
-</script></html>
+}, { passive: true });</script></html>
