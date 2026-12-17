@@ -2816,7 +2816,14 @@ body.dark-theme .bottom-nav {
 .theme-circle-btn {
   box-shadow: none !important;
 }
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+/* Ускорение переключения вкладок: убираем двойную анимацию и лишнюю перерисовку */
+.page.active {
+  animation: none !important;
+}
+.workspace-track {
+  will-change: transform !important;
+  transition-property: transform !important;
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -2919,34 +2926,55 @@ function enforceLimit(inp, maxVal, msg) {
 const WORKSPACE_TABS = ['clone', 'tariffs', 'yota', 'about'];
 const workspaceViewport = document.getElementById('workspaceViewport');
 const workspaceTrack = document.getElementById('workspaceTrack');
+const workspaceSlides = Array.from(document.querySelectorAll('.workspace-slide'));
 let activeWorkspace = document.querySelector('.page.active')?.id.replace('page-', '') || 'tariffs';
 let activeWorkspaceIndex = Math.max(0, WORKSPACE_TABS.indexOf(activeWorkspace));
 const workspaceScrollY = { clone: 0, tariffs: 0, yota: 0, about: 0 };
-function workspaceWidth() { return workspaceViewport?.getBoundingClientRect().width || window.innerWidth; }
-function renderWorkspace(animate = true, delta = 0) {
+let cachedViewportWidth = window.innerWidth;
+
+function updateSlideVisibility(showAll = false) {
+    workspaceSlides.forEach((slide, idx) => {
+        const visible = showAll || idx === activeWorkspaceIndex;
+        slide.style.visibility = visible ? 'visible' : 'hidden';
+    });
+}
+
+let hideSlidesTimer = null;
+function renderWorkspace(animate = true, deltaPx = 0) {
     if (!workspaceTrack) return;
-    workspaceTrack.style.transition = animate ? 'transform 360ms cubic-bezier(.22,.72,.18,1)' : 'none';
-    workspaceTrack.style.transform = `translate3d(${-activeWorkspaceIndex * workspaceWidth() + delta}px,0,0)`;
+    clearTimeout(hideSlidesTimer);
+    if (animate || deltaPx !== 0) updateSlideVisibility(true);
+    workspaceTrack.style.transition = animate ? 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+    const basePercent = -activeWorkspaceIndex * 25;
+    workspaceTrack.style.transform = deltaPx === 0
+        ? `translate3d(${basePercent}%, 0, 0)`
+        : `translate3d(calc(${basePercent}% + ${deltaPx}px), 0, 0)`;
+    if (animate) {
+        hideSlidesTimer = setTimeout(() => updateSlideVisibility(false), 290);
+    } else if (deltaPx === 0) {
+        updateSlideVisibility(false);
+    }
 }
-let scrollResetTimer = null;
-function scheduleScrollReset() {
-    clearTimeout(scrollResetTimer);
-    scrollResetTimer = setTimeout(() => {
-        window.scrollTo(0, 0);
-    }, 370);
-}
+
 function activateWorkspace(tab) {
-    activeWorkspace = tab; activeWorkspaceIndex = WORKSPACE_TABS.indexOf(tab);
+    activeWorkspace = tab;
+    activeWorkspaceIndex = WORKSPACE_TABS.indexOf(tab);
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + tab));
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.id === 'nav-' + tab)); document.querySelector('.bottom-nav')?.classList.remove('nav-hidden');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.id === 'nav-' + tab));
+    document.querySelector('.bottom-nav')?.classList.remove('nav-hidden');
 }
+
 function switchTab(tab) {
     if (!WORKSPACE_TABS.includes(tab) || tab === activeWorkspace) return;
-    workspaceScrollY[activeWorkspace] = window.scrollY || document.documentElement.scrollTop || 0;
-    activateWorkspace(tab); renderWorkspace(true);
+    activateWorkspace(tab);
+    renderWorkspace(true, 0);
 }
-renderWorkspace(false);
-window.addEventListener('resize', () => renderWorkspace(false), { passive: true });
+
+renderWorkspace(false, 0);
+window.addEventListener('resize', () => {
+    cachedViewportWidth = workspaceViewport?.offsetWidth || window.innerWidth;
+    renderWorkspace(false, 0);
+}, { passive: true });
 
 if (workspaceViewport && workspaceTrack) {
     let tracking = false, horizontal = false;
@@ -2960,7 +2988,7 @@ if (workspaceViewport && workspaceTrack) {
         }
         const t = e.touches[0]; sx = lx = t.clientX; sy = t.clientY;
         lt = performance.now(); vx = 0; tracking = true; horizontal = false;
-        workspaceTrack.style.transition = 'none';
+        cachedViewportWidth = workspaceViewport.offsetWidth || window.innerWidth; workspaceTrack.style.transition = 'none';
     }, { passive: true });
     workspaceViewport.addEventListener('touchmove', e => {
         if (!tracking || e.touches.length !== 1) return;
@@ -2981,7 +3009,7 @@ if (workspaceViewport && workspaceTrack) {
         if (!tracking) return; tracking = false;
         if (!horizontal) { renderWorkspace(true); return; }
         const dx = lx - sx;
-        const commit = Math.abs(dx) >= workspaceWidth() * .20 || (Math.abs(vx) >= .38 && Math.abs(dx) >= 24);
+        const commit = Math.abs(dx) >= cachedViewportWidth * .20 || (Math.abs(vx) >= .38 && Math.abs(dx) >= 24);
         workspaceScrollY[activeWorkspace] = window.scrollY || document.documentElement.scrollTop || 0;
         if (commit && dx < 0 && activeWorkspaceIndex < WORKSPACE_TABS.length - 1) {
             activateWorkspace(WORKSPACE_TABS[activeWorkspaceIndex + 1]);
