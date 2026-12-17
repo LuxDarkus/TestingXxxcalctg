@@ -2823,7 +2823,40 @@ body.dark-theme .bottom-nav {
 .workspace-track {
   will-change: transform !important;
   transition-property: transform !important;
-}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}
+/* Финальная зачистка тормозов при переключении вкладок в Telegram WebView */
+
+/* 1. Отключаем медленный transition: all на кнопках и навигации */
+.nav-item,
+.nav-pill,
+.tariff-btn,
+.yota-plan-btn,
+.card {
+  transition-property: transform, opacity, border-color, background-color, color !important;
+}
+
+/* 2. Облегчаем многослойные box-shadow на нижней панели и заголовках, оставляя неоновый контур */
+body:not(.dark-theme) .bottom-nav,
+body.dark-theme .bottom-nav,
+body:not(.dark-theme) .bottom-nav.nav-theme-clone,
+body.dark-theme .bottom-nav.nav-theme-clone,
+body:not(.dark-theme) .bottom-nav.nav-theme-tariffs,
+body.dark-theme .bottom-nav.nav-theme-tariffs,
+body:not(.dark-theme) .bottom-nav.nav-theme-yota,
+body.dark-theme .bottom-nav.nav-theme-yota,
+body:not(.dark-theme) .bottom-nav.nav-theme-about,
+body.dark-theme .bottom-nav.nav-theme-about {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+}
+
+.clone-title-strip,
+.megafon-title-strip,
+.yota-title-strip,
+.about-title-strip,
+#tariffGrid button.tariff-btn.ms-highlight {
+  box-shadow: none !important;
+}
+</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -2945,10 +2978,8 @@ function renderWorkspace(animate = true, deltaPx = 0) {
     clearTimeout(hideSlidesTimer);
     if (animate || deltaPx !== 0) updateSlideVisibility(true);
     workspaceTrack.style.transition = animate ? 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-    const basePercent = -activeWorkspaceIndex * 25;
-    workspaceTrack.style.transform = deltaPx === 0
-        ? `translate3d(${basePercent}%, 0, 0)`
-        : `translate3d(calc(${basePercent}% + ${deltaPx}px), 0, 0)`;
+        const targetX = -activeWorkspaceIndex * cachedViewportWidth + deltaPx;
+    workspaceTrack.style.transform = `translate3d(${targetX}px, 0, 0)`;
     if (animate) {
         hideSlidesTimer = setTimeout(() => updateSlideVisibility(false), 290);
     } else if (deltaPx === 0) {
