@@ -17,6 +17,8 @@
      <div class="card transfer-page-header">
       <div class="page-heading-with-theme">
        <h1 class="page-title-strip clone-title-strip"><span class="strip-badge badge-mf">K</span><span class="strip-title-text">Копирование Тарифа</span></h1>
+        <button type="button" class="layout-toggle-btn" onclick="toggleLayoutMode()" aria-label="Переключить вид">⊞</button>
+        
        <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
      </div>
@@ -105,6 +107,7 @@
      <div class="card" style="padding-bottom: 10px;">
       <div class="page-heading-with-theme">
        <h2 class="page-title-strip megafon-title-strip"><span class="strip-badge badge-mf">M</span><span class="strip-title-text">Тарифы МегаФон</span></h2>
+        <button type="button" class="layout-toggle-btn" onclick="toggleLayoutMode()" aria-label="Переключить вид">⊞</button>   
        <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
       <h3 style="margin:6px 0 10px;">Основная линейка</h3>
@@ -118,8 +121,7 @@
 Пример: <button class="tariff-btn" style="display:none;" ...>
 3. Вернуть тариф в работу:
 удалить tariff-locked или style="display:none;"
-
-        Повесть молнию - tariff-hot
+Повесть молнию - tariff-hot
 -->
        <button class="tariff-btn ms-highlight tariff-hot" onclick="selectMoscowTariff(this, 'МП5', 500)">
 <div><div class="t-name">МП5</div><div class="t-price">500 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 1000 мин • 100 SMS</div></div>
@@ -1523,6 +1525,372 @@ body.dark-theme .tariff-btn.tariff-hot::before,
 body.dark-theme .yota-plan-btn.tariff-hot::before {
   filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.85));
 }
+/* Базовое скрытие кнопки-корешка в портрете (исправляет артефакт наверху экрана) */
+.landscape-expand-tariffs-btn {
+  display: none !important;
+}
+
+/* Кнопка переключения режима (Компактный / Широкий) */
+/* Кнопка переключения режима (показывается только на широких экранах ПК от 768px в портрете) */
+.layout-toggle-btn {
+  display: none !important;
+}
+@media screen and (min-width: 768px) and (orientation: portrait) {
+  .layout-toggle-btn {
+    width: 48px !important; height: 48px !important; flex: 0 0 48px !important;
+    padding: 0 !important; border-radius: 50% !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    background: #f5f5f8 !important; border: 1px solid rgba(20, 20, 30, 0.08) !important;
+    box-shadow: 0 2px 8px rgba(20, 25, 40, 0.05) !important;
+    color: var(--lg-text) !important; font-size: 17px !important; font-weight: 700 !important;
+    cursor: pointer;
+  }
+}
+
+/* ==========================================================================
+   ЛАНДШАФТНЫЙ РЕЖИМ (изолирован строго внутри @media, портрет не затрагивается)
+   ========================================================================== */
+@media screen and (orientation: landscape) and (min-width: 600px) {
+  .workspace-slide {
+    padding-top: max(10px, calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px) + 10px)) !important;
+    padding-left: max(14px, calc(var(--tg-safe-area-inset-left, env(safe-area-inset-left, 0px)) + 14px)) !important;
+    padding-right: max(104px, calc(94px + var(--tg-safe-area-inset-right, env(safe-area-inset-right, 0px)) + 10px)) !important;
+    padding-bottom: max(10px, calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 10px)) !important;
+  }
+
+  .page {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* 1. Боковой док справа и чистое стекло линзы (без сломанного рыбьего глаза) */
+    .bottom-nav {
+    inset: 50% max(10px, env(safe-area-inset-right, 0px)) auto auto !important;
+    left: unset !important;
+    right: max(10px, env(safe-area-inset-right, 0px)) !important;
+    top: 50% !important;
+    bottom: auto !important;
+    width: 78px !important;
+    max-width: 78px !important;
+    height: min(340px, calc(var(--app-height, 100dvh) - 20px)) !important;
+    min-height: 0 !important;
+    padding: 5px !important;
+    gap: 3px !important;
+    margin: 0 !important;
+    flex-direction: column !important;
+    justify-content: space-around !important;
+    border-radius: 28px !important;
+    transform: translate3d(0, -50%, 0) !important;
+  }
+  .bottom-nav.nav-hidden {
+    transform: translate3d(calc(100% + 24px), -50%, 0) !important;
+  }
+  .bottom-nav .nav-item {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    padding: 3px 2px !important;
+    gap: 2px !important;
+    font-size: 9px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.1 !important;
+  }
+  .bottom-nav .nav-pill {
+    height: 25px !important;
+    flex: 0 0 25px !important;
+  }
+  .bottom-nav .nav-icon {
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  /* Жёстко отключаем проекцию лупы в ландшафте даже при зажатии пальцем */
+  .bottom-nav .nav-lens-magnifier,
+  .bottom-nav.is-dragging .nav-lens-magnifier {
+    display: none !important;
+    opacity: 0 !important;
+  }
+
+  .bottom-nav .nav-glass-lens {
+    left: 4px !important;
+    width: calc(100% - 8px) !important;
+    border-radius: 23px !important;
+    transition: top 0.38s cubic-bezier(0.22, 1.32, 0.36, 1), height 0.38s cubic-bezier(0.22, 1.32, 0.36, 1), transform 0.22s cubic-bezier(0.2, 1.45, 0.35, 1) !important;
+  }
+  .bottom-nav.is-jumping .nav-glass-lens {
+    transform: scaleY(1.16) scaleX(0.92) !important;
+  }
+    body:not(.dark-theme) .bottom-nav.is-dragging .nav-glass-lens,
+  body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
+    left: 4px !important;
+    width: calc(100% - 8px) !important;
+    height: calc(25% - 6px) !important;
+    transition: transform 0.16s cubic-bezier(0.2, 1.5, 0.35, 1) !important;
+    transform: scale(1.06, 1.12) !important;
+    border-radius: 24px !important;
+    background: radial-gradient(80% 50% at 50% 10%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.10) 100%) !important;
+  }
+  body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
+    background: radial-gradient(80% 50% at 50% 10%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+  }
+
+  /* 2. Вкладка «МегаФон»: 2 колонки с плавным сворачиванием левой панели */
+  #page-tariffs {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    height: 100% !important;
+    align-items: stretch !important;
+  }
+  #page-tariffs > .card {
+    height: 100% !important;
+    max-height: 100% !important;
+    margin-bottom: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Левая карточка с плавной анимацией ширины */
+    
+  #page-tariffs > .card:first-child {
+    flex: 0 0 228px !important;
+    width: 228px !important;
+    min-width: 0 !important;
+    padding: 12px !important;
+  }
+  #page-tariffs > .card:first-child .page-heading-with-theme {
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+  }
+  #page-tariffs > .card:first-child .page-title-strip {
+    min-height: 38px !important;
+    padding: 4px 10px 4px 5px !important;
+    gap: 7px !important;
+    font-size: 12.5px !important;
+  }
+  #page-tariffs > .card:first-child .strip-badge {
+    width: 26px !important;
+    height: 26px !important;
+    flex: 0 0 26px !important;
+    font-size: 13px !important;
+  }
+  #page-tariffs > .card:first-child .theme-circle-btn {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+  }
+  #page-tariffs > .card:first-child .theme-circle-btn .theme-toggle-thumb {
+    font-size: 16px !important;
+  }
+
+  /* Правая карточка расчётов занимает всё оставшееся место */
+  #page-tariffs > .card:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 15px !important;
+  }
+
+  /* Вертикальный список тарифов */
+  #page-tariffs #tariffGrid,
+  #page-tariffs #deviceTariffGrid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  #page-tariffs .tariff-btn {
+    min-height: 60px !important;
+    padding: 10px 12px !important;
+    border-radius: 16px !important;
+  }
+
+    /* Кнопка-корешок для разворачивания списка */
+  .landscape-expand-tariffs-btn {
+    display: flex !important;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: var(--lg-green);
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .landscape-expand-tariffs-btn span {
+    display: inline-block;
+    transform: rotate(-90deg);
+    white-space: nowrap;
+  }
+
+  /* Состояние свёрнутой панели тарифов */
+  #page-tariffs.tariffs-collapsed > .card:first-child {
+    flex-basis: 44px !important;
+    width: 44px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    cursor: pointer;
+  }
+  #page-tariffs.tariffs-collapsed .tariffs-inner-content {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #page-tariffs.tariffs-collapsed .landscape-expand-tariffs-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* 3. Вкладка «Клонирование»: 2 колонки (Слева ввод цены/пакетов, Справа опции МС/ДИ) */
+  #page-clone {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 10px 12px !important;
+    height: 100% !important;
+    align-items: stretch !important;
+  }
+  #page-clone > .transfer-page-header {
+    grid-column: 1 / -1 !important;
+    margin-bottom: 0 !important;
+    padding: 9px 14px !important;
+  }
+  #page-clone > .card:nth-child(2),
+  #page-clone > .card:nth-child(3) {
+    height: 100% !important;
+    max-height: 100% !important;
+    margin-bottom: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    padding: 14px !important;
+  }
+
+  /* 4. Вкладка «О приложении»: 2 колонки (Слева описание и ссылки, Справа список изменений) */
+  #page-about {
+    height: 100% !important;
+  }
+  #page-about > .card {
+    height: 100% !important;
+    margin-bottom: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+    gap: 8px 16px !important;
+    padding: 14px 16px !important;
+  }
+  #page-about .page-heading-with-theme {
+    grid-column: 1 / -1 !important;
+    margin-bottom: 4px !important;
+  }
+  #page-about .about-content {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    overflow-y: auto !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    padding-right: 4px !important;
+  }
+  #page-about .about-content h3 { margin: 4px 0 6px !important; }
+  #page-about .about-content p { margin: 0 0 6px !important; }
+    #page-about .yota-changelog {
+    grid-column: 2 !important;
+    grid-row: 2 / 4 !important;
+    margin-top: 0 !important;
+    overflow-y: auto !important;
+    padding-top: 12px !important;
+  }
+  #page-about .yota-changelog summary {
+    display: none !important;
+  }
+  #page-about .yota-changelog .yota-changelog-content {
+    display: block !important;
+  }
+  #page-about .app-version-footer {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    text-align: left !important;
+    padding: 4px 0 0 !important;
+  }
+
+  /* 5. Вкладка «Yota»: аккуратно по центру */
+  #page-yota {
+    max-width: 680px !important;
+    margin: 0 auto !important;
+  }
+
+  /* 6. Адаптация клиентского баннера под низкую высоту в ландшафте */
+  .banner-overlay {
+    padding: 10px 16px !important;
+  }
+  .banner-card {
+    max-width: 540px !important;
+    width: 100% !important;
+    margin: auto !important;
+    padding: 16px 20px 16px !important;
+    border-radius: 24px !important;
+  }
+  .banner-close-stealth {
+    top: 10px !important;
+    right: 10px !important;
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 17px !important;
+  }
+  .b-subtitle {
+    margin-bottom: 4px !important;
+    padding: 3px 10px !important;
+    font-size: 11px !important;
+  }
+  .b-title {
+    font-size: 20px !important;
+    margin-bottom: 10px !important;
+  }
+  .b-specs-grid {
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+  }
+  .b-spec-item {
+    padding: 6px 4px !important;
+    border-radius: 11px !important;
+  }
+  .b-extra-badge {
+    margin-bottom: 8px !important;
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+  }
+  .b-inet-box {
+    padding: 8px 12px !important;
+    margin-bottom: 8px !important;
+  }
+  .b-price-box {
+    padding: 10px 12px !important;
+    margin-bottom: 8px !important;
+    border-radius: 14px !important;
+  }
+  .b-price-main {
+    font-size: 25px !important;
+  }
+  .autopay-banner-old-price {
+    font-size: 18px !important;
+  }
+  .b-price-sub {
+    margin-top: 4px !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+  .b-save-box {
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    border-radius: 11px !important;
+  }
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
@@ -2654,22 +3022,21 @@ if (tg) {
 }
 
 
-// Линза навигации,  раздувается при касании, увеличивает кнопку под собой и пружинит при отпускании
+// Линза навигации
 (function initDraggableNavLens(){
- const nav=document.querySelector('.bottom-nav');
+ const nav = document.querySelector('.bottom-nav');
  if(!nav) return;
- const items=Array.from(nav.querySelectorAll('.nav-item'));
+ const items = Array.from(nav.querySelectorAll('.nav-item'));
  if(!items.length) return;
 
- const lens=document.createElement('span');
- lens.className='nav-glass-lens';
- lens.setAttribute('aria-hidden','true');
+ const lens = document.createElement('span');
+ lens.className = 'nav-glass-lens';
+ lens.setAttribute('aria-hidden', 'true');
 
- // Создаём оптическую проекцию кнопок внутри самой линзы
- const magnifier=document.createElement('div');
- magnifier.className='nav-lens-magnifier';
- items.forEach(item=>{
-  const clone=item.cloneNode(true);
+ const magnifier = document.createElement('div');
+ magnifier.className = 'nav-lens-magnifier';
+ items.forEach(item => {
+  const clone = item.cloneNode(true);
   clone.removeAttribute('id');
   clone.removeAttribute('onclick');
   magnifier.appendChild(clone);
@@ -2677,130 +3044,244 @@ if (tg) {
  lens.appendChild(magnifier);
  nav.prepend(lens);
 
- let dragging=false, pointerId=null, targetIndex=items.findIndex(x=>x.classList.contains('active'));
- const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
- function metrics(){const nr=nav.getBoundingClientRect();const first=items[0].getBoundingClientRect();return {nr,w:first.width-4};}
+ let dragging = false, pointerId = null, targetIndex = items.findIndex(x => x.classList.contains('active'));
+ const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  const isVertical = () => window.matchMedia('(orientation: landscape) and (min-width: 600px)').matches || document.body.classList.contains('force-landscape');
 
- let lastHaptic=0;
- function hapticTick(ms=7){
-  const now=performance.now();
-  if(now-lastHaptic<35) return;
-  lastHaptic=now;
-  try {
-   if(navigator.vibrate) navigator.vibrate(Math.max(6, Math.min(ms, 8)));
-  } catch(e) {}
+ let lastHaptic = 0;
+ function hapticTick(ms = 7){
+  const now = performance.now();
+  if(now - lastHaptic < 35) return;
+  lastHaptic = now;
+  try { if(navigator.vibrate) navigator.vibrate(Math.max(6, Math.min(ms, 8))); } catch(e) {}
  }
 
- // Синхронизация внутреннего слоя с положением линзы (эффект преломляющей лупы)
-  function syncMagnifier(lensLeft, lensWidth, navWidth){
+ function syncMagnifier(lensLeft, lensWidth, navWidth){
+  if (isVertical()) {
+   magnifier.style.transform = '';
+   return;
+  }
   magnifier.style.width = navWidth + 'px';
   const lensCenter = lensLeft + lensWidth / 2;
-  const scaleX = 1.22;
-  const scaleY = 1.14;
-  // Сдвигаем так, чтобы точка lensCenter оставалась строго в центре капли после масштабирования
+  const scaleX = 1.22, scaleY = 1.14;
   const offsetX = (lensWidth / 2) - lensCenter * scaleX;
   magnifier.style.transformOrigin = '0 50%';
   magnifier.style.transform = `translate3d(${offsetX}px, 0, 0) scale(${scaleX}, ${scaleY})`;
  }
 
- let jumpTimer=null;
- function place(index,animate=true){
-  const prevIndex=targetIndex;
-  targetIndex=clamp(index,0,items.length-1);
-  const {nr}=metrics(),r=items[targetIndex].getBoundingClientRect();
-  const left=r.left-nr.left+2;
-  const width=Math.max(0,r.width-4);
+ let jumpTimer = null;
+ function place(index, animate = true){
+  const prevIndex = targetIndex;
+  targetIndex = clamp(index, 0, items.length - 1);
+  const nr = nav.getBoundingClientRect();
+  const r = items[targetIndex].getBoundingClientRect();
+  const vert = isVertical();
+
   if(!animate){
-   lens.style.transition='none';
-   lens.style.left=left+'px';
-   lens.style.width=width+'px';
-   syncMagnifier(left, width, nr.width);
-   void lens.offsetWidth;
-   lens.style.transition='';
+   lens.style.transition = 'none';
   } else {
-   lens.style.transition='';
-   if(prevIndex!==targetIndex){
+   lens.style.transition = '';
+   if(prevIndex !== targetIndex){
     nav.classList.add('is-jumping');
     clearTimeout(jumpTimer);
-    jumpTimer=setTimeout(()=>nav.classList.remove('is-jumping'), 210);
+    jumpTimer = setTimeout(() => nav.classList.remove('is-jumping'), 210);
    }
-   lens.style.left=left+'px';
-   lens.style.width=width+'px';
+  }
+
+    if (vert) {
+   lens.style.setProperty('left', '4px', 'important');
+   lens.style.setProperty('width', Math.max(0, nr.width - 8) + 'px', 'important');
+   lens.style.setProperty('top', (r.top - nr.top + 2) + 'px', 'important');
+   lens.style.setProperty('height', Math.max(0, r.height - 4) + 'px', 'important');
+  } else {
+   lens.style.setProperty('top', '4px', 'important');
+   lens.style.setProperty('height', Math.max(0, nr.height - 8) + 'px', 'important');
+   const left = r.left - nr.left + 2;
+   const width = Math.max(0, r.width - 4);
+   lens.style.setProperty('left', left + 'px', 'important');
+   lens.style.setProperty('width', width + 'px', 'important');
    syncMagnifier(left, width, nr.width);
+  }
+
+  if(!animate){
+   void lens.offsetWidth;
+   lens.style.transition = '';
   }
   nav.classList.add('lens-ready');
  }
 
- function closestIndex(x){let best=0,dist=Infinity;items.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<dist){dist=d;best=i;}});return best;}
+ function closestIndex(coord){
+  let best = 0, dist = Infinity;
+  const vert = isVertical();
+  items.forEach((el, i) => {
+   const r = el.getBoundingClientRect();
+   const mid = vert ? (r.top + r.height / 2) : (r.left + r.width / 2);
+   const d = Math.abs(coord - mid);
+   if(d < dist){ dist = d; best = i; }
+  });
+  return best;
+ }
 
- let startX=0, moved=false, holdTimer=null;
- function engageLens(clientX){
+ let startCoord = 0, moved = false, holdTimer = null;
+  function updateDragPos(coord) {
+  const nr = nav.getBoundingClientRect();
+  const first = items[0].getBoundingClientRect();
+  if (isVertical()) {
+   const h = Math.max(20, first.height - 4);
+   const y = clamp(coord - nr.top - h / 2, 2, nr.height - h - 2);
+   lens.style.setProperty('left', '4px', 'important');
+   lens.style.setProperty('width', Math.max(0, nr.width - 8) + 'px', 'important');
+   lens.style.setProperty('top', y + 'px', 'important');
+   lens.style.setProperty('height', h + 'px', 'important');
+  } else {
+   const w = Math.max(20, first.width - 4);
+   const x = clamp(coord - nr.left - w / 2, 2, nr.width - w - 2);
+   lens.style.setProperty('top', '4px', 'important');
+   lens.style.setProperty('height', Math.max(0, nr.height - 8) + 'px', 'important');
+   lens.style.setProperty('left', x + 'px', 'important');
+   lens.style.setProperty('width', w + 'px', 'important');
+   syncMagnifier(x, w, nr.width);
+  }
+ }
+
+ function engageLens(coord){
   if(moved) return;
-  moved=true;
+  moved = true;
   nav.classList.add('is-dragging');
-  lens.style.transition='transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease';
+  lens.style.transition = 'transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease';
   hapticTick(12);
-  const {nr,w}=metrics();
-  const x=clamp(clientX-nr.left-w/2,2,nr.width-w-2);
-  lens.style.left=x+'px';
-  lens.style.width=w+'px';
-  syncMagnifier(x, w, nr.width);
+  updateDragPos(coord);
  }
 
  function down(e){
-  if(e.button!==undefined&&e.button!==0)return;
-  const hit=e.target.closest('.nav-item,.nav-glass-lens');
-  if(!hit)return;
-  dragging=true; moved=false; startX=e.clientX; pointerId=e.pointerId;
+  if(e.button !== undefined && e.button !== 0) return;
+  if(!e.target.closest('.nav-item,.nav-glass-lens')) return;
+  dragging = true; moved = false;
+  startCoord = isVertical() ? e.clientY : e.clientX;
+  pointerId = e.pointerId;
   nav.setPointerCapture?.(pointerId);
   clearTimeout(holdTimer);
-  holdTimer=setTimeout(()=>engageLens(startX), 110);
+  holdTimer = setTimeout(() => engageLens(startCoord), 110);
  }
 
  function move(e){
-  if(!dragging||e.pointerId!==pointerId)return;
-  if(!moved && Math.abs(e.clientX-startX)>6){
+  if(!dragging || e.pointerId !== pointerId) return;
+  const coord = isVertical() ? e.clientY : e.clientX;
+  if(!moved && Math.abs(coord - startCoord) > 6){
    clearTimeout(holdTimer);
-   engageLens(e.clientX);
+   engageLens(coord);
   }
-  if(!moved)return;
-  const {nr,w}=metrics();
-  const x=clamp(e.clientX-nr.left-w/2,2,nr.width-w-2);
-  lens.style.left=x+'px';
-  lens.style.width=w+'px';
-  syncMagnifier(x, w, nr.width);
-  const nextIdx=closestIndex(e.clientX);
-  if(nextIdx!==targetIndex){
-   targetIndex=nextIdx;
+  if(!moved) return;
+  updateDragPos(coord);
+  const nextIdx = closestIndex(coord);
+  if(nextIdx !== targetIndex){
+   targetIndex = nextIdx;
    hapticTick(8);
   }
  }
 
  function up(e){
-  if(!dragging||e.pointerId!==pointerId)return;
+  if(!dragging || e.pointerId !== pointerId) return;
   clearTimeout(holdTimer);
-  dragging=false;
+  dragging = false;
   nav.classList.remove('is-dragging');
-  lens.style.transition='';
-  const idx=moved ? targetIndex : closestIndex(e.clientX);
-  const tab=items[idx].id.replace('nav-','');
-  if(typeof switchTab==='function')switchTab(tab);
-  place(idx,true);
+  lens.style.transition = '';
+  const coord = isVertical() ? e.clientY : e.clientX;
+  const idx = moved ? targetIndex : closestIndex(coord);
+  const tab = items[idx].id.replace('nav-', '');
+  if(typeof switchTab === 'function') switchTab(tab);
+  place(idx, true);
   hapticTick(15);
-  pointerId=null;
-  moved=false;
+  pointerId = null;
+  moved = false;
  }
 
- nav.addEventListener('pointerdown',down);
- nav.addEventListener('pointermove',move);
- nav.addEventListener('pointerup',up);
- nav.addEventListener('pointercancel',up);
- items.forEach((el,i)=>el.addEventListener('click',()=>{if(!dragging)place(i,true);}));
- const active=items.findIndex(x=>x.classList.contains('active'));place(active<0?0:active,false);
- const observer=new MutationObserver(()=>{const i=items.findIndex(x=>x.classList.contains('active'));if(i>=0&&!dragging)place(i,true);});
- items.forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class']}));
- window.addEventListener('resize',()=>{const i=items.findIndex(x=>x.classList.contains('active'));place(i<0?0:i,false);},{passive:true});
+ nav.addEventListener('pointerdown', down);
+ nav.addEventListener('pointermove', move);
+ nav.addEventListener('pointerup', up);
+ nav.addEventListener('pointercancel', up);
+ items.forEach((el, i) => el.addEventListener('click', () => { if(!dragging) place(i, true); }));
+
+ const active = items.findIndex(x => x.classList.contains('active'));
+ place(active < 0 ? 0 : active, false);
+
+ const observer = new MutationObserver(() => {
+  const i = items.findIndex(x => x.classList.contains('active'));
+  if(i >= 0 && !dragging) place(i, true);
+ });
+ items.forEach(el => observer.observe(el, { attributes: true, attributeFilter: ['class'] }));
+
+ const reposition = () => {
+  const i = items.findIndex(x => x.classList.contains('active'));
+  place(i < 0 ? 0 : i, false);
+ };
+ window.addEventListener('resize', reposition, { passive: true });
+ window.addEventListener('orientationchange', () => setTimeout(reposition, 60), { passive: true });
 })();
+
+/* Плавное сворачивание/разворачивание списка тарифов в ландшафте */
+(function initLandscapeMasterDetail() {
+    const pageTariffs = document.getElementById('page-tariffs');
+    if (!pageTariffs) return;
+    const leftCard = pageTariffs.children[0];
+    const rightCard = pageTariffs.children[1];
+    if (!leftCard || !rightCard) return;
+
+    // Оборачиваем содержимое левой карточки для плавного затухания при сворачивании
+    const innerWrapper = document.createElement('div');
+    innerWrapper.className = 'tariffs-inner-content';
+    while (leftCard.firstChild) {
+        innerWrapper.appendChild(leftCard.firstChild);
+    }
+    leftCard.appendChild(innerWrapper);
+
+        const expandBtn = document.createElement('button');
+    expandBtn.type = 'button';
+    expandBtn.className = 'landscape-expand-tariffs-btn';
+    expandBtn.innerHTML = '<span>Тарифы ▲</span>';
+    leftCard.addEventListener('click', (e) => {
+        if (pageTariffs.classList.contains('tariffs-collapsed')) {
+            e.stopPropagation();
+            pageTariffs.classList.remove('tariffs-collapsed');
+        }
+    });
+    expandBtn.setAttribute('aria-label', 'Показать список тарифов');
+    expandBtn.onclick = () => pageTariffs.classList.remove('tariffs-collapsed');
+    leftCard.prepend(expandBtn);
+
+    const isCompactLandscape = () =>
+        window.matchMedia('(orientation: landscape) and (min-width: 600px) and (max-width: 980px)').matches;
+    const isAnyLandscape = () =>
+        window.matchMedia('(orientation: landscape) and (min-width: 600px)').matches;
+
+    function onTariffPicked() {
+        if (!isAnyLandscape()) return;
+        rightCard.scrollTo({ top: 0, behavior: 'smooth' });
+        if (isCompactLandscape()) pageTariffs.classList.add('tariffs-collapsed');
+    }
+
+    function onTariffCleared() {
+        pageTariffs.classList.remove('tariffs-collapsed');
+    }
+
+    const origSelectMsk = window.selectMoscowTariff;
+    window.selectMoscowTariff = function(btn, name, price) {
+        const wasSelected = btn.classList.contains('selected');
+        if (origSelectMsk) origSelectMsk(btn, name, price);
+        if (wasSelected) onTariffCleared(); else onTariffPicked();
+    };
+
+    const origSelectDev = window.selectDeviceTariff;
+    window.selectDeviceTariff = function(btn, name, price, bonusGb) {
+        const wasSelected = btn.classList.contains('selected');
+        if (origSelectDev) origSelectDev(btn, name, price, bonusGb);
+        if (wasSelected) onTariffCleared(); else onTariffPicked();
+    };
+
+    window.addEventListener('resize', () => { if (!isAnyLandscape()) onTariffCleared(); }, { passive: true });
+    window.addEventListener('orientationchange', () => { if (!isAnyLandscape()) onTariffCleared(); }, { passive: true });
+})();
+
 (function initGreenLiquidSegments() {
     function moveLens(lensId, idx, customX = null) {
         const lens = document.getElementById(lensId);
@@ -2909,4 +3390,39 @@ if (tg) {
     updateNavGlow();
     const obs = new MutationObserver(updateNavGlow);
     nav.querySelectorAll('.nav-item').forEach(el => obs.observe(el, { attributes: true, attributeFilter: ['class'] }));
-})();</script></html>
+})();
+function toggleLayoutMode() {
+    const next = !document.body.classList.contains('force-landscape');
+    try { localStorage.setItem('tariffCalculatorForceLandscape', next ? '1' : '0'); } catch (e) {}
+    applyLayoutMode(next);
+}
+
+function applyLayoutMode(isWide) {
+    // На узких портретных экранах (< 600px) принудительный режим строго запрещён
+    if (window.innerWidth < 600) isWide = false;
+    document.body.classList.toggle('force-landscape', isWide);
+    document.querySelectorAll('.layout-toggle-btn').forEach(b => {
+        b.textContent = isWide ? '▯' : '⊞';
+        b.setAttribute('aria-pressed', String(isWide));
+    });
+    const details = document.querySelector('#page-about .yota-changelog');
+    if (details) {
+        const inLandscape = window.matchMedia('(orientation: landscape) and (min-width: 600px)').matches;
+        if (isWide || inLandscape) details.setAttribute('open', '');
+        else details.removeAttribute('open');
+    }
+    window.dispatchEvent(new Event('resize'));
+}
+
+(function initLayoutMode() {
+    let saved = null;
+    try { saved = localStorage.getItem('tariffCalculatorForceLandscape'); } catch (e) {}
+    const isDesktop = window.innerWidth >= 768 && window.innerHeight > window.innerWidth;
+    applyLayoutMode(saved !== null ? saved === '1' : isDesktop);
+    window.addEventListener('resize', () => {
+        if (window.innerWidth < 600 && document.body.classList.contains('force-landscape')) {
+            applyLayoutMode(false);
+        }
+    }, { passive: true });
+})();
+</script></html>
