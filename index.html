@@ -2778,65 +2778,43 @@ body.dark-theme #page-clone .card {
 .yota-plan-btn {
   contain: layout style;
 }
-/* ===== АППАРАТНОЕ УСКОРЕНИЕ  ДЛЯ ANDROID WEBVIEW ===== */
+/* OПТИМИЗАЦИЯ ДЛЯTELEGRAM  WEBVIEW */
 
-/* 1. Лёгкий блюр (8px) на нижней панели навигации */
-body:not(.dark-theme) .bottom-nav {
-  -webkit-backdrop-filter: blur(8px) saturate(135%) !important;
-  backdrop-filter: blur(8px) saturate(135%) !important;
-  background: rgba(248, 249, 252, 0.80) !important;
-}
-body.dark-theme .bottom-nav {
-  -webkit-backdrop-filter: blur(8px) saturate(135%) !important;
-  backdrop-filter: blur(8px) saturate(135%) !important;
-  background: rgba(24, 24, 28, 0.80) !important;
-}
-
-/* 2. Убираем тяжёлые CSS filter: drop-shadow с SVG-иконок */
-.bottom-nav .nav-icon,
-.bottom-nav .nav-item.active .nav-icon,
-.nav-lens-magnifier .nav-item {
-  filter: none !important;
-}
-
-/* 3. Облегчаем тени больших карточек-подложек, оставляя цветной контур */
-.card,
-#page-clone .card,
-#page-tariffs .card,
-#page-yota .card,
-#page-about .card {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
-}
-body.dark-theme .card,
-body.dark-theme #page-clone .card,
-body.dark-theme #page-tariffs .card,
-body.dark-theme #page-yota .card,
-body.dark-theme #page-about .card {
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28) !important;
-}
-
-/* 4. Изоляция слоёв и GPU-композитинг для свайпов и прокрутки */
+/* 1. Снимаем перегрузку GPU от лишних will-change и contain: strict */
 .workspace-viewport {
-  contain: strict;
-}
-.workspace-track {
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  contain: layout style !important;
 }
 .workspace-slide {
-  contain: layout paint style;
-  transform: translateZ(0);
+  contain: layout style !important;
+  will-change: auto !important;
+  transform: none !important;
 }
 .bottom-nav,
 .nav-glass-lens,
 .nav-lens-magnifier,
 .yota-term-lens,
 .lg-seg-lens {
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  will-change: auto !important;
+}
+
+/* 2. Лёгкий полупрозрачный эффект стекла без дорогого двойного readback в Telegram WebView */
+body:not(.dark-theme) .bottom-nav {
+  -webkit-backdrop-filter: blur(4px) !important;
+  backdrop-filter: blur(4px) !important;
+  background: rgba(248, 249, 252, 0.86) !important;
+}
+body.dark-theme .bottom-nav {
+  -webkit-backdrop-filter: blur(4px) !important;
+  backdrop-filter: blur(4px) !important;
+  background: rgba(24, 24, 28, 0.86) !important;
+}
+
+/* 3. Убираем тяжёлые тени на вложенных элементах и карточках внутри WebView */
+.tariff-btn,
+.yota-plan-btn,
+.page-title-strip,
+.theme-circle-btn {
+  box-shadow: none !important;
 }
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
