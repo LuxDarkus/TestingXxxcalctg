@@ -318,9 +318,9 @@
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
-         <div class="yota-changelog-version">Версия 3.2.0</div>
-         <p>• Добалены цвета акцента</p>
-         <p>• Абонементы Йота теперь расположены в одной карточке</p>
+        <div class="yota-changelog-version">Версия 3.2.0</div>
+        <p>• Добалены цвета акцента</p>
+        <p>• Абонементы Йота теперь расположены в одной карточке</p>
         <div class="yota-changelog-version">Версия 3.1.0</div>
         <p>• Добавлены незначительные изменения логики</p>
         <p>• Каждая страница теперь имеет независимую подложку, что исключает пустые места внизу страниц</p>
@@ -2739,6 +2739,45 @@ body.dark-theme .bottom-nav #nav-about.active {
 body.dark-theme .bottom-nav #nav-about.active .nav-icon {
   filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.90)) !important;
 }
+/* Единые оттенки для «Клонирования» + оптимизация FPS для Telegram WebView */
+
+/* 1. Выравниваем оттенок подложек на вкладке «Клонирование» под изумрудный цвет шапки и навигации */
+#page-clone .card {
+  border-color: rgba(16, 185, 129, 0.34) !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08) !important;
+}
+body.dark-theme #page-clone .card {
+  border-color: rgba(52, 211, 153, 0.40) !important;
+  box-shadow: 0 6px 18px rgba(52, 211, 153, 0.14) !important;
+}
+
+/* 2. Аппаратное ускорение и облегчение размытия для плавных 60/120 FPS */
+.workspace-track {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.workspace-slide {
+  contain: content;
+  will-change: scroll-position;
+}
+
+.bottom-nav {
+  -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
+  backdrop-filter: blur(10px) saturate(135%) !important;
+  will-change: transform, border-color;
+  transform: translate3d(0, 0, 0);
+}
+.bottom-nav.nav-hidden {
+  transform: translate3d(0, calc(100% + 24px), 0) !important;
+}
+
+/* Оптимизация перерисовки карточек тарифов */
+.tariff-btn,
+.yota-plan-btn {
+  contain: layout style;
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
@@ -4106,5 +4145,4 @@ if (tg) {
     updateNavGlow();
     const obs = new MutationObserver(updateNavGlow);
     nav.querySelectorAll('.nav-item').forEach(el => obs.observe(el, { attributes: true, attributeFilter: ['class'] }));
-})();
-</script></html>
+})();</script></html>
