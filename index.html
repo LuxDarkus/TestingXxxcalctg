@@ -1564,28 +1564,27 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     margin: 0 !important;
   }
 
-  /* 1. Боковой док справа и чистое стекло линзы (без сломанного рыбьего глаза) */
+  /* 1. Боковой док справа и чистое стекло линзы*/
     .bottom-nav {
-    inset: 50% max(10px, env(safe-area-inset-right, 0px)) auto auto !important;
+    inset: max(54px, calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px) + 10px)) max(10px, env(safe-area-inset-right, 0px)) max(10px, calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 10px)) auto !important;
     left: unset !important;
-    right: max(10px, env(safe-area-inset-right, 0px)) !important;
-    top: 50% !important;
-    bottom: auto !important;
     width: 78px !important;
     max-width: 78px !important;
-    height: min(340px, calc(var(--app-height, 100dvh) - 20px)) !important;
+    height: auto !important;
+    max-height: 310px !important;
     min-height: 0 !important;
     padding: 5px !important;
     gap: 3px !important;
-    margin: 0 !important;
+    margin: auto 0 !important;
     flex-direction: column !important;
     justify-content: space-around !important;
     border-radius: 28px !important;
-    transform: translate3d(0, -50%, 0) !important;
+    transform: translate3d(0, 0, 0) !important;
   }
   .bottom-nav.nav-hidden {
-    transform: translate3d(calc(100% + 24px), -50%, 0) !important;
+    transform: translate3d(calc(100% + 24px), 0, 0) !important;
   }
+  
   .bottom-nav .nav-item {
     flex: 1 1 0 !important;
     width: 100% !important;
