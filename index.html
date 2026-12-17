@@ -17,8 +17,7 @@
      <div class="card transfer-page-header">
       <div class="page-heading-with-theme">
        <h1 class="page-title-strip clone-title-strip"><span class="strip-badge badge-mf">K</span><span class="strip-title-text">Копирование Тарифа</span></h1>
-        <button type="button" class="layout-toggle-btn" onclick="toggleLayoutMode()" aria-label="Переключить вид">⊞</button>
-        
+       <button type="button" class="layout-toggle-btn" onclick="toggleLayoutMode()" aria-label="Переключить вид">⊞</button>
        <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
      </div>
@@ -107,7 +106,7 @@
      <div class="card" style="padding-bottom: 10px;">
       <div class="page-heading-with-theme">
        <h2 class="page-title-strip megafon-title-strip"><span class="strip-badge badge-mf">M</span><span class="strip-title-text">Тарифы МегаФон</span></h2>
-        <button type="button" class="layout-toggle-btn" onclick="toggleLayoutMode()" aria-label="Переключить вид">⊞</button>   
+       <button type="button" class="layout-toggle-btn" onclick="toggleLayoutMode()" aria-label="Переключить вид">⊞</button>
        <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
       <h3 style="margin:6px 0 10px;">Основная линейка</h3>
@@ -1889,8 +1888,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     font-size: 13px !important;
     border-radius: 11px !important;
   }
-}
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -3424,4 +3422,11 @@ function applyLayoutMode(isWide) {
         }
     }, { passive: true });
 })();
+window.addEventListener('resize', () => {
+    const details = document.querySelector('#page-about .yota-changelog');
+    if (!details) return;
+    const isLand = window.matchMedia('(orientation: landscape) and (min-width: 600px)').matches;
+    if (isLand) details.setAttribute('open', '');
+    else details.removeAttribute('open');
+}, { passive: true });
 </script></html>
