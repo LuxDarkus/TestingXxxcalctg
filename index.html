@@ -320,6 +320,7 @@
        <div class="yota-changelog-content">
         <div class="yota-changelog-version">Версия 3.2.0</div>
         <p>• Добалены цвета акцента</p>
+        <p> Вырезаной старый дизайн для исключения двойной прорисовки</p>
         <p>• Абонементы Йота теперь расположены в одной карточке</p>
         <div class="yota-changelog-version">Версия 3.1.0</div>
         <p>• Добавлены незначительные изменения логики</p>
@@ -448,1724 +449,33 @@
 </body>
 
 <style>* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-            margin: 0;
-            padding: 14px 16px 88px 16px;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
-        .workspace-viewport {
-            width: calc(100% + 32px); margin-left: -16px; overflow: hidden;
-            touch-action: pan-y; overscroll-behavior-x: contain;
-        }
-        .workspace-track {
-            display: flex; align-items: flex-start; width: 400%;
-            transform: translate3d(0,0,0);
-            transition: transform 360ms cubic-bezier(.22,.72,.18,1);
-            will-change: transform;
-        }
-        .workspace-slide { flex: 0 0 25%; width: 25%; min-width: 0; box-sizing: border-box; }
-        .page { display: block; width: 100%; max-width: 420px; margin: 0 auto; touch-action: pan-y; }
-        @media (prefers-reduced-motion: reduce) { .workspace-track { transition-duration: 1ms !important; } }
 
-        .card {
-            background: #ffffff;
-            padding: 20px;
-            border-radius: 16px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            margin-bottom: 16px;
-        }
-        h2 { margin: 0 0 14px 0; font-size: 18px; text-align: center; color: #0f172a; font-weight: 600; }
-        
-        .version-badge {
-            text-align: center;
-            font-size: 12px;
-            color: #64748b;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 4px 10px;
-            margin: -6px auto 14px auto;
-            display: block;
-            width: fit-content;
-            font-weight: 500;
-        }
-
-        input[type="number"] {
-            width: 100%;
-            padding: 13px;
-            font-size: 17px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
-            margin-bottom: 10px;
-            outline: none;
-            transition: border-color 0.2s;
-            background: #fff;
-        }
-        input[type="number"]:focus { border-color: #059669; }
-        input[type="number"]:disabled { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; }
-
-        .pkg-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .pkg-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .pkg-box input[type="number"] {
-            padding: 10px;
-            font-size: 16px;
-            margin-bottom: 6px;
-        }
-        .pkg-limit-note {
-            font-size: 11px;
-            color: #64748b;
-            font-weight: 500;
-        }
-        .chk-label {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #334155;
-            cursor: pointer;
-            user-select: none;
-        }
-        .chk-label input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #059669;
-            margin: 0;
-        }
-
-        .ms-toggle-box {
-            background: #f5f3ff;
-            border: 1.5px solid #ddd6fe;
-            border-radius: 12px;
-            padding: 11px 14px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            user-select: none;
-        }
-        .ms-toggle-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .ms-toggle-box input[type="checkbox"] {
-            width: 19px;
-            height: 19px;
-            accent-color: #7c3aed;
-            margin: 0;
-            cursor: pointer;
-        }
-        .ms-toggle-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: #5b21b6;
-        }
-        .ms-count-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:10px 0 0 30px; color:#334155; font-size:13px; font-weight:600; }
-        .ms-count-row select { min-width:145px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:9px; background:#fff; color:#0f172a; font:inherit; }
-        body.dark-theme .ms-count-row { color:#e5edf7; }
-        body.dark-theme .ms-count-row select { background:#17263a; color:#f1f5f9; border-color:#52657e; }
-        .ms-toggle-sub {
-            font-size: 11px;
-            color: #7c3aed;
-            font-weight: 500;
-        }
-
-        .inet-toggle-box {
-            background: #eff6ff;
-            border: 1.5px solid #bfdbfe;
-            border-radius: 12px;
-            padding: 11px 14px;
-            margin-bottom: 12px;
-        }
-        .inet-toggle-head {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            user-select: none;
-        }
-        .inet-toggle-head input[type="checkbox"] {
-            width: 19px;
-            height: 19px;
-            accent-color: #2563eb;
-            margin: 0;
-            cursor: pointer;
-        }
-        .inet-toggle-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: #1e40af;
-        }
-        .inet-toggle-sub {
-            font-size: 11px;
-            color: #3b82f6;
-            font-weight: 500;
-        }
-        .autopay-toggle-box { background:#fffbeb; border:1.5px solid #facc15; border-radius:12px; padding:11px 14px; margin:0 0 12px; display:flex; align-items:center; cursor:pointer; user-select:none; }
-        .autopay-toggle-left { display:flex; align-items:center; gap:10px; }
-        .autopay-toggle-box input[type="checkbox"] { width:19px; height:19px; accent-color:#ca8a04; margin:0; cursor:pointer; }
-        .autopay-toggle-title { font-size:15px; font-weight:700; color:#854d0e; }
-        .autopay-toggle-sub { font-size:11px; color:#a16207; font-weight:500; }
-        body.dark-theme .autopay-toggle-box { background:#3a3018 !important; border-color:#a16207 !important; }
-        body.dark-theme .autopay-toggle-title { color:#fde68a !important; }
-        body.dark-theme .autopay-toggle-sub { color:#facc15 !important; }
-        .inet-sub-panel {
-            display: none;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px dashed #93c5fd;
-        }
-        .speed-btns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-        .spd-btn {
-            background: #fff;
-            border: 1.5px solid #93c5fd;
-            color: #1e40af;
-            font-weight: 700;
-            padding: 8px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .spd-btn.active {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-
-        .limit-toast {
-            display: none;
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #dc2626;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 7px 10px;
-            border-radius: 9px;
-            margin-bottom: 10px;
-            text-align: center;
-        }
-
-        .sms-fixed-note {
-            font-size: 12px;
-            color: #64748b;
-            text-align: center;
-            margin-bottom: 10px;
-            font-weight: 500;
-        }
-
-        .result {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 16px;
-            border-radius: 12px;
-            font-size: 15px;
-            line-height: 1.5;
-        }
-        .clone-res { background: #ecfdf5; border-color: #a7f3d0; font-size: 16px; }
-
-        .clone-accordion {
-            width: 100%;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font: inherit;
-        }
-        .clone-accordion span { font-size: 20px; line-height: 1; }
-        .clone-optional-panel[hidden] { display: none; }
-        .clone-always-options { margin-top: 14px; }
-
-
-        .no-ab-box {
-            background: #ffffff;
-            border: 1.5px solid #fecaca;
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-bottom: 16px;
-        }
-        .no-ab-title {
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #991b1b;
-            letter-spacing: 0.4px;
-            margin-bottom: 8px;
-        }
-        .no-ab-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 6px;
-            gap: 8px;
-        }
-        .no-ab-ap {
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            border-radius: 8px;
-            padding: 8px 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 6px;
-        }
-
-        .ab-section-title {
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #1e40af;
-            letter-spacing: 0.4px;
-            margin-bottom: 10px;
-        }
-        
-        .res-block {
-            margin-bottom: 14px;
-            padding-bottom: 14px;
-            border-bottom: 1px dashed #cbd5e1;
-        }
-        .res-block:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-        .res-main-line {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 6px;
-            gap: 8px;
-        }
-        .price { font-weight: 700; color: #1d4ed8; font-size: 18px; white-space: nowrap; }
-        .sub-sum { font-size: 14px; color: #475569; font-weight: 500; }
-        .start-price { font-weight: 700; color: #dc2626; font-size: 18px; white-space: nowrap; }
-        .monthly-price { font-weight: 700; color: #059669; font-size: 15px; white-space: nowrap; }
-        .clone-price { font-weight: 700; color: #059669; font-size: 17px; white-space: nowrap; }
-        
-        .save-badge {
-            display: block;
-            background: #dcfce7;
-            color: #15803d;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 8px;
-        }
-        .warn-min { color: #dc2626; font-size: 13px; font-weight: 600; margin-top: 6px; line-height: 1.4; }
-
-        .banner-trigger-btn {
-            width: 100%;
-            margin-top: 8px;
-            padding: 9px 12px;
-            background: #0f172a;
-            color: #ffffff;
-            border: none;
-            border-radius: 9px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .banner-trigger-btn.red-btn { background: #dc2626; }
-
-        .tariff-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .tariff-btn {
-            background: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 12px 10px;
-            text-align: left;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.15s;
-        }
-        .tariff-btn.selected { background: #ecfdf5; border-color: #059669; }
-        .tariff-btn.ms-highlight { border: 2px solid #8b5cf6; }
-        .tariff-btn.ms-highlight.selected { background: #f5f3ff; border-color: #7c3aed; }
-        .ms-tag {
-            display: inline-block;
-            background: #f3e8ff;
-            color: #6d28d9;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 5px;
-            margin-top: 6px;
-            width: fit-content;
-        }
-        .t-name { font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 3px; }
-        .t-price { font-size: 15px; font-weight: 700; color: #059669; }
-        .tariff-btn.ms-highlight .t-price { color: #7c3aed; }
-        .t-specs { font-size: 11px; color: #64748b; margin-top: 3px; }
-
-        /* Плавающая панель навигации в стиле Telegram */
-        .bottom-nav {
-            position: fixed; left: 50%; bottom: max(7px, calc(env(safe-area-inset-bottom) - 5px));
-            transform: translateX(-50%); width: min(420px, 80%); min-height: 58px;
-            padding: 5px; display: flex; align-items: stretch; justify-content: space-around; gap: 3px;
-            background: rgba(255, 255, 255, .97); border: 1px solid rgba(226,232,240,.9); border-radius: 999px;
-            box-shadow: 0 5px 18px rgba(15,23,42,.13), 0 1px 4px rgba(15,23,42,.06);
-            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); z-index: 1000;
-            transition: transform .32s cubic-bezier(.2,.75,.25,1), opacity .25s ease;
-            will-change: transform;
-        }
-        .bottom-nav.nav-hidden {
-            transform: translate(-50%, calc(100% + 24px));
-            opacity: .96;
-            pointer-events: none;
-        }
-        .nav-item {
-            flex: 1 1 0; min-width: 0; border: 0; border-radius: 999px; background: transparent;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-            padding: 3px 2px; cursor: pointer; color: #242a32; font: inherit; font-size: 10px;
-            font-weight: 600; white-space: nowrap; transition: background .22s ease, color .22s ease, transform .18s ease;
-        }
-        .nav-item:active { transform: scale(.97); }
-        .nav-pill { width: 42px; height: 28px; border-radius: 18px; display: flex; align-items: center;
-            justify-content: center; color: currentColor; transition: background .22s ease, color .22s ease, width .22s ease; }
-        .nav-item.active { font-weight: 700; }
-        .nav-item.active .nav-pill { width: min(100%, 92px); }
-        #nav-clone.active, #nav-tariffs.active { color: #059669; }
-        #nav-clone.active .nav-pill, #nav-tariffs.active .nav-pill { background: #e6f7ef; color: #059669; }
-        #nav-yota.active { color: #168de0; }
-        #nav-yota.active .nav-pill { background: #e7f3fc; color: #168de0; }
-        .nav-icon { width: 21px; height: 21px; fill: currentColor; }
-        @media (max-width: 380px) {
-            .bottom-nav { min-height: 56px; padding: 4px; gap: 1px; }
-            .nav-item { font-size: 9px; gap: 1px; }
-            .nav-pill { height: 27px; width: 36px; }
-            .nav-icon { width: 19px; height: 19px; }
-        }
-
-        .banner-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(145deg, #00b956 0%, #008a3e 55%, #5b21b6 100%);
-            z-index: 9999;
-            padding: calc(env(safe-area-inset-top, 0px) + 72px) 18px calc(env(safe-area-inset-bottom, 0px) + 20px);
-            flex-direction: column;
-            justify-content: center;
-            color: #ffffff;
-            overflow-y: auto;
-        }
-        .banner-overlay.open { display: flex; }
-        .banner-close-stealth {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(15, 23, 42, 0.12);
-            color: #64748b;
-            border: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            font-size: 20px;
-            cursor: pointer;
-            z-index: 2;
-            display: grid;
-            place-items: center;
-            touch-action: manipulation;
-        }
-        .banner-card {
-            position: relative;
-            background: #ffffff;
-            color: #0f172a;
-            border-radius: 24px;
-            padding: 58px 18px 24px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
-            margin: auto 0;
-            text-align: center;
-        }
-        .b-subtitle {
-            display: inline-block;
-            background: #ecfdf5;
-            color: #059669;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 5px 12px;
-            border-radius: 20px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-        .b-title { font-size: 24px; font-weight: 800; color: #0f172a; margin: 0 0 14px 0; }
-        .b-specs-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .b-spec-item {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 10px 4px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .b-spec-val { font-size: 14px; font-weight: 800; color: #059669; margin-bottom: 2px; word-break: break-word; }
-        .b-spec-lbl { font-size: 11px; color: #64748b; font-weight: 600; }
-        .b-extra-badge {
-            background: #f3e8ff;
-            color: #6d28d9;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 7px 12px;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            display: inline-block;
-        }
-        .b-inet-box {
-            background: #eff6ff;
-            border: 1.5px solid #bfdbfe;
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 14px;
-            text-align: left;
-        }
-        .b-inet-head {
-            font-size: 14px;
-            font-weight: 800;
-            color: #1e40af;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .b-inet-promo {
-            display: inline-block;
-            background: #fef08a;
-            color: #854d0e;
-            font-size: 12px;
-            font-weight: 800;
-            padding: 4px 9px;
-            border-radius: 7px;
-            margin-top: 6px;
-        }
-        .b-price-box {
-            background: #f1f5f9;
-            border-radius: 18px;
-            padding: 16px 12px;
-            margin-bottom: 12px;
-        }
-        .b-price-label { font-size: 13px; color: #475569; font-weight: 600; margin-bottom: 4px; }
-        .b-price-main { font-size: 32px; font-weight: 900; color: #0f172a; line-height: 1.15; }
-        .autopay-banner-old-price { font-size:22px; color:#64748b; font-weight:700; margin-right:6px; white-space:nowrap; }
-        .b-price-sub { font-size: 14px; color: #475569; margin-top: 8px; font-weight: 600; line-height: 1.45; }
-        .b-save-box {
-            background: #dcfce7;
-            border: 1.5px solid #86efac;
-            color: #15803d;
-            border-radius: 14px;
-            padding: 11px;
-            font-size: 15px;
-            font-weight: 800;
-        }
-
-        /* Yota tab: styling is scoped to the new section and banner only */
-
-        .page-title-strip {
-            /* Заголовки стран��ц совпадают по ширине с плавающей навигацией */
-            width: min(420px, 80vw); max-width: calc(100vw - 32px);
-            min-height: 58px; margin: 0 auto 14px;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff !important; border-radius: 999px; padding: 10px 16px;
-            font-size: 15px; line-height: 1.2; font-weight: 800 !important;
-            text-align: center; letter-spacing: .2px;
-            box-shadow: 0 5px 18px rgba(15,23,42,.10), 0 1px 4px rgba(15,23,42,.05);
-        }
-        .clone-title-strip { background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #34d399 100%); border: 1.5px solid #a7f3d0; }
-        .megafon-title-strip { background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #34d399 100%); border: 1.5px solid #a7f3d0; }
-        .yota-title-strip { background: linear-gradient(135deg, #171717 0%, #242424 55%, #00aaff 100%); border: 1.5px solid #8dd8ff; }
-
-        .yota-page { --yota-blue: #00aaff; --yota-black: #171717; }
-        .yota-page h2 { color: var(--yota-black); }
-
-        .megafon-header-strip {
-            background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #34d399 100%);
-            color: #fff !important;
-            border: 1.5px solid #a7f3d0;
-            border-radius: 14px;
-            padding: 14px 16px;
-            margin: 0 0 14px 0 !important;
-            font-weight: 800 !important;
-            text-align: center;
-            letter-spacing: .2px;
-        }
-        .yota-brand-strip {
-            width: min(420px, 80%); min-height: 58px; margin: 0 auto 14px;
-            display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, #171717 0%, #242424 55%, #00aaff 100%);
-            color: #fff; border-radius: 999px; padding: 10px 16px;
-            font-size: 15px; line-height: 1.2; font-weight: 800;
-            text-align: center; letter-spacing: .2px;
-            box-shadow: 0 5px 18px rgba(15,23,42,.10), 0 1px 4px rgba(15,23,42,.05);
-        }
-        .yota-plan-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-        .yota-plan-btn {
-            background: #fff; border: 1.5px solid #d7eaf7; border-left: 5px solid #00aaff;
-            border-radius: 14px; padding: 14px; text-align: left; cursor: pointer;
-            color: #171717; transition: transform .12s, box-shadow .12s;
-        }
-        .yota-plan-btn:active { transform: scale(.99); }
-        .yota-plan-btn.selected { background:#eaf7ff; border-color:#009de8; box-shadow:0 3px 12px rgba(0,157,232,.16); }
-        .yota-plan-btn:hover { box-shadow: 0 3px 12px rgba(0,170,255,.12); }
-        .yota-plan-top { display:flex; justify-content:space-between; gap:8px; align-items:center; }
-        .yota-plan-name { font-size: 16px; font-weight: 800; }
-        .yota-plan-price { color:#009de8; font-size:18px; font-weight:900; white-space:nowrap; }
-        .yota-plan-specs { color:#64748b; font-size:12px; margin-top:6px; line-height:1.45; }
-        .yota-plan-total { color:#171717; background:#eaf7ff; padding:7px 9px; border-radius:8px;
-            margin-top:9px; font-size:13px; font-weight:700; }
-        .yota-activation-note { color:#64748b; text-align:center; font-size:12px; margin-top:10px; }
-        .yota-changelog { margin-top: 22px; border: 1px solid #dbeafe; border-radius: 12px; background: #f8fbff; overflow: hidden; }
-        .yota-changelog summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; color: #334155; font-size: 14px; font-weight: 700; cursor: pointer; user-select: none; }
-        .yota-changelog summary::-webkit-details-marker { display: none; }
-        .yota-changelog summary::after { content: '+'; color: #0284c7; font-size: 21px; line-height: 1; font-weight: 500; }
-        .yota-changelog[open] summary::after { content: '−'; }
-        .yota-changelog-content { padding: 0 15px 15px; color: #64748b; font-size: 12px; line-height: 1.55; }
-        .yota-changelog-version { color: #0f172a; font-weight: 800; margin-bottom: 6px; }
-        .yota-changelog-content p { margin: 5px 0; }
-        .yota-hidden-plan { display:none; }
-        .yota-hidden-plan.revealed { display:block; }
-        .yota-banner-theme { background:linear-gradient(145deg,#171717 0%,#242424 52%,#00aaff 100%) !important; }
-        .yota-banner-theme .b-subtitle { background:#eaf7ff !important; color:#009de8 !important; }
-        .yota-banner-theme .b-spec-val { color:#009de8 !important; }
-        .yota-banner-theme .b-price-main { color:#009de8 !important; }
-        .yota-banner-theme .b-save-box { background:#eaf7ff !important; border-color:#8dd8ff !important; color:#007db8 !important; }
-        .yota-banner-theme .b-price-sub { color:#475569; }
-
-
-        .app-version-footer {
-            position: static;
-            width: 100%;
-            z-index: 90;
-            text-align: center;
-            font-size: 9px;
-            line-height: 1.2;
-            color: #94a3b8;
-            pointer-events: none;
-            padding: 8px 0 4px;
-            margin: 0 auto;
-        }
-        .transfer-page-header { padding: 14px 20px; margin-bottom: 16px; }
-        .transfer-page-header h1 { margin: 0 auto; }
-
-        .green-banner-theme {
-            background: linear-gradient(145deg, #064e3b 0%, #047857 55%, #34d399 100%) !important;
-        }
-        .green-banner-theme .banner-card {
-            border: 2px solid #a7f3d0;
-            box-shadow: 0 20px 40px rgba(5, 150, 105, .28);
-        }
-        .green-banner-theme .b-subtitle {
-            background: #d1fae5 !important;
-            color: #047857 !important;
-            border: 1px solid #6ee7b7;
-        }
-        .green-banner-theme .b-spec-val,
-        .green-banner-theme .b-price-main { color: #059669 !important; }
-        .green-banner-theme .b-save-box {
-            background: #ecfdf5 !important;
-            border-color: #6ee7b7 !important;
-            color: #047857 !important;
-        }
-
-
-        /* Тестовая ночная тема: контрастные поверхности и читаемые акценты */
-        body.dark-theme { background:#0b1220 !important; color:#e5edf7 !important; color-scheme:dark; }
-        body.dark-theme .card { background:#151f30 !important; color:#e5edf7 !important; box-shadow:0 3px 14px rgba(0,0,0,.28) !important; }
-        body.dark-theme h2, body.dark-theme .t-name, body.dark-theme .yota-plan-name,
-        body.dark-theme .res-main-line, body.dark-theme .clone-accordion { color:#e5edf7 !important; }
-        body.dark-theme .version-badge, body.dark-theme .pkg-box, body.dark-theme .result,
-        body.dark-theme .b-spec-item, body.dark-theme .b-price-box { background:#1e2b3e !important; border-color:#34445b !important; color:#e5edf7 !important; }
-        body.dark-theme input[type="number"], body.dark-theme input[type="text"], body.dark-theme textarea,
-        body.dark-theme select { background:#0f1929 !important; color:#f1f5f9 !important; border-color:#40516a !important; }
-        body.dark-theme input::placeholder, body.dark-theme textarea::placeholder { color:#9aaac0 !important; }
-        body.dark-theme input:disabled { background:#253247 !important; color:#9aaac0 !important; }
-        body.dark-theme .pkg-limit-note, body.dark-theme .sms-fixed-note, body.dark-theme .sub-sum,
-        body.dark-theme .t-specs, body.dark-theme .yota-plan-specs, body.dark-theme .yota-activation-note,
-        body.dark-theme .b-spec-lbl, body.dark-theme .b-price-label, body.dark-theme .b-price-sub { color:#aebbd0 !important; }
-        body.dark-theme .tariff-btn, body.dark-theme .yota-plan-btn { background:#1b293c !important; color:#e5edf7 !important; border-color:#3a4b63 !important; }
-        body.dark-theme .tariff-btn.selected { background:#123b32 !important; border-color:#10b981 !important; }
-        body.dark-theme .tariff-btn.ms-highlight.selected { background:#30264b !important; border-color:#a78bfa !important; }
-        body.dark-theme .ms-tag, body.dark-theme .b-extra-badge { background:#382b54 !important; color:#d8c7ff !important; }
-        body.dark-theme .ms-toggle-box { background:#29213f !important; border-color:#59458a !important; }
-        body.dark-theme .ms-toggle-title { color:#d8c7ff !important; }
-        body.dark-theme .ms-toggle-sub { color:#c4b5fd !important; }
-        body.dark-theme .inet-toggle-box { background:#172b46 !important; border-color:#345b8a !important; }
-        body.dark-theme .inet-toggle-title { color:#bfdbfe !important; }
-        body.dark-theme .inet-toggle-sub { color:#93c5fd !important; }
-        body.dark-theme .inet-sub-panel { border-color:#45658d !important; }
-        body.dark-theme .spd-btn { background:#17263a !important; color:#bfdbfe !important; border-color:#45658d !important; }
-        body.dark-theme .spd-btn.active { background:#2563eb !important; color:#fff !important; }
-        body.dark-theme .chk-label { color:#d5deeb !important; }
-        body.dark-theme .no-ab-box { background:#291d29 !important; border-color:#74404a !important; }
-        body.dark-theme .no-ab-title { color:#fda4af !important; }
-        body.dark-theme .no-ab-ap { background:#123b32 !important; border-color:#23745e !important; }
-        body.dark-theme .res-block { border-color:#40516a !important; }
-        body.dark-theme .clone-res { background:#123b32 !important; border-color:#23745e !important; }
-        body.dark-theme .save-badge { background:#164b38 !important; color:#a7f3d0 !important; }
-        body.dark-theme .limit-toast { background:#3a2028 !important; border-color:#7f3444 !important; color:#fecdd3 !important; }
-        body.dark-theme .yota-plan-btn.selected { background:#12344b !important; border-color:#38bdf8 !important; }
-        body.dark-theme .yota-plan-total { background:#17334a !important; color:#d9f1ff !important; }
-        body.dark-theme .yota-changelog { background:#17263a !important; border-color:#354c68 !important; }
-        body.dark-theme .yota-changelog summary { color:#e5edf7 !important; }
-        body.dark-theme .yota-changelog-content { color:#b8c6d9 !important; }
-        body.dark-theme .yota-changelog-version { color:#f1f5f9 !important; }
-        body.dark-theme .bottom-nav { background:rgba(21,31,48,.97) !important; border-color:#34445b !important; }
-        body.dark-theme .nav-item { color:#dbe5f2 !important; }
-        body.dark-theme #nav-clone.active, body.dark-theme #nav-tariffs.active { color:#34d399 !important; }
-        body.dark-theme #nav-clone.active .nav-pill, body.dark-theme #nav-tariffs.active .nav-pill { background:#164b38 !important; }
-        body.dark-theme #nav-yota.active { color:#7dd3fc !important; }
-        body.dark-theme #nav-yota.active .nav-pill { background:#173c56 !important; }
-        body.dark-theme .app-version-footer { color:#8192aa !important; }
-        body.dark-theme .banner-overlay { background:linear-gradient(145deg,#062d25 0%,#102d28 55%,#30204f 100%) !important; }
-        body.dark-theme .banner-card { background:#151f30 !important; color:#e5edf7 !important; }
-        body.dark-theme .b-title { color:#f1f5f9 !important; }
-        body.dark-theme .b-inet-box { background:#172b46 !important; border-color:#345b8a !important; }
-        body.dark-theme .b-inet-head { color:#bfdbfe !important; }
-        body.dark-theme .b-price-main { color:#f1f5f9 !important; }
-        body.dark-theme .b-save-box { background:#164b38 !important; border-color:#23745e !important; color:#a7f3d0 !important; }
-        body.dark-theme .banner-close-stealth { background:rgba(255,255,255,.12) !important; color:#e5edf7 !important; }
-        body.dark-theme .clone-title-strip, body.dark-theme .megafon-title-strip { color:#fff !important; }
-        body.dark-theme .yota-title-strip { color:#fff !important; }
-
-        .page-heading-with-theme { display:flex; align-items:center; gap:10px; width:100%; margin:0 auto 14px; }
-        .page-heading-with-theme .page-title-strip { flex:1 1 auto; width:auto; min-width:0; max-width:none; margin:0; }
-        .theme-toggle-row { display:flex; justify-content:center; align-items:center; flex:0 0 52px; width:52px; margin:0; min-height:40px; }
-        .theme-toggle { position:relative; flex:0 0 auto; width:64px; height:36px; padding:3px; border:1px solid #cbd5e1;
-            border-radius:999px; background:#dbe4ef; box-shadow:0 2px 7px rgba(15,23,42,.14); cursor:pointer;
-            transition:background .28s ease,border-color .28s ease,box-shadow .28s ease; }
-        .theme-toggle:active { transform:scale(.97); }
-        .theme-toggle-track { position:relative; display:block; width:100%; height:100%; }
-        .theme-toggle-thumb { position:absolute; top:0; left:0; width:28px; height:28px; border-radius:50%;
-            display:flex; align-items:center; justify-content:center; background:#fff; color:#d97706;
-            box-shadow:0 1px 4px rgba(15,23,42,.22); font-size:17px; line-height:1;
-            transition:transform .3s cubic-bezier(.2,.8,.2,1),background .28s ease,color .28s ease; }
-        .theme-toggle[aria-pressed="true"] { background:#26364d; border-color:#526782; }
-        .theme-toggle[aria-pressed="true"] .theme-toggle-thumb { transform:translateX(26px); background:#101b2c; color:#c4b5fd; }
-        body.dark-theme .theme-toggle { box-shadow:0 2px 8px rgba(0,0,0,.3); }
-        
-        .about-content { color:#334155; font-size:14px; line-height:1.65; padding: 4px 2px 8px; }
-        .about-content h3 { margin: 18px 0 8px; color:#1e293b; font-size:17px; font-weight:800; }
-        .about-content p { margin: 9px 0; }
-        .about-sources { list-style:none; padding:0; margin:8px 0; display:flex; flex-direction:column; gap:10px; }
-        .about-sources a { color:#2563eb; text-decoration:underline; overflow-wrap:anywhere; }
-        body.dark-theme .about-content { color:#c3d0e1 !important; }
-        body.dark-theme .about-content h3 { color:#e5edf7 !important; }
-        body.dark-theme .about-sources a { color:#93c5fd !important; }
-@media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle-thumb { transition:none !important; } }
-/* ===== 3.0 Beta · iOS-inspired Liquid Glass presentation layer ===== */
 :root {
- --ios-blue:#0a84ff; --ios-green:#30d158; --ios-bg:#f2f2f7;
- --ios-text:#1c1c1e; --ios-muted:#8e8e93; --ios-radius:22px;
- --glass-fill:rgba(255,255,255,.62); --glass-border:rgba(255,255,255,.72);
- --glass-shadow:0 12px 34px rgba(31,41,55,.12), inset 0 1px 0 rgba(255,255,255,.82);
+  --lg-page: #f2f2f7;
+  --lg-surface: #ffffff;
+  --lg-surface-2: #f7f7fa;
+  --lg-text: #111114;
+  --lg-muted: #85858d;
+  --lg-line: rgba(20, 20, 30, 0.08);
+  --lg-green: #00a84f;
+  --lg-blue: #0088cc;
+  --lg-purple: #7c3aed;
 }
-html { background:var(--ios-bg); }
-body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif; background:radial-gradient(ellipse at 12% 0%,rgba(10,132,255,.10),transparent 42%),radial-gradient(ellipse at 92% 18%,rgba(48,209,88,.09),transparent 38%),#f2f2f7; color:var(--ios-text); letter-spacing:-.012em; }
-.workspace-viewport { overflow:hidden; }
-.workspace-track { transition:transform 520ms cubic-bezier(.2,.82,.18,1); }
-.workspace-slide { padding:0 2px; }
-.page { max-width:520px; }
-.page.active { animation:iosPageIn .42s cubic-bezier(.2,.75,.25,1) both; }
-.card { background:rgba(255,255,255,.86); border:1px solid rgba(255,255,255,.82); border-radius:24px; padding:20px; box-shadow:0 5px 22px rgba(31,41,55,.055),0 1px 3px rgba(31,41,55,.035); margin-bottom:15px; }
-h2 { font-size:21px; letter-spacing:-.035em; font-weight:750; color:#1c1c1e; }
-h3 { letter-spacing:-.025em; }
-input[type="number"],select { min-height:48px; border:1px solid rgba(60,60,67,.16); border-radius:14px; background:rgba(255,255,255,.88); color:#1c1c1e; font:inherit; transition:border-color .22s,box-shadow .22s,background .22s,transform .22s; }
-input[type="number"]:focus,select:focus { border-color:var(--ios-blue); box-shadow:0 0 0 4px rgba(10,132,255,.13); }
-.pkg-box,.result { border-radius:18px; }
-.tariff-btn,.yota-plan-btn { position:relative; overflow:hidden; border:1px solid rgba(60,60,67,.13); border-radius:19px; background:rgba(255,255,255,.9); padding:15px 13px; box-shadow:0 2px 7px rgba(31,41,55,.035); transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,background .28s; }
-.tariff-btn::after,.yota-plan-btn::after,.spd-btn::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.46) 48%,transparent 75%); opacity:0; transform:translateX(-35%); transition:opacity .28s,transform .5s; }
-.tariff-btn:active,.yota-plan-btn:active,.spd-btn:active,.banner-trigger-btn:active { transform:scale(.975); }
-.tariff-btn.selected,.yota-plan-btn.selected { box-shadow:0 7px 20px rgba(10,132,255,.12),inset 0 0 0 1px rgba(10,132,255,.14); }
-.tariff-btn.selected::after,.yota-plan-btn.selected::after { opacity:1;transform:translateX(25%); }
-.t-name,.yota-plan-name { font-size:15px; font-weight:700; letter-spacing:-.02em; }
-.t-price,.yota-plan-price { font-variant-numeric:tabular-nums; }
-.megafon-header-strip,.page-title-strip { border:1px solid rgba(255,255,255,.38); box-shadow:0 9px 24px rgba(4,120,87,.16),inset 0 1px 0 rgba(255,255,255,.34); }
-.bottom-nav { width:min(440px,calc(100% - 28px)); min-height:66px; bottom:max(10px,calc(env(safe-area-inset-bottom) + 7px)); padding:7px; gap:4px; background:rgba(248,248,252,.68); border:1px solid rgba(255,255,255,.78); border-radius:28px; box-shadow:0 14px 40px rgba(20,25,40,.16),inset 0 1px 0 rgba(255,255,255,.9); -webkit-backdrop-filter:blur(30px) saturate(185%); backdrop-filter:blur(30px) saturate(185%); }
-.nav-item { position:relative; z-index:0; border-radius:21px; gap:3px; padding:5px 2px; font-size:10px; font-weight:600; color:#6b6b72; transition:color .3s,transform .3s cubic-bezier(.2,.8,.2,1); }
-.nav-pill { width:46px;height:31px;border-radius:16px; transition:width .42s cubic-bezier(.2,.8,.2,1),height .32s,background .35s,box-shadow .35s,transform .35s; }
-.nav-item.active .nav-pill { width:min(100%,94px); background:rgba(255,255,255,.72); box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 12px rgba(40,50,70,.10); }
-.nav-icon { width:20px;height:20px; }
-.theme-toggle { border:1px solid rgba(255,255,255,.75); background:rgba(120,120,128,.18); box-shadow:inset 0 1px 2px rgba(0,0,0,.08); }
-.theme-toggle-thumb { box-shadow:0 2px 7px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.9); }
-.ms-toggle-box,.inet-toggle-box,.autopay-toggle-box { border-radius:18px; border-width:1px; box-shadow:inset 0 1px 0 rgba(255,255,255,.55); }
-.spd-btn,.banner-trigger-btn { position:relative; overflow:hidden; border-radius:14px; transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s; }
-.spd-btn.active { box-shadow:0 4px 12px rgba(37,99,235,.22); }
-.banner-trigger-btn { min-height:43px; }
-.banner-overlay { opacity:0; transition:opacity .28s ease; background:rgba(9,12,20,.36); -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px); }
-.banner-overlay.open { display:flex; opacity:1; animation:overlayIn .28s ease both; }
-.banner-card { border:1px solid rgba(255,255,255,.8); border-radius:30px; box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.8); animation:cardSpring .48s cubic-bezier(.18,.85,.25,1.15) both; }
-@keyframes overlayIn {from{opacity:0}to{opacity:1}}
-@keyframes cardSpring {from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.appearance-settings { margin:18px 0 8px; padding:16px; border:1px solid rgba(60,60,67,.12); border-radius:20px; background:rgba(120,120,128,.055); }
-.appearance-settings h3 { margin:0 0 12px; }
-.appearance-setting-row { display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer; }
-.appearance-setting-copy { display:flex;flex-direction:column;gap:4px; }
-.appearance-setting-copy strong {font-size:15px;color:inherit}
-.appearance-setting-copy small,.appearance-hint {font-size:12px;line-height:1.45;color:var(--ios-muted)}
-.appearance-hint {margin:10px 0 0}
-.ios-switch {position:relative;flex:0 0 52px;width:52px;height:32px}
-.ios-switch input {position:absolute;opacity:0;width:100%;height:100%;margin:0;z-index:2;cursor:pointer}
-.ios-switch-track {position:absolute;inset:0;border-radius:99px;background:#d1d1d6;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);transition:background .28s}
-.ios-switch-track::after {content:"";position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
-.ios-switch input:checked + .ios-switch-track {background:#34c759}
-.ios-switch input:checked + .ios-switch-track::after {transform:translateX(20px)}
-.ios-switch input:focus-visible + .ios-switch-track {outline:3px solid rgba(10,132,255,.35);outline-offset:3px}
-/* Liquid Glass is intentionally reserved for the functional/navigation layer. */
-body.no-liquid-glass .bottom-nav {background:#fff;border-color:#e5e5ea;box-shadow:0 5px 18px rgba(15,23,42,.13);-webkit-backdrop-filter:none;backdrop-filter:none}
-body.no-liquid-glass .nav-item.active .nav-pill {background:#e8e8ed;box-shadow:none}
-body.no-liquid-glass .banner-overlay {-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(9,12,20,.58)}
-body.no-liquid-glass .banner-card {box-shadow:0 20px 40px rgba(0,0,0,.22)}
-body.dark-theme {background:radial-gradient(ellipse at 12% 0%,rgba(10,132,255,.13),transparent 42%),#090a0f !important;color:#f5f5f7 !important}
-body.dark-theme .card {background:rgba(28,28,32,.92) !important;border-color:rgba(255,255,255,.07) !important;box-shadow:0 7px 24px rgba(0,0,0,.2) !important}
-body.dark-theme h2,body.dark-theme .about-content h3 {color:#f5f5f7 !important}
-body.dark-theme .bottom-nav {background:rgba(35,35,42,.68) !important;border-color:rgba(255,255,255,.13) !important}
-body.dark-theme .nav-item.active .nav-pill {background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 12px rgba(0,0,0,.18)}
-body.dark-theme .appearance-settings {background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1)}
-body.dark-theme .appearance-setting-copy strong {color:#f5f5f7}
-body.dark-theme.no-liquid-glass .bottom-nav {background:#202027 !important;border-color:#3a3a43 !important}
-@media (hover:hover) { .tariff-btn:hover,.yota-plan-btn:hover {transform:translateY(-2px);box-shadow:0 8px 22px rgba(31,41,55,.10)} }
-@media (prefers-reduced-motion:reduce) { *,*::before,*::after {scroll-behavior:auto !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important} }/* Concept skin: visual layer only. Application markup, handlers and calculations remain intact. */
-:root {
- --lg-page:#F2F2F7; --lg-surface:#FFFFFF; --lg-surface-2:#F7F7FA;
- --lg-text:#111114; --lg-muted:#85858D; --lg-line:rgba(20,20,30,.075);
- --lg-green:#00A84F; --lg-blue:#168DE0; --lg-purple:#8050D8;
- --lg-glass:rgba(255,255,255,.62);
- --lg-glass-shadow:0 12px 32px rgba(0,0,0,.09), inset 0 1px 1px rgba(255,255,255,.98), inset 0 -1px 1px rgba(0,0,0,.045);
- --lg-rim:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,255,255,.22) 42%,rgba(0,0,0,.06) 76%,rgba(255,255,255,.8));
- --lg-card-shadow:0 3px 14px rgba(20,25,40,.045);
- color-scheme:light;
-}
+
 body.dark-theme {
- --lg-page:#000000; --lg-surface:#131316; --lg-surface-2:#1C1C21;
- --lg-text:#FFFFFF; --lg-muted:#8E8E93; --lg-line:rgba(255,255,255,.085);
- --lg-green:#00D964; --lg-blue:#42B9FF; --lg-purple:#C7A6FF;
- --lg-glass:rgba(34,34,38,.56);
- --lg-glass-shadow:0 12px 32px rgba(0,0,0,.68),inset 0 1px .5px rgba(255,255,255,.4),inset 0 -.5px .5px rgba(255,255,255,.12);
- --lg-rim:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 40%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.35));
- --lg-card-shadow:none;
- color-scheme:dark;
-}
-html { background:var(--lg-page); }
-body {
- font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",sans-serif!important;
- background:var(--lg-page)!important;color:var(--lg-text)!important;
-  padding-top:max(14px, calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px) + 14px));
- transition:background .38s ease,color .38s ease;
-}
-.workspace-viewport { overflow:hidden; }
-.workspace-track { transition:transform .48s cubic-bezier(.22,.8,.2,1)!important; }
-.page { padding:2px 0 12px; }
-.card {
- position:relative;background:var(--lg-surface)!important;color:var(--lg-text)!important;
- border:1px solid var(--lg-line);border-radius:24px!important;
- padding:19px!important;margin-bottom:15px!important;
- box-shadow:var(--lg-card-shadow)!important;
- transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,transform .28s ease;
-}
-h2,h3,.page-title-strip {color:var(--lg-text)!important;letter-spacing:-.35px}
-h2 {font-size:19px!important;font-weight:720!important;margin-bottom:16px!important}
-h3 {font-size:16px!important;font-weight:700!important}
-.page-heading-with-theme {display:flex;align-items:center;gap:10px;margin-bottom:15px}
-.page-title-strip {
- width:auto!important;max-width:none!important;min-height:44px!important;flex:1;
- margin:0!important;padding:10px 15px!important;border-radius:15px!important;
- justify-content:flex-start!important;text-align:left!important;
- background:var(--lg-surface-2)!important;border:1px solid var(--lg-line)!important;
- box-shadow:none!important;font-size:17px!important;font-weight:750!important;
-}
-.clone-title-strip,.megafon-title-strip {background:linear-gradient(110deg,rgba(0,168,79,.12),rgba(0,168,79,.025))!important;color:var(--lg-green)!important;border-color:rgba(0,168,79,.12)!important}
-.yota-title-strip {background:linear-gradient(110deg,rgba(0,170,255,.13),rgba(0,170,255,.025))!important;color:var(--lg-blue)!important;border-color:rgba(0,170,255,.14)!important}
-.theme-toggle-row {display:flex;align-items:center}
-.theme-toggle {transform:scale(.94);transform-origin:right center}
-.version-badge {background:var(--lg-surface-2)!important;color:var(--lg-muted)!important;border:1px solid var(--lg-line)!important;border-radius:999px!important}
-input[type="number"],input[type="text"],textarea,select {
- background:var(--lg-surface-2)!important;color:var(--lg-text)!important;
- border:1px solid var(--lg-line)!important;border-radius:14px!important;
- padding:13px 14px!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.025);
- font:500 16px -apple-system,BlinkMacSystemFont,sans-serif!important;
- transition:border-color .2s,box-shadow .2s,background .25s!important;
-}
-input:focus,textarea:focus,select:focus {outline:none!important;border-color:var(--lg-green)!important;box-shadow:0 0 0 3px rgba(0,168,79,.12)!important}
-input::placeholder,textarea::placeholder {color:var(--lg-muted)!important;opacity:.8}
-.pkg-grid {gap:11px!important}
-.pkg-box,.result,.b-spec-item,.b-price-box {
- background:var(--lg-surface-2)!important;border:1px solid var(--lg-line)!important;
- border-radius:17px!important;color:var(--lg-text)!important;
-}
-.pkg-box {padding:12px!important}
-.pkg-limit-note,.sms-fixed-note,.sub-sum,.t-specs,.yota-plan-specs,.about-content p,
-.about-content li,.appearance-hint {color:var(--lg-muted)!important}
-.sms-fixed-note {background:rgba(0,168,79,.075)!important;border-radius:13px;padding:11px 12px!important}
-.result {padding:15px!important;line-height:1.5}
-.tariff-grid {gap:10px!important}
-.tariff-btn,.yota-plan-btn {
- position:relative;background:var(--lg-surface)!important;color:var(--lg-text)!important;
- border:1px solid var(--lg-line)!important;border-radius:19px!important;
- padding:14px!important;min-height:86px;
- box-shadow:var(--lg-card-shadow);text-align:left;
- transition:transform .22s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s!important;
-}
-.tariff-btn:active,.yota-plan-btn:active,.banner-trigger-btn:active {transform:scale(.975)!important}
-.tariff-btn.selected {background:rgba(0,168,79,.09)!important;border:1.5px solid var(--lg-green)!important;box-shadow:0 5px 18px rgba(0,168,79,.09)!important}
-.tariff-btn.ms-highlight {border:1.5px solid rgba(128,80,216,.45)!important}
-.tariff-btn.ms-highlight.selected {background:rgba(128,80,216,.1)!important;border-color:var(--lg-purple)!important}
-.t-name,.yota-plan-name {color:var(--lg-text)!important;font-size:14px!important;font-weight:700!important}
-.t-price,.price,.monthly-price,.clone-price {color:var(--lg-green)!important}
-.t-specs {font-size:11px!important;line-height:1.4}
-.ms-tag,.tg-badge,.b-extra-badge {background:rgba(128,80,216,.12)!important;color:var(--lg-purple)!important;border-radius:999px!important;padding:4px 9px!important}
-.ms-toggle-box,.inet-toggle-box,.autopay-toggle-box {
- border-radius:17px!important;padding:13px!important;border:1px solid var(--lg-line)!important;
- box-shadow:none!important;transition:background .25s,border-color .25s;
-}
-.ms-toggle-box {background:rgba(128,80,216,.075)!important}
-.ms-toggle-title {color:var(--lg-purple)!important}
-.ms-toggle-sub {color:var(--lg-muted)!important}
-.inet-toggle-box {background:rgba(22,141,224,.075)!important}
-.inet-toggle-title {color:var(--lg-blue)!important}
-.inet-toggle-sub {color:var(--lg-muted)!important}
-.autopay-toggle-box {background:rgba(0,168,79,.065)!important}
-.inet-sub-panel {border-color:var(--lg-line)!important}
-.spd-btn {border-radius:12px!important;background:var(--lg-surface-2)!important;color:var(--lg-text)!important;border:1px solid var(--lg-line)!important}
-.spd-btn.active {background:var(--lg-green)!important;color:white!important;border-color:var(--lg-green)!important}
-button {font-family:inherit}
-.banner-trigger-btn {border-radius:14px!important;background:linear-gradient(135deg,#00b956,#008a3e)!important;padding:12px!important;box-shadow:0 5px 14px rgba(0,168,79,.18)}
-.banner-overlay {backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);background:rgba(0,0,0,.42)!important;padding-top:calc(env(safe-area-inset-top,0px) + 26px)!important}
-.banner-card {border-radius:28px!important;padding:54px 18px 22px!important;box-shadow:0 25px 70px rgba(0,0,0,.28)!important}
-.b-price-box {border-radius:18px!important}
-.b-spec-item {border-radius:14px!important}
-.b-save-box {border-radius:15px!important}
-.yota-plan-btn {border-left:3px solid var(--lg-blue)!important}
-.yota-plan-btn.selected {background:rgba(0,170,255,.09)!important;border-color:var(--lg-blue)!important}
-.yota-plan-price {color:var(--lg-blue)!important}
-.yota-plan-total {background:rgba(0,170,255,.09)!important;color:var(--lg-text)!important;border-radius:12px!important}
-.yota-changelog {background:var(--lg-surface-2)!important;border:1px solid var(--lg-line)!important;border-radius:17px!important}
-.yota-changelog summary,.yota-changelog-version {color:var(--lg-text)!important}
-.yota-changelog-content {color:var(--lg-muted)!important}
-.about-content {line-height:1.6}
-.about-content h3,.appearance-settings h3 {margin:16px 0 9px!important}
-.about-sources a {color:var(--lg-blue)!important;overflow-wrap:anywhere}
-.appearance-settings {background:var(--lg-surface-2)!important;border:1px solid var(--lg-line)!important;border-radius:18px!important;padding:14px!important;margin-top:18px}
-.appearance-setting-row {color:var(--lg-text)!important}
-.ios-switch-track {box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
-/* Floating glass tab bar based on the supplied concept */
-.bottom-nav {
- left:18px!important;right:18px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;
- transform:none!important;width:auto!important;max-width:520px;margin:0 auto;
- min-height:66px!important;padding:5px!important;gap:3px!important;
- border:1px solid rgba(255,255,255,.28)!important;border-radius:34px!important;
- background:var(--lg-glass)!important;backdrop-filter:blur(28px) saturate(220%)!important;
- -webkit-backdrop-filter:blur(28px) saturate(220%)!important;
- box-shadow:var(--lg-glass-shadow)!important;z-index:1000;
- transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease!important;
-}
-.bottom-nav::after {content:"";position:absolute;inset:0;border-radius:inherit;padding:.8px;background:var(--lg-rim);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.bottom-nav.nav-hidden {transform:translateY(calc(100% + 24px))!important}
-.nav-item {
- position:relative;z-index:1;color:var(--lg-muted)!important;border-radius:28px!important;
- font-size:10px!important;font-weight:550!important;gap:2px!important;padding:3px 1px!important;
- transition:color .2s,transform .22s cubic-bezier(.34,1.56,.64,1)!important;
-}
-.nav-pill {width:100%!important;height:34px!important;border-radius:23px!important;background:transparent!important;color:inherit!important;transition:all .28s cubic-bezier(.32,1.38,.52,1)!important}
-.nav-item.active {color:var(--lg-text)!important;font-weight:700!important;transform:scale(1.025)}
-.nav-item.active .nav-pill {
- width:min(100%,76px)!important;color:var(--lg-text)!important;
- background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.24))!important;
- border:1px solid rgba(255,255,255,.42);box-shadow:0 5px 14px rgba(0,0,0,.10),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(0,0,0,.06);
-}
-body.dark-theme .nav-item.active .nav-pill {background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.07))!important;border-color:rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.42),inset 0 1px 1px rgba(255,255,255,.62),inset 0 -1px 1px rgba(255,255,255,.12)}
-#nav-clone.active,#nav-tariffs.active {color:var(--lg-green)!important}
-#nav-yota.active {color:var(--lg-blue)!important}
-#nav-about.active {color:var(--lg-purple)!important}
-.nav-icon {width:21px!important;height:21px!important}
-.app-version-footer {color:var(--lg-muted)!important;padding:8px 0 3px!important}
-body.no-liquid-glass .bottom-nav {backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--lg-surface)!important;box-shadow:0 5px 18px rgba(0,0,0,.12)!important;border-color:var(--lg-line)!important}
-body.no-liquid-glass .bottom-nav::after {display:none}
-body.no-liquid-glass .nav-item.active .nav-pill {background:var(--lg-surface-2)!important;box-shadow:none!important;border-color:var(--lg-line)}
-body.no-liquid-glass .card {backdrop-filter:none!important}
-body.no-liquid-glass .banner-overlay {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-@media(max-width:380px) {
- .card {padding:15px!important;border-radius:21px!important}
- .bottom-nav {left:10px!important;right:10px!important;min-height:62px!important}
- .nav-item {font-size:9px!important}
- .nav-pill {height:31px!important}
- .t-name {font-size:13px!important}
-}
-/* Draggable Liquid Glass navigation lens */
-.bottom-nav {position:fixed!important;isolation:isolate;touch-action:pan-y;}
-.nav-glass-lens {position:absolute;z-index:0;left:0;top:5px;height:calc(100% - 10px);width:0;border-radius:28px;pointer-events:none;opacity:0;
- background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.08));
- border:1px solid rgba(255,255,255,.24);box-shadow:0 7px 22px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.08);
- backdrop-filter:blur(18px) saturate(220%);-webkit-backdrop-filter:blur(18px) saturate(220%);
- transform:translate3d(0,0,0);transition:left .42s cubic-bezier(.22,.8,.2,1),width .42s cubic-bezier(.22,.8,.2,1),opacity .2s, border-radius .2s;}
-.bottom-nav.lens-ready .nav-glass-lens {opacity:1}
-.bottom-nav.is-dragging .nav-glass-lens {transition:none!important;border-radius:30px;filter:saturate(1.3) brightness(1.12)}
-.bottom-nav .nav-item,.bottom-nav .nav-item.active {z-index:1;background:transparent!important;}
-.bottom-nav .nav-item.active .nav-pill {background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-body.dark-theme .nav-glass-lens {background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.045));border-color:rgba(255,255,255,.17);box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.24),inset 0 -1px 1px rgba(255,255,255,.035)}
-body.dark-theme .tariff-btn,body.dark-theme .yota-plan-btn,body.dark-theme .spd-btn,body.dark-theme .banner-trigger-btn,
-body.dark-theme button:not(.nav-item):not(.theme-toggle):not(.banner-close-stealth) {background:linear-gradient(155deg,#252529,#17171b)!important;color:#f4f4f5!important;border-color:rgba(255,255,255,.10)!important;box-shadow:0 5px 15px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055)!important}
-body.dark-theme .tariff-btn.selected,body.dark-theme .yota-plan-btn.selected,body.dark-theme .spd-btn.active {background:linear-gradient(155deg,#303036,#1b1b20)!important;border-color:rgba(255,255,255,.2)!important;box-shadow:0 7px 20px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.07)!important}
-body.dark-theme .nav-item {color:#bfc0c8!important}
-body.dark-theme .nav-item.active {color:#fff!important}
-body.dark-theme.no-liquid-glass .nav-glass-lens {background:#29292f;box-shadow:none}
-@media(prefers-reduced-motion:reduce) {
- *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
-}/* One neutral graphite system. No legacy navy/blue/purple surfaces in dark mode. */
-body.dark-theme{
- --lg-page:#000000;--lg-surface:#131316;--lg-surface-2:#1c1c21;
- --lg-text:#f5f5f7;--lg-muted:#98989f;--lg-line:rgba(255,255,255,.085);
- --lg-green:#00d964;--lg-blue:#aeb2bb;--lg-purple:#b7b7bf;
- background:#000!important;color:#f5f5f7!important;color-scheme:dark;
- background-image:none!important;
-}
-body.dark-theme *{background-image:none!important}
-body.dark-theme .card,
-body.dark-theme .pkg-box,
-body.dark-theme .result,
-body.dark-theme .clone-res,
-body.dark-theme .limit-toast,
-body.dark-theme .sms-fixed-note,
-body.dark-theme .clone-accordion,
-body.dark-theme .clone-always-options,
-body.dark-theme .clone-optional-panel,
-body.dark-theme .ms-toggle-box,
-body.dark-theme .inet-toggle-box,
-body.dark-theme .inet-sub-panel,
-body.dark-theme .autopay-toggle-box,
-body.dark-theme .appearance-settings,
-body.dark-theme .yota-changelog,
-body.dark-theme .yota-changelog-content,
-body.dark-theme .b-spec-item,
-body.dark-theme .b-inet-box,
-body.dark-theme .b-price-box,
-body.dark-theme .banner-card,
-body.dark-theme .family-box,
-body.dark-theme .family-panel,
-body.dark-theme .discount-box,
-body.dark-theme .subscription-card,
-body.dark-theme .calc-result,
-body.dark-theme .result-box{
- background:#131316!important;color:#f5f5f7!important;
- border-color:#303036!important;
- box-shadow:0 7px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)!important;
-}
-body.dark-theme .page-title-strip,
-body.dark-theme .megafon-header-strip,
-body.dark-theme .version-badge,
-body.dark-theme .clone-title-strip,
-body.dark-theme .megafon-title-strip,
-body.dark-theme .yota-title-strip,
-body.dark-theme .appearance-settings,
-body.dark-theme .yota-changelog{
- background:#171719!important;color:#f5f5f7!important;
- border-color:#303036!important;
-}
-body.dark-theme .tariff-btn,
-body.dark-theme .yota-plan-btn,
-body.dark-theme .spd-btn,
-body.dark-theme .banner-trigger-btn,
-body.dark-theme button:not(.nav-item):not(.theme-toggle):not(.ios-switch):not(.banner-close-stealth){
- background:#1b1b1f!important;color:#f5f5f7!important;
- border:1px solid #35353b!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 4px 12px rgba(0,0,0,.25)!important;
-}
-body.dark-theme .tariff-btn.selected,
-body.dark-theme .tariff-btn.active,
-body.dark-theme .yota-plan-btn.selected,
-body.dark-theme .yota-plan-btn.active,
-body.dark-theme .spd-btn.active{
- background:#252529!important;border-color:#55555d!important;color:#fff!important;
-}
-body.dark-theme .ms-highlight,
-body.dark-theme .ms-tag,
-body.dark-theme .b-extra-badge,
-body.dark-theme .tg-badge{
- background:#242428!important;color:#c7c7ce!important;border-color:#414148!important;
-}
-body.dark-theme .b-subtitle,
-body.dark-theme .b-save-box,
-body.dark-theme .save-badge,
-body.dark-theme .sms-fixed-note{
- background:#18251e!important;color:#b9f1d0!important;border-color:#315c43!important;
-}
-body.dark-theme .yota-plan-total,
-body.dark-theme .b-price-box,
-body.dark-theme .b-spec-item,
-body.dark-theme .b-inet-box{background:#171719!important}
-body.dark-theme input:not([type=checkbox]):not([type=radio]),
-body.dark-theme textarea,body.dark-theme select{
- background:#0b0b0d!important;color:#f5f5f7!important;border-color:#38383f!important;
-}
-body.dark-theme .b-title,
-body.dark-theme .b-price-main,
-body.dark-theme .b-spec-lbl,
-body.dark-theme .b-price-label,
-body.dark-theme .yota-changelog summary,
-body.dark-theme .yota-changelog-version,
-body.dark-theme .about-content h3,
-body.dark-theme .t-name,
-body.dark-theme .yota-plan-name{color:#f5f5f7!important}
-body.dark-theme .t-price,
-body.dark-theme .price,
-body.dark-theme .monthly-price,
-body.dark-theme .clone-price,
-body.dark-theme .b-spec-val,
-body.dark-theme .yota-plan-price{color:#00d964!important}
-body.dark-theme .t-specs,
-body.dark-theme .yota-plan-specs,
-body.dark-theme .about-content,
-body.dark-theme .about-content p,
-body.dark-theme .about-content li,
-body.dark-theme .yota-changelog-content,
-body.dark-theme .appearance-hint,
-body.dark-theme .appearance-setting-copy,
-body.dark-theme .sub-sum,
-body.dark-theme .pkg-limit-note,
-body.dark-theme .b-price-sub,
-body.dark-theme .b-spec-lbl{color:#a7a7af!important}
-body.dark-theme .banner-overlay{background:rgba(0,0,0,.84)!important}
-body.dark-theme .banner-card{background:#131316!important;border-color:#55555d!important}
-body.dark-theme .banner-close-stealth{background:#26262b!important;color:#fff!important;border-color:#44444b!important}
-
-/* Floating nav: transparent hit area, one draggable lens, no tray/pedestal. */
-.bottom-nav{
- background:transparent!important;background-image:none!important;
- border:0!important;box-shadow:none!important;border-radius:0!important;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
- overflow:visible!important;isolation:isolate;touch-action:pan-y;
-}
-.bottom-nav::before,.bottom-nav::after{display:none!important;content:none!important}
-.bottom-nav .nav-item,.bottom-nav .nav-item.active,
-.bottom-nav .nav-pill,.bottom-nav .nav-item.active .nav-pill{
- background:transparent!important;border:0!important;box-shadow:none!important;
-}
-.bottom-nav .nav-item{position:relative;z-index:2}
-.bottom-nav .nav-item.active{color:inherit!important}
-.nav-glass-lens{
- display:block!important;position:absolute!important;z-index:1!important;
- top:4px!important;height:calc(100% - 8px)!important;
- border-radius:26px!important;pointer-events:none!important;
- background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.055))!important;
- border:1px solid rgba(255,255,255,.2)!important;
- box-shadow:0 7px 20px rgba(0,0,0,.38),inset 0 1px 1px rgba(255,255,255,.34),inset 0 -1px 1px rgba(255,255,255,.07)!important;
- -webkit-backdrop-filter:blur(18px) saturate(190%)!important;
- backdrop-filter:blur(18px) saturate(190%)!important;
- transition:left .38s cubic-bezier(.22,.8,.2,1),width .38s cubic-bezier(.22,.8,.2,1)!important;
-}
-.bottom-nav.is-dragging .nav-glass-lens{transition:none!important;filter:brightness(1.13) saturate(1.2)}
-body.dark-theme .bottom-nav{background:transparent!important;border:0!important;box-shadow:none!important}
-body.dark-theme .nav-glass-lens{
- background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.045))!important;
- border-color:rgba(255,255,255,.2)!important;
- box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.27),inset 0 -1px 1px rgba(255,255,255,.04)!important;
-}
-@media(prefers-reduced-motion:reduce){.nav-glass-lens{transition:none!important}}/* Keep the floating glass tray; the single moving lens is the only selected-state surface. */
-.bottom-nav{
-  position:fixed!important;
-  left:18px!important;right:18px!important;
-  bottom:max(14px,env(safe-area-inset-bottom))!important;
-  width:auto!important;max-width:520px!important;
-  min-height:66px!important;padding:5px!important;gap:3px!important;
-  margin-left:auto!important;margin-right:auto!important;
-  display:flex!important;align-items:stretch!important;justify-content:space-around!important;
-  border:1px solid rgba(255,255,255,.17)!important;
-  border-radius:34px!important;
-  background:rgba(30,30,34,.76)!important;
-  background-image:none!important;
-  -webkit-backdrop-filter:blur(28px) saturate(165%)!important;
-  backdrop-filter:blur(28px) saturate(165%)!important;
-  box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09)!important;
-  overflow:visible!important;isolation:isolate!important;touch-action:pan-y!important;
-}
-.bottom-nav::before{display:none!important;content:none!important}
-.bottom-nav::after{
-  display:block!important;content:""!important;position:absolute!important;
-  inset:0!important;border-radius:inherit!important;pointer-events:none!important;
-  border:1px solid rgba(255,255,255,.055)!important;
-  background:transparent!important;
-}
-.bottom-nav .nav-item,
-.bottom-nav .nav-item.active{
-  position:relative!important;z-index:2!important;flex:1 1 0!important;
-  min-width:0!important;border:0!important;border-radius:28px!important;
-  background:transparent!important;background-image:none!important;
-  box-shadow:none!important;transform:none!important;
-  color:#bfc0c6!important;font-weight:550!important;
-  transition:color .18s ease!important;
-}
-.bottom-nav .nav-item.active,
-.bottom-nav #nav-clone.active,
-.bottom-nav #nav-tariffs.active,
-.bottom-nav #nav-yota.active,
-.bottom-nav #nav-about.active{
-  color:#f5f5f7!important;font-weight:700!important;
-}
-.bottom-nav .nav-pill,
-.bottom-nav .nav-item.active .nav-pill{
-  width:100%!important;height:34px!important;
-  border:0!important;border-radius:23px!important;
-  background:transparent!important;box-shadow:none!important;
-  color:inherit!important;
-}
-.bottom-nav .nav-icon{color:inherit!important;stroke:currentColor!important}
-.bottom-nav .nav-item span:last-child{color:inherit!important}
-
-/* One neutral lens travels under the finger; never leave a second active pill behind. */
-.bottom-nav .nav-glass-lens{
-  display:block!important;position:absolute!important;z-index:1!important;
-  top:4px!important;height:calc(100% - 8px)!important;
-  border-radius:29px!important;pointer-events:none!important;opacity:1!important;
-  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055))!important;
-  border:1px solid rgba(255,255,255,.19)!important;
-  box-shadow:0 7px 20px rgba(0,0,0,.36),
-    inset 0 1px 1px rgba(255,255,255,.28),
-    inset 0 -1px 1px rgba(255,255,255,.045)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(175%)!important;
-  backdrop-filter:blur(18px) saturate(175%)!important;
-  transition:left .38s cubic-bezier(.22,.8,.2,1),width .38s cubic-bezier(.22,.8,.2,1)!important;
-}
-.bottom-nav.is-dragging .nav-glass-lens{
-  transition:none!important;filter:brightness(1.12)!important;
-}
-body.dark-theme .bottom-nav{
-  background:rgba(30,30,34,.76)!important;
-  border-color:rgba(255,255,255,.17)!important;
-  box-shadow:0 12px 34px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09)!important;
-}
-body.dark-theme .bottom-nav .nav-item,
-body.dark-theme .bottom-nav .nav-item.active,
-body.dark-theme .bottom-nav #nav-clone.active,
-body.dark-theme .bottom-nav #nav-tariffs.active,
-body.dark-theme .bottom-nav #nav-yota.active,
-body.dark-theme .bottom-nav #nav-about.active{color:#f0f0f2!important}
-body.dark-theme .bottom-nav .nav-glass-lens{
-  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055))!important;
-  border-color:rgba(255,255,255,.19)!important;
-}
-body.no-liquid-glass .bottom-nav{
-  background:rgba(28,28,32,.96)!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-}
-body.no-liquid-glass .bottom-nav .nav-glass-lens{
-  background:#36363c!important;box-shadow:none!important;
-}
-@media(max-width:380px){
-  .bottom-nav{left:10px!important;right:10px!important;min-height:62px!important}
-}/* Theme-aware glass navigation: tray changes with theme, lens remains the only active surface. */
-body:not(.dark-theme) .bottom-nav {
-  background:rgba(248,249,252,.70)!important;
-  border:1px solid rgba(255,255,255,.86)!important;
-  box-shadow:0 14px 38px rgba(30,35,50,.17),inset 0 1px 0 rgba(255,255,255,.96)!important;
-  -webkit-backdrop-filter:blur(30px) saturate(185%)!important;
-  backdrop-filter:blur(30px) saturate(185%)!important;
-}
-body.dark-theme .bottom-nav {
-  background:rgba(35,35,39,.72)!important;
-  border:1px solid rgba(255,255,255,.17)!important;
-  box-shadow:0 14px 38px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.10)!important;
-  -webkit-backdrop-filter:blur(30px) saturate(175%)!important;
-  backdrop-filter:blur(30px) saturate(175%)!important;
-}
-.bottom-nav .nav-item,
-.bottom-nav .nav-item.active,
-body.dark-theme .bottom-nav .nav-item,
-body.dark-theme .bottom-nav .nav-item.active {
-  background:transparent!important;
-  color:#777980!important;
-  border:0!important;
-  box-shadow:none!important;
-  transform:none!important;
-}
-body.dark-theme .bottom-nav .nav-item,
-body.dark-theme .bottom-nav .nav-item.active {color:#c6c7cc!important}
-.bottom-nav .nav-item.active,
-.bottom-nav #nav-clone.active,
-.bottom-nav #nav-tariffs.active,
-.bottom-nav #nav-yota.active,
-.bottom-nav #nav-about.active,
-body.dark-theme .bottom-nav .nav-item.active,
-body.dark-theme .bottom-nav #nav-clone.active,
-body.dark-theme .bottom-nav #nav-tariffs.active,
-body.dark-theme .bottom-nav #nav-yota.active,
-body.dark-theme .bottom-nav #nav-about.active {
-  color:#34363c!important;
-  background:transparent!important;
-}
-body.dark-theme .bottom-nav .nav-item.active,
-body.dark-theme .bottom-nav #nav-clone.active,
-body.dark-theme .bottom-nav #nav-tariffs.active,
-body.dark-theme .bottom-nav #nav-yota.active,
-body.dark-theme .bottom-nav #nav-about.active {color:#f4f4f6!important}
-.bottom-nav .nav-pill,
-.bottom-nav .nav-item.active .nav-pill,
-body.dark-theme .bottom-nav .nav-pill,
-body.dark-theme .bottom-nav .nav-item.active .nav-pill {
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  color:inherit!important;
-}
-.bottom-nav .nav-icon,
-.bottom-nav .nav-item.active .nav-icon {color:inherit!important;stroke:currentColor!important}
-
-/* The travelling lens is retained. It is neutral in both themes; no green/blue active pill. */
-.bottom-nav .nav-glass-lens {
-  display:block!important;
-  position:absolute!important;
-  z-index:1!important;
-  top:4px!important;
-  height:calc(100% - 8px)!important;
-  border-radius:28px!important;
-  pointer-events:none!important;
-  opacity:1!important;
-  background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,255,255,.34))!important;
-  border:1px solid rgba(255,255,255,.95)!important;
-  box-shadow:0 5px 16px rgba(30,35,50,.12),inset 0 1px 1px rgba(255,255,255,.98),inset 0 -1px 1px rgba(90,100,120,.08)!important;
-  -webkit-backdrop-filter:blur(22px) saturate(180%)!important;
-  backdrop-filter:blur(22px) saturate(180%)!important;
-  transition:left .38s cubic-bezier(.22,.8,.2,1),width .38s cubic-bezier(.22,.8,.2,1)!important;
-}
-body.dark-theme .bottom-nav .nav-glass-lens {
-  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.065))!important;
-  border-color:rgba(255,255,255,.22)!important;
-  box-shadow:0 6px 18px rgba(0,0,0,.34),inset 0 1px 1px rgba(255,255,255,.27),inset 0 -1px 1px rgba(255,255,255,.05)!important;
-}
-.bottom-nav.is-dragging .nav-glass-lens {transition:none!important}
-.bottom-nav .nav-item {position:relative!important;z-index:2!important}
-
-/* Native checkboxes were inheriting dark-mode/browser black fills. Give every checkbox
-   an explicit surface for both themes, while keeping the familiar green check mark. */
-input[type="checkbox"] {
-  -webkit-appearance:none!important;
-  appearance:none!important;
-  width:19px!important;height:19px!important;
-  min-width:19px!important;
-  border-radius:5px!important;
-  border:1.5px solid #aeb3bd!important;
-  background:#fff!important;
-  background-image:none!important;
-  box-shadow:inset 0 1px 2px rgba(20,25,35,.08)!important;
-  accent-color:#0a9b70!important;
-  vertical-align:middle!important;
-}
-input[type="checkbox"]:checked {
-  background-color:#0b9f72!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 10 4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
-  background-position:center!important;
-  background-repeat:no-repeat!important;
-  background-size:15px 15px!important;
-  border-color:#0b9f72!important;
-}
-body.dark-theme input[type="checkbox"] {
-  background-color:#292a2f!important;
-  border-color:#777a83!important;
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.28)!important;
-}
-body.dark-theme input[type="checkbox"]:checked {
-  background-color:#0b9f72!important;
-  border-color:#0b9f72!important;
-}
-input[type="checkbox"]:disabled {opacity:.55!important}/* The old ID-based theme rules outrank generic .nav-item rules.
-   Explicitly neutralize every per-tab pill; only .nav-glass-lens may show selection. */
-.bottom-nav #nav-clone.active,
-.bottom-nav #nav-tariffs.active,
-.bottom-nav #nav-yota.active,
-.bottom-nav #nav-about.active,
-.bottom-nav .nav-item.active {
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  box-shadow:none!important;
-  border-color:transparent!important;
-  transform:none!important;
-}
-.bottom-nav #nav-clone.active .nav-pill,
-.bottom-nav #nav-tariffs.active .nav-pill,
-.bottom-nav #nav-yota.active .nav-pill,
-.bottom-nav #nav-about.active .nav-pill,
-body.dark-theme .bottom-nav #nav-clone.active .nav-pill,
-body.dark-theme .bottom-nav #nav-tariffs.active .nav-pill,
-body.dark-theme .bottom-nav #nav-yota.active .nav-pill,
-body.dark-theme .bottom-nav #nav-about.active .nav-pill,
-body.no-liquid-glass .bottom-nav #nav-clone.active .nav-pill,
-body.no-liquid-glass .bottom-nav #nav-tariffs.active .nav-pill,
-body.no-liquid-glass .bottom-nav #nav-yota.active .nav-pill,
-body.no-liquid-glass .bottom-nav #nav-about.active .nav-pill {
-  width:100%!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  color:inherit!important;
-  border:0!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-  filter:none!important;
-}
-.bottom-nav #nav-clone.active .nav-pill::before,
-.bottom-nav #nav-clone.active .nav-pill::after,
-.bottom-nav #nav-tariffs.active .nav-pill::before,
-.bottom-nav #nav-tariffs.active .nav-pill::after,
-.bottom-nav #nav-yota.active .nav-pill::before,
-.bottom-nav #nav-yota.active .nav-pill::after,
-.bottom-nav #nav-about.active .nav-pill::before,
-.bottom-nav #nav-about.active .nav-pill::after {display:none!important;content:none!important}
-.bottom-nav #nav-clone.active .nav-icon,
-.bottom-nav #nav-tariffs.active .nav-icon,
-.bottom-nav #nav-yota.active .nav-icon,
-.bottom-nav #nav-about.active .nav-icon {
-  color:inherit!important;stroke:currentColor!important;fill:none!important;
-}
-/* Neutral typography: no brand green or Yota blue on selected tabs. */
-.bottom-nav #nav-clone.active,
-.bottom-nav #nav-tariffs.active,
-.bottom-nav #nav-yota.active,
-.bottom-nav #nav-about.active {color:inherit!important}
-/* Оптимизация производительности Liquid Glass для Android WebView */
-.nav-glass-lens {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  will-change: left, width;
-}
-.bottom-nav {
-  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
-  backdrop-filter: blur(18px) saturate(165%) !important;
-}
-.workspace-slide {
-  contain: layout style;
-  backface-visibility: hidden;
-}
-body.dark-theme .theme-toggle {
-  background: #252529 !important;
-  border-color: #38383f !important;
-}
-body.dark-theme .theme-toggle[aria-pressed="true"] .theme-toggle-thumb {
-  background: #131316 !important;
-}
-/* Фиолетовая обводка и подсветка тарифов с МегаСемьёй в тёмной теме */
-body.dark-theme #tariffGrid button.tariff-btn.ms-highlight {
-  border-width: 1.5px !important;
-  border-style: solid !important;
-  border-color: #8b5cf6 !important;
-}
-body.dark-theme #tariffGrid button.tariff-btn.ms-highlight.selected {
-  background: rgba(139, 92, 246, 0.16) !important;
-  border-color: #a78bfa !important;
-}
-body.dark-theme #tariffGrid .ms-tag {
-  background: rgba(139, 92, 246, 0.22) !important;
-  color: #d8b4fe !important;
-}
-/* Опции тарифа Yota Просто */
-.yota-opt-box {
-  background: #eff8ff;
-  border: 1px solid #bae6fd;
-  border-radius: 17px;
-  padding: 13px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  user-select: none;
-}
-.yota-opt-left { display: flex; align-items: center; gap: 10px; }
-.yota-opt-title { font-size: 15px; font-weight: 700; color: #0369a1; }
-.yota-opt-sub { font-size: 11px; color: #0284c7; font-weight: 500; margin-top: 2px; }
-body.dark-theme .yota-opt-box {
-  background: #131316 !important;
-  border-color: #303036 !important;
-}
-body.dark-theme .yota-opt-title { color: #38bdf8 !important; }
-body.dark-theme .yota-opt-sub { color: #98989f !important; }
-/* Капсульные заголовки со значками и круглая кнопка темы (Light + OLED Dark) */
-.page-heading-with-theme {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  margin-bottom: 14px !important;
-}
-.page-title-strip {
-  flex: 1 1 auto !important;
-  min-height: 48px !important;
-  padding: 6px 16px 6px 8px !important;
-  border-radius: 999px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 11px !important;
-  background: #f5f5f8 !important;
-  border: 1px solid rgba(20, 20, 30, 0.08) !important;
-  color: #111114 !important;
-  font-size: 16px !important;
-  font-weight: 700 !important;
-  box-shadow: 0 2px 8px rgba(20, 25, 40, 0.04) !important;
-}
-.strip-title-text {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.strip-badge {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  flex: 0 0 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  font-weight: 800;
-  color: #ffffff;
-}
-.badge-mf {
-  background: #00b956;
-  box-shadow: 0 0 12px rgba(0, 185, 86, 0.45);
-}
-.badge-yota {
-  background: #00aaff;
-  box-shadow: 0 0 12px rgba(0, 170, 255, 0.45);
-}
-.badge-about {
-  background: #8b5cf6;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
-}
-.theme-circle-btn {
-  width: 48px !important;
-  height: 48px !important;
-  flex: 0 0 48px !important;
-  padding: 0 !important;
-  border-radius: 50% !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: #f5f5f8 !important;
-  border: 1px solid rgba(20, 20, 30, 0.08) !important;
-  box-shadow: 0 2px 8px rgba(20, 25, 40, 0.04) !important;
-  cursor: pointer;
-}
-.theme-circle-btn .theme-toggle-thumb {
-  position: static !important;
-  transform: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  width: auto !important;
-  height: auto !important;
-  font-size: 20px !important;
-  color: #f59e0b !important;
+  --lg-page: #000000;
+  --lg-surface: #131316;
+  --lg-surface-2: #1c1c21;
+  --lg-text: #f5f5f7;
+  --lg-muted: #98989f;
+  --lg-line: rgba(255, 255, 255, 0.085);
+  --lg-green: #00d964;
+  --lg-blue: #38bdf8;
+  --lg-purple: #a78bfa;
+  color-scheme: dark;
 }
 
-/* Тёмная тема для капсул и круглой кнопки */
-body.dark-theme .page-title-strip,
-body.dark-theme .theme-circle-btn {
-  background: #17171a !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  color: #f5f5f7 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 12px rgba(0, 0, 0, 0.35) !important;
-}
-body.dark-theme .theme-circle-btn .theme-toggle-thumb {
-  color: #f5f5f7 !important;
-}
-/* Оптическая лупа iOS 26/27: настоящий эффект увеличительной линзы + хроматическая дисперсия */
-.bottom-nav {
-  overflow: visible !important;
-}
-
-/* Сама стеклянная капля — выступает как оптическое окно (viewport) */
-body .bottom-nav .nav-glass-lens,
-body.dark-theme .bottom-nav .nav-glass-lens {
-  z-index: 4 !important;
-  overflow: hidden !important;
-  transform-origin: center center !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  background: transparent !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.45),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.12) !important;
-  transition: left .46s cubic-bezier(.22, 1.32, .36, 1),
-              width .46s cubic-bezier(.22, 1.32, .36, 1),
-              transform .28s cubic-bezier(.2, 1.45, .35, 1),
-              box-shadow .24s ease !important;
-}
-
-body:not(.dark-theme) .bottom-nav .nav-glass-lens {
-  border-color: rgba(255, 255, 255, 0.88) !important;
-  box-shadow:
-    0 3px 10px rgba(20, 25, 40, 0.08),
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.95) !important;
-}
-
-.bottom-nav.is-jumping .nav-glass-lens {
-  transform: scaleX(1.20) scaleY(0.92) !important;
-}
-
-/* Внутренний увеличительный слой (в покое скрыт, при зажатии показывает увеличенную синюю проекцию) */
-.nav-lens-magnifier { padding: 5px; box-sizing: border-box;
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  display: flex;
-  align-items: stretch;
-  justify-content: space-around;
-  pointer-events: none;
-  opacity: 0;
-  transform-origin: center center;
-  transition: opacity .16s ease;
-}
-
-.bottom-nav.is-dragging .nav-lens-magnifier {
-  opacity: 1;
-}
-
-.nav-lens-magnifier .nav-item {
-  color: #2ea6ff !important;
-  font-weight: 700 !important;
-  filter: drop-shadow(-1.2px 0 0 rgba(255, 55, 110, 0.55))
-          drop-shadow(1.2px 0 0 rgba(0, 210, 255, 0.65));
-}
-
-/* Состояние зажатия / перетаскивания: линза раздувается и преломляет контент */
-body .bottom-nav.is-dragging .nav-glass-lens,
-body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
-  transition: transform .2s cubic-bezier(.2, 1.5, .35, 1), box-shadow .2s ease !important;
-  transform: scale(1.25, 1.46) !important;
-  border-radius: 36px !important;
-
-  /* Лёгкое затемнение/подложка стекла, чтобы увеличенный слой внутри не накладывался кашей на нижний */
-  background-color: #1f1f24 !important; background: radial-gradient(
-    90% 85% at 50% 50%,
-    rgba(28, 28, 33, 0.99) 0%,
-    rgba(22, 22, 26, 0.72) 70%,
-    rgba(255, 255, 255, 0.14) 100%
-  ) !important;
-
-  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
-  box-shadow:
-    0 16px 34px rgba(0, 0, 0, 0.50),
-    inset 0 2px 3px rgba(255, 255, 255, 0.98),
-    inset 0 -2px 3px rgba(255, 255, 255, 0.45),
-    inset 3px 0 6px rgba(0, 180, 255, 0.50),
-    inset -3px 0 6px rgba(255, 65, 130, 0.50) !important;
-}
-
-body:not(.dark-theme) .bottom-nav.is-dragging .nav-glass-lens {
-  background-color: #f8f9fc !important; background: radial-gradient(
-    90% 85% at 50% 50%,
-    rgba(248, 249, 252, 0.99) 0%,
-    rgba(248, 249, 252, 0.76) 70%,
-    rgba(255, 255, 255, 0.95) 100%
-  ) !important;
-}
-
-/* Нижние базовые иконки остаются на месте, без дёрганья */
-.bottom-nav .nav-item,
-.bottom-nav .nav-item.active,
-body.dark-theme .bottom-nav .nav-item,
-body.dark-theme .bottom-nav .nav-item.active {
-  z-index: 2 !important;
-  transform: none !important;
-}
-
-/* Заблокированный тариф с красной обводкой и замочком (класс tariff-locked) */
-.tariff-btn.tariff-locked,
-.yota-plan-btn.tariff-locked,
-body.dark-theme #tariffGrid button.tariff-btn.tariff-locked,
-body.dark-theme button.tariff-btn.tariff-locked,
-body.dark-theme button.yota-plan-btn.tariff-locked {
-  position: relative !important;
-  pointer-events: none !important;
-  cursor: not-allowed !important;
-  border: 1.5px solid rgba(239, 68, 68, 0.72) !important;
-  box-shadow: 0 0 14px rgba(239, 68, 68, 0.16), inset 0 0 0 1px rgba(239, 68, 68, 0.12) !important;
-  opacity: 0.72 !important;
-}
-.tariff-btn.tariff-locked::before,
-.yota-plan-btn.tariff-locked::before {
-  content: "🔒";
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(239, 68, 68, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  line-height: 1;
-  z-index: 3;
-}
-/* Ровные отступы между всеми галочками и кнопками роутера в панели домашнего интернета */
-.inet-sub-panel .chk-label {
-  margin-top: 10px !important;
-}
-.inet-sub-panel .router-btns {
-  margin: 8px 0 4px !important;
-}
-/* Выделение выбранной скорости домашнего интернета в тёмной теме */
-body.dark-theme #cloneInetPanel .speed-btns button.spd-btn.active,
-body.dark-theme #tariffInetPanel .speed-btns button.spd-btn.active {
-  background: #00b956 !important;
-  background-color: #00b956 !important;
-  border-color: #00d964 !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(0, 185, 86, 0.35) !important;
-}/* Панель выбора модели роутера (3 кнопки) и подсветка активных кнопок в тёмной теме */
-.router-btns {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin: 8px 0 2px;
-}
-body.dark-theme #cloneInetPanel .speed-btns button.spd-btn.active,
-body.dark-theme #tariffInetPanel .speed-btns button.spd-btn.active,
-body.dark-theme #cloneInetPanel .router-btns button.spd-btn.active,
-body.dark-theme #tariffInetPanel .router-btns button.spd-btn.active {
-  background: #00b956 !important;
-  background-color: #00b956 !important;
-  border-color: #00d964 !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(0, 185, 86, 0.35) !important;
-}
-/* Независимый скролл каждой вкладки на 100dvh — убирает прыжки и пустоту внизу */
+/* 1. Фиксация окна Telegram + независимый 60/120 FPS скролл вкладок */
 html, body {
   position: fixed !important;
   inset: 0 !important;
@@ -2175,417 +485,419 @@ html, body {
   padding: 0 !important;
   overflow: hidden !important;
   overscroll-behavior: none !important;
+  background: var(--lg-page) !important;
+  color: var(--lg-text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Roboto", sans-serif !important;
+  letter-spacing: -0.012em;
 }
+
 .workspace-viewport {
   position: fixed !important;
   inset: 0 !important;
   width: 100% !important;
   height: var(--app-height, 100%) !important;
-  margin-left: 0 !important;
+  margin: 0 !important;
   overflow: hidden !important;
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  contain: layout style;
 }
+
 .workspace-track {
+  display: flex;
+  width: 400%;
   height: 100% !important;
   align-items: stretch !important;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
+
 .workspace-slide {
+  flex: 0 0 25%;
+  width: 25%;
+  min-width: 0;
   height: 100% !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   overscroll-behavior-y: contain !important;
   -webkit-overflow-scrolling: touch;
-  padding-left: 16px !important;
-  padding-right: 16px !important;
-  padding-top: max(14px, calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px) + 14px)) !important;
-  padding-bottom: calc(96px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) !important;
-}
-/* Сегментный переключатель срока Yota: стеклянная линза поверх кнопок без свайпа страницы */
-.yota-term-seg {
-  position: relative !important;
-  display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
-  align-items: center !important;
-  margin-top: 12px !important;
-  padding: 4px !important;
-  border-radius: 999px !important;
-  background: rgba(242, 244, 248, 0.9) !important;
-  border: 1px solid rgba(20, 20, 30, 0.08) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05) !important;
-  isolation: isolate !important;
-  touch-action: none !important;
-  user-select: none !important;
-}
-body.dark-theme .yota-term-seg {
-  background: rgba(24, 24, 28, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+  contain: layout style;
+  padding: max(14px, calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px) + 14px)) 16px calc(96px + var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) !important;
 }
 
-/* Стеклянная линза поверх текста (z-index: 3), прозрачная с синим бликом и контуром */
-.yota-term-lens {
-  position: absolute !important;
-  z-index: 3 !important;
-  top: 4px !important;
-  bottom: 4px !important;
-  left: 4px !important;
-  width: calc((100% - 8px) / 3) !important;
-  border-radius: 999px !important;
-  pointer-events: none !important;
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.35) 0%,
-    rgba(0, 170, 255, 0.14) 65%,
-    rgba(0, 170, 255, 0.06) 100%
-  ) !important;
-  border: 1.5px solid rgba(0, 170, 255, 0.75) !important;
-  box-shadow:
-    0 6px 14px rgba(0, 170, 255, 0.25),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
-    inset 0 -1.5px 2px rgba(0, 170, 255, 0.25) !important;
-  transition: transform 0.38s cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 0.2s ease !important;
-  will-change: transform;
-}
-body.dark-theme .yota-term-lens {
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(0, 170, 255, 0.18) 65%,
-    rgba(0, 170, 255, 0.08) 100%
-  ) !important;
-  border-color: rgba(56, 189, 248, 0.85) !important;
-  box-shadow:
-    0 6px 16px rgba(0, 170, 255, 0.35),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.7),
-    inset 0 -1.5px 2px rgba(56, 189, 248, 0.3) !important;
-}
-.yota-term-seg.is-dragging .yota-term-lens {
-  transition: none !important;
-  box-shadow:
-    0 10px 22px rgba(0, 170, 255, 0.45),
-    inset 0 2px 3px rgba(255, 255, 255, 0.95) !important;
+.page {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  touch-action: pan-y;
 }
 
-/* Кнопки внутри — полностью без фона и рамок, чтобы не перекрывать линзу */
-#yotaTermSeg button.yota-term-item,
-body.dark-theme #yotaTermSeg button.yota-term-item {
-  position: relative !important;
-  z-index: 2 !important;
-  border: 0 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  padding: 7px 4px !important;
-  border-radius: 999px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  color: #64748b !important;
-  cursor: pointer;
-  transition: color 0.2s ease, transform 0.2s ease !important;
+/* 2. Карточки-подложки с оригинальными бликами и неоновым контуром вкладок */
+.card {
+  position: relative;
+  background: var(--lg-surface) !important;
+  color: var(--lg-text) !important;
+  border-radius: 24px !important;
+  padding: 19px !important;
+  margin-bottom: 15px !important;
+  border: 1px solid var(--lg-line) !important;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease !important;
 }
-body.dark-theme #yotaTermSeg button.yota-term-item {
-  color: #98989f !important;
+.transfer-page-header { padding: 14px 19px !important; }
+
+#page-clone .card {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
 }
-#yotaTermSeg button.yota-term-item.active,
-body.dark-theme #yotaTermSeg button.yota-term-item.active {
-  color: #0088cc !important;
+body.dark-theme #page-clone .card {
+  border-color: rgba(52, 211, 153, 0.40) !important;
+  box-shadow: 0 8px 22px rgba(52, 211, 153, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+#page-tariffs .card {
+  border-color: rgba(0, 185, 86, 0.32) !important;
+  box-shadow: 0 6px 20px rgba(0, 185, 86, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+body.dark-theme #page-tariffs .card {
+  border-color: rgba(0, 217, 100, 0.38) !important;
+  box-shadow: 0 8px 22px rgba(0, 217, 100, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+#page-yota .card {
+  border-color: rgba(0, 170, 255, 0.32) !important;
+  box-shadow: 0 6px 20px rgba(0, 170, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+body.dark-theme #page-yota .card {
+  border-color: rgba(56, 189, 248, 0.38) !important;
+  box-shadow: 0 8px 22px rgba(0, 170, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+#page-about .card {
+  border-color: rgba(139, 92, 246, 0.32) !important;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+body.dark-theme #page-about .card {
+  border-color: rgba(167, 139, 250, 0.38) !important;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+h2 {
+  margin: 0 0 14px 0 !important;
+  font-size: 19px !important;
+  font-weight: 720 !important;
+  letter-spacing: -0.35px;
+  text-align: center;
+  color: var(--lg-text) !important;
+}
+h3 {
+  font-size: 16px !important;
   font-weight: 700 !important;
-  transform: scale(1.06) !important;
-}
-body.dark-theme #yotaTermSeg button.yota-term-item.active {
-  color: #38bdf8 !important;
+  letter-spacing: -0.25px;
+  color: var(--lg-text) !important;
 }
 
-/* Сегментные переключатели Liquid Glass с зелёной линзой (скорость ДИ и роутеры) */
-.lg-seg {
-  position: relative !important;
-  display: grid !important;
+/* 3. Капсульные заголовки со стеклянным верхним бликом и неоном */
+.page-heading-with-theme {
+  display: flex !important;
   align-items: center !important;
-  margin: 8px 0 4px !important;
-  padding: 4px !important;
+  gap: 10px !important;
+  width: 100%;
+  margin: 0 auto 14px !important;
+}
+.transfer-page-header .page-heading-with-theme { margin-bottom: 0 !important; }
+
+.page-title-strip {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 6px 16px 6px 8px !important;
   border-radius: 999px !important;
-  background: rgba(242, 244, 248, 0.9) !important;
-  border: 1px solid rgba(20, 20, 30, 0.08) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05) !important;
-  isolation: isolate !important;
-  touch-action: none !important;
-  user-select: none !important;
-}
-.lg-seg-2 { grid-template-columns: repeat(2, 1fr) !important; }
-.lg-seg-3 { grid-template-columns: repeat(3, 1fr) !important; } .lg-seg[style*="display:none"], .lg-seg[style*="display: none"] { display: none !important; }
-
-body.dark-theme .lg-seg {
-  background: rgba(24, 24, 28, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5) !important;
-}
-
-.lg-seg-lens {
-  position: absolute !important;
-  z-index: 3 !important;
-  top: 4px !important;
-  bottom: 4px !important;
-  left: 4px !important;
-  border-radius: 999px !important;
-  pointer-events: none !important;
-  transition: transform 0.38s cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 0.2s ease !important;
-  will-change: transform;
-}
-.lg-seg-2 .lg-seg-lens { width: calc((100% - 8px) / 2) !important; }
-.lg-seg-3 .lg-seg-lens { width: calc((100% - 8px) / 3) !important; }
-
-/* Зелёная стеклянная линза */
-.lg-seg-green .lg-seg-lens {
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.35) 0%,
-    rgba(0, 185, 86, 0.16) 65%,
-    rgba(0, 185, 86, 0.07) 100%
-  ) !important;
-  border: 1.5px solid rgba(0, 185, 86, 0.78) !important;
-  box-shadow:
-    0 6px 14px rgba(0, 185, 86, 0.25),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
-    inset 0 -1.5px 2px rgba(0, 185, 86, 0.25) !important;
-}
-body.dark-theme .lg-seg-green .lg-seg-lens {
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(0, 217, 100, 0.20) 65%,
-    rgba(0, 217, 100, 0.09) 100%
-  ) !important;
-  border-color: rgba(0, 217, 100, 0.85) !important;
-  box-shadow:
-    0 6px 16px rgba(0, 217, 100, 0.35),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.7),
-    inset 0 -1.5px 2px rgba(0, 217, 100, 0.3) !important;
-}
-.lg-seg.is-dragging .lg-seg-lens {
-  transition: none !important;
-  box-shadow:
-    0 10px 22px rgba(0, 217, 100, 0.45),
-    inset 0 2px 3px rgba(255, 255, 255, 0.95) !important;
-}
-
-.lg-seg button.lg-seg-item,
-body.dark-theme .lg-seg button.lg-seg-item {
-  position: relative !important;
-  z-index: 2 !important;
-  border: 0 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  padding: 7px 4px !important;
-  border-radius: 999px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  color: #64748b !important;
-  cursor: pointer;
-  transition: color 0.2s ease, transform 0.2s ease !important;
-}
-body.dark-theme .lg-seg button.lg-seg-item {
-  color: #98989f !important;
-}
-.lg-seg-green button.lg-seg-item.active {
-  color: #059669 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  color: #111114 !important;
+  font-size: 16px !important;
   font-weight: 700 !important;
-  transform: scale(1.04) !important;
 }
-body.dark-theme .lg-seg-green button.lg-seg-item.active {
-  color: #00d964 !important;
-}/* Неоновая стеклянная обводка и свечение заголовков страниц (как у линз переключателей) */
+body.dark-theme .page-title-strip { color: #f5f5f7 !important; }
 
-/* 1. Зелёное свечение для МегаФона и Клонирования */
-.clone-title-strip,
-.megafon-title-strip {
-  border: 1.5px solid rgba(0, 185, 86, 0.78) !important;
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(0, 185, 86, 0.14) 65%,
-    rgba(245, 245, 248, 0.9) 100%
-  ) !important;
-  box-shadow:
-    0 6px 16px rgba(0, 185, 86, 0.22),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
-    inset 0 -1.5px 2px rgba(0, 185, 86, 0.22) !important;
-}
+.strip-title-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-body.dark-theme .clone-title-strip,
-body.dark-theme .megafon-title-strip {
-  border: 1.5px solid rgba(0, 217, 100, 0.85) !important;
-  background-color: #17171a !important;
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(0, 217, 100, 0.16) 65%,
-    rgba(23, 23, 26, 0.95) 100%
-  ) !important;
-  box-shadow:
-    0 6px 18px rgba(0, 217, 100, 0.32),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
-    inset 0 -1.5px 2px rgba(0, 217, 100, 0.28) !important;
-}
-
-/* 2. Синее свечение для Yota */
-.yota-title-strip {
-  border: 1.5px solid rgba(0, 170, 255, 0.78) !important;
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(0, 170, 255, 0.14) 65%,
-    rgba(245, 245, 248, 0.9) 100%
-  ) !important;
-  box-shadow:
-    0 6px 16px rgba(0, 170, 255, 0.22),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
-    inset 0 -1.5px 2px rgba(0, 170, 255, 0.22) !important;
-}
-
-body.dark-theme .yota-title-strip {
-  border: 1.5px solid rgba(56, 189, 248, 0.85) !important;
-  background-color: #17171a !important;
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(0, 170, 255, 0.18) 65%,
-    rgba(23, 23, 26, 0.95) 100%
-  ) !important;
-  box-shadow:
-    0 6px 18px rgba(0, 170, 255, 0.35),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
-    inset 0 -1.5px 2px rgba(56, 189, 248, 0.3) !important;
-}
-/* 3. Фиолетовое свечение для «О приложении» */
-.about-title-strip {
-  border: 1.5px solid rgba(139, 92, 246, 0.78) !important;
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(139, 92, 246, 0.14) 65%,
-    rgba(245, 245, 248, 0.9) 100%
-  ) !important;
-  box-shadow:
-    0 6px 16px rgba(139, 92, 246, 0.22),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
-    inset 0 -1.5px 2px rgba(139, 92, 246, 0.22) !important;
-}
-
-body.dark-theme .about-title-strip {
-  border: 1.5px solid rgba(167, 139, 250, 0.85) !important;
-  background-color: #17171a !important;
-  background: radial-gradient(
-    80% 45% at 50% 10%,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(139, 92, 246, 0.18) 65%,
-    rgba(23, 23, 26, 0.95) 100%
-  ) !important;
-  box-shadow:
-    0 6px 18px rgba(139, 92, 246, 0.35),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
-    inset 0 -1.5px 2px rgba(167, 139, 250, 0.3) !important;
-}
-
-/* 4. Усиленное изумрудное свечение для «Копирования Тарифа» */
+/* Изумрудный заголовок Клона */
 .clone-title-strip {
   border: 1.5px solid rgba(16, 185, 129, 0.82) !important;
-  box-shadow:
-    0 6px 16px rgba(16, 185, 129, 0.24),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
-    inset 0 -1.5px 2px rgba(16, 185, 129, 0.24) !important;
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.45) 0%, rgba(16, 185, 129, 0.14) 65%, rgba(245, 245, 248, 0.92) 100%) !important;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.24), inset 0 1.5px 2px rgba(255, 255, 255, 0.9), inset 0 -1.5px 2px rgba(16, 185, 129, 0.24) !important;
 }
-
 body.dark-theme .clone-title-strip {
-  border: 1.5px solid rgba(52, 211, 153, 0.88) !important;
-  box-shadow:
-    0 6px 18px rgba(52, 211, 153, 0.34),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
-    inset 0 -1.5px 2px rgba(52, 211, 153, 0.3) !important;
+  border-color: rgba(52, 211, 153, 0.88) !important;
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.16) 0%, rgba(52, 211, 153, 0.16) 65%, rgba(23, 23, 26, 0.96) 100%) !important;
+  box-shadow: 0 6px 18px rgba(52, 211, 153, 0.34), inset 0 1.5px 2px rgba(255, 255, 255, 0.55), inset 0 -1.5px 2px rgba(52, 211, 153, 0.3) !important;
 }
-/* 1. Фиолетовое неоновое свечение карточек тарифов с МегаСемьёй */
-#tariffGrid button.tariff-btn.ms-highlight,
-body.dark-theme #tariffGrid button.tariff-btn.ms-highlight {
+
+/* Зелёный заголовок МегаФона */
+.megafon-title-strip {
+  border: 1.5px solid rgba(0, 185, 86, 0.78) !important;
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.45) 0%, rgba(0, 185, 86, 0.14) 65%, rgba(245, 245, 248, 0.92) 100%) !important;
+  box-shadow: 0 6px 16px rgba(0, 185, 86, 0.22), inset 0 1.5px 2px rgba(255, 255, 255, 0.9), inset 0 -1.5px 2px rgba(0, 185, 86, 0.22) !important;
+}
+body.dark-theme .megafon-title-strip {
+  border-color: rgba(0, 217, 100, 0.85) !important;
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.16) 0%, rgba(0, 217, 100, 0.16) 65%, rgba(23, 23, 26, 0.96) 100%) !important;
+  box-shadow: 0 6px 18px rgba(0, 217, 100, 0.32), inset 0 1.5px 2px rgba(255, 255, 255, 0.55), inset 0 -1.5px 2px rgba(0, 217, 100, 0.28) !important;
+}
+
+/* Синий заголовок Yota */
+.yota-title-strip {
+  border: 1.5px solid rgba(0, 170, 255, 0.78) !important;
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.45) 0%, rgba(0, 170, 255, 0.14) 65%, rgba(245, 245, 248, 0.92) 100%) !important;
+  box-shadow: 0 6px 16px rgba(0, 170, 255, 0.22), inset 0 1.5px 2px rgba(255, 255, 255, 0.9), inset 0 -1.5px 2px rgba(0, 170, 255, 0.22) !important;
+}
+body.dark-theme .yota-title-strip {
+  border-color: rgba(56, 189, 248, 0.85) !important;
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.16) 0%, rgba(0, 170, 255, 0.18) 65%, rgba(23, 23, 26, 0.96) 100%) !important;
+  box-shadow: 0 6px 18px rgba(0, 170, 255, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.55), inset 0 -1.5px 2px rgba(56, 189, 248, 0.3) !important;
+}
+
+/* Фиолетовый заголовок О приложении */
+.about-title-strip {
   border: 1.5px solid rgba(139, 92, 246, 0.78) !important;
-  box-shadow:
-    0 5px 15px rgba(139, 92, 246, 0.22),
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.65),
-    inset 0 -1px 1.5px rgba(139, 92, 246, 0.22) !important;
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.45) 0%, rgba(139, 92, 246, 0.14) 65%, rgba(245, 245, 248, 0.92) 100%) !important;
+  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.22), inset 0 1.5px 2px rgba(255, 255, 255, 0.9), inset 0 -1.5px 2px rgba(139, 92, 246, 0.22) !important;
 }
-
-body.dark-theme #tariffGrid button.tariff-btn.ms-highlight {
+body.dark-theme .about-title-strip {
   border-color: rgba(167, 139, 250, 0.85) !important;
-  box-shadow:
-    0 6px 18px rgba(139, 92, 246, 0.32),
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.35),
-    inset 0 -1px 1.5px rgba(167, 139, 250, 0.28) !important;
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.16) 0%, rgba(139, 92, 246, 0.18) 65%, rgba(23, 23, 26, 0.96) 100%) !important;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.55), inset 0 -1.5px 2px rgba(167, 139, 250, 0.3) !important;
 }
 
-#tariffGrid button.tariff-btn.ms-highlight.selected,
-body.dark-theme #tariffGrid button.tariff-btn.ms-highlight.selected {
-  box-shadow:
-    0 8px 22px rgba(139, 92, 246, 0.48),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.5) !important;
+.strip-badge {
+  width: 32px; height: 32px; border-radius: 50%; flex: 0 0 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 800; color: #ffffff;
+}
+.badge-mf { background: #00b956; box-shadow: 0 0 12px rgba(0, 185, 86, 0.45); }
+.badge-yota { background: #00aaff; box-shadow: 0 0 12px rgba(0, 170, 255, 0.45); }
+.badge-about { background: #8b5cf6; box-shadow: 0 0 12px rgba(139, 92, 246, 0.45); }
+
+.theme-circle-btn {
+  width: 48px !important; height: 48px !important; flex: 0 0 48px !important;
+  padding: 0 !important; border-radius: 50% !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  background: #f5f5f8 !important; border: 1px solid rgba(20, 20, 30, 0.08) !important;
+  box-shadow: 0 2px 8px rgba(20, 25, 40, 0.05) !important;
+  cursor: pointer; transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.theme-circle-btn:active { transform: scale(0.94); }
+body.dark-theme .theme-circle-btn {
+  background: #17171a !important; border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+.theme-circle-btn .theme-toggle-thumb {
+  position: static !important; transform: none !important; background: transparent !important;
+  box-shadow: none !important; width: auto !important; height: auto !important;
+  font-size: 20px !important; color: #f59e0b !important;
+}
+body.dark-theme .theme-circle-btn .theme-toggle-thumb { color: #f5f5f7 !important; }
+
+/* 4. Поля ввода, чекбоксы (с исправленным SVG) и блоки калькулятора */
+input[type="number"], input[type="text"], textarea, select {
+  width: 100%; min-height: 48px;
+  background: var(--lg-surface-2) !important;
+  color: var(--lg-text) !important;
+  border: 1px solid var(--lg-line) !important;
+  border-radius: 14px !important;
+  padding: 13px 14px !important;
+  margin-bottom: 10px; outline: none;
+  font: 500 16px -apple-system, BlinkMacSystemFont, sans-serif !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+input[type="number"]:focus, select:focus {
+  border-color: var(--lg-green) !important;
+  box-shadow: 0 0 0 3px rgba(0, 168, 79, 0.12) !important;
+}
+input:disabled { opacity: 0.55; }
+
+.pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 10px; }
+.pkg-box {
+  background: var(--lg-surface-2) !important;
+  border: 1px solid var(--lg-line) !important;
+  border-radius: 17px !important;
+  padding: 12px !important;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.pkg-box input[type="number"] { padding: 10px !important; margin-bottom: 6px; }
+.pkg-limit-note { font-size: 11px; color: var(--lg-muted) !important; font-weight: 500; }
+
+.chk-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--lg-text);
+  cursor: pointer; user-select: none;
+}
+.inet-sub-panel .chk-label { margin-top: 10px !important; }
+
+input[type="checkbox"] {
+  -webkit-appearance: none !important; appearance: none !important;
+  width: 19px !important; height: 19px !important; min-width: 19px !important;
+  margin: 0 !important; border-radius: 5px !important;
+  border: 1.5px solid #aeb3bd !important; background: #ffffff !important;
+  box-shadow: inset 0 1px 2px rgba(20, 25, 35, 0.08) !important;
+  vertical-align: middle !important; cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+}
+input[type="checkbox"]:active { transform: scale(0.92); }
+input[type="checkbox"]:checked {
+  background-color: #0b9f72 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 20 20'%3E%3Cpath d='m4 10 4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position: center !important; background-repeat: no-repeat !important; background-size: 15px 15px !important;
+  border-color: #0b9f72 !important;
+}
+body.dark-theme input[type="checkbox"] { background-color: #292a2f !important; border-color: #777a83 !important; }
+body.dark-theme input[type="checkbox"]:checked { background-color: #0b9f72 !important; border-color: #0b9f72 !important; }
+
+.limit-toast {
+  display: none; background: #fef2f2; border: 1px solid #fecaca; color: #dc2626;
+  font-size: 12px; font-weight: 600; padding: 7px 10px; border-radius: 9px; margin-bottom: 10px; text-align: center;
+}
+body.dark-theme .limit-toast { background: #3a2028 !important; border-color: #7f3444 !important; color: #fecdd3 !important; }
+
+.sms-fixed-note {
+  font-size: 12px; color: var(--lg-muted) !important;
+  background: rgba(0, 168, 79, 0.08) !important;
+  border-radius: 13px; padding: 11px 12px !important;
+  text-align: center; margin-bottom: 10px; font-weight: 500;
 }
 
-/* 2. Контурное свечение карточек-подложек (.card) в цвет каждой вкладки */
-
-/* МегаФон и Клонирование — мягкий зелёный контур */
-#page-tariffs .card,
-#page-clone .card {
-  border: 1px solid rgba(0, 185, 86, 0.32) !important;
-  box-shadow:
-    0 6px 24px rgba(0, 185, 86, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+.result {
+  background: var(--lg-surface-2) !important;
+  border: 1px solid var(--lg-line) !important;
+  border-radius: 17px !important;
+  color: var(--lg-text) !important;
+  padding: 15px !important; font-size: 15px; line-height: 1.5;
 }
+.clone-res { margin-top: 10px; background: rgba(0, 168, 79, 0.08) !important; border-color: rgba(0, 168, 79, 0.25) !important; }
 
-body.dark-theme #page-tariffs .card,
-body.dark-theme #page-clone .card {
-  border: 1px solid rgba(0, 217, 100, 0.38) !important;
-  box-shadow:
-    0 8px 26px rgba(0, 217, 100, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+.clone-accordion {
+  width: 100%; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 14px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #34d399 100%);
+  color: #ffffff !important; font: inherit; font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  box-shadow: 0 6px 18px rgba(4, 120, 87, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease;
 }
+.clone-accordion:active { transform: scale(0.985); }
+body.dark-theme .clone-accordion {
+  background: #17171b !important; border-color: #303036 !important; box-shadow: none !important;
+}
+.clone-accordion span { font-size: 20px; line-height: 1; }
+.clone-optional-panel[hidden] { display: none; }
+.clone-optional-panel { margin-top: 12px; }
+.clone-always-options { margin-top: 14px; }
 
-/* Yota — мягкий синий контур */
-#page-yota .card {
-  border: 1px solid rgba(0, 170, 255, 0.32) !important;
-  box-shadow:
-    0 6px 24px rgba(0, 170, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+/* Модификаторы (МегаСемья, ДИ, Автоплатёж, Yota Просто) */
+.ms-toggle-box, .inet-toggle-box, .autopay-toggle-box, .yota-opt-box {
+  border-radius: 17px !important; padding: 13px !important; margin-bottom: 10px;
+  border: 1px solid var(--lg-line) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
+.ms-toggle-box { display: flex; flex-direction: column; align-items: stretch; background: rgba(128, 80, 216, 0.08) !important; cursor: pointer; }
+.ms-toggle-left, .inet-toggle-head, .autopay-toggle-left, .yota-opt-left { display: flex; align-items: center; gap: 10px; }
+.inet-toggle-head, .autopay-toggle-box, .yota-opt-box { cursor: pointer; user-select: none; }
+.autopay-toggle-box, .yota-opt-box { display: flex; align-items: center; }
+.ms-toggle-title { font-size: 15px; font-weight: 700; color: var(--lg-purple) !important; }
+.ms-toggle-sub, .inet-toggle-sub, .autopay-toggle-sub { font-size: 11px; color: var(--lg-muted) !important; font-weight: 500; margin-top: 2px; }
+.ms-count-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 0 29px; font-size: 13px; font-weight: 600; }
+.ms-count-row select { width: auto; min-width: 145px; padding: 8px 10px !important; margin-bottom: 0; }
 
-body.dark-theme #page-yota .card {
-  border: 1px solid rgba(56, 189, 248, 0.38) !important;
-  box-shadow:
-    0 8px 26px rgba(0, 170, 255, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-}
+.inet-toggle-box { background: rgba(22, 141, 224, 0.08) !important; }
+.inet-toggle-title { font-size: 15px; font-weight: 700; color: var(--lg-blue) !important; }
+.inet-sub-panel { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--lg-line); }
 
-/* О приложении — мягкий фиолетовый контур */
-#page-about .card {
-  border: 1px solid rgba(139, 92, 246, 0.32) !important;
-  box-shadow:
-    0 6px 24px rgba(139, 92, 246, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
-}
+.autopay-toggle-box { background: rgba(0, 168, 79, 0.07) !important; }
+.autopay-toggle-title { font-size: 15px; font-weight: 700; color: #854d0e; }
 
-body.dark-theme #page-about .card {
-  border: 1px solid rgba(167, 139, 250, 0.38) !important;
-  box-shadow:
-    0 8px 26px rgba(139, 92, 246, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-}
-/* Убираем белый диагональный блик на выбранных карточках тарифов */
-.tariff-btn::after,
-.yota-plan-btn::after,
-.tariff-btn.selected::after,
-.yota-plan-btn.selected::after {
-  display: none !important;
-  content: none !important;
-  opacity: 0 !important;
-}
+.yota-opt-box { background: #eff8ff; border-color: #bae6fd !important; }
+.yota-opt-title { font-size: 15px; font-weight: 700; color: #0369a1; }
+.yota-opt-sub { font-size: 11px; color: #0284c7; font-weight: 500; margin-top: 2px; }
 
-/* 1. Обычный тариф МегаФон при выборе — деликатная зелёная заливка */
+body.dark-theme .ms-toggle-box, body.dark-theme .inet-toggle-box, body.dark-theme .autopay-toggle-box, body.dark-theme .yota-opt-box {
+  background: #17171b !important; border-color: #303036 !important; box-shadow: none !important;
+}
+body.dark-theme .autopay-toggle-title { color: #fde68a !important; }
+body.dark-theme .autopay-toggle-sub { color: #facc15 !important; }
+body.dark-theme .yota-opt-title { color: #38bdf8 !important; }
+body.dark-theme .yota-opt-sub { color: var(--lg-muted) !important; }
+
+/* Блоки расчётов и кнопки баннеров */
+.no-ab-box { background: #ffffff; border: 1.5px solid #fecaca; border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; }
+body.dark-theme .no-ab-box { background: #1c171a !important; border-color: #5c2b35 !important; }
+.no-ab-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #991b1b; letter-spacing: 0.4px; margin-bottom: 8px; }
+body.dark-theme .no-ab-title { color: #fda4af !important; }
+.no-ab-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; }
+.no-ab-ap { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+body.dark-theme .no-ab-ap, body.dark-theme .save-badge { background: #162920 !important; border-color: #285e43 !important; color: #86efac !important; }
+.ab-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #1e40af; letter-spacing: 0.4px; margin-bottom: 10px; }
+body.dark-theme .ab-section-title { color: #93c5fd !important; }
+.res-block { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--lg-line); }
+.res-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.res-main-line { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; }
+.price { font-weight: 700; color: #1d4ed8; font-size: 18px; white-space: nowrap; }
+body.dark-theme .price { color: var(--lg-green) !important; }
+.sub-sum { font-size: 14px; color: var(--lg-muted) !important; font-weight: 500; }
+.start-price { font-weight: 700; color: #dc2626; font-size: 18px; white-space: nowrap; }
+.monthly-price, .clone-price { font-weight: 700; color: var(--lg-green) !important; font-size: 16px; white-space: nowrap; }
+.save-badge { display: block; background: #dcfce7; color: #15803d; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
+.warn-min { color: #dc2626; font-size: 13px; font-weight: 600; margin-top: 6px; }
+
+.banner-trigger-btn {
+  width: 100%; min-height: 43px; margin-top: 8px; padding: 12px !important;
+  background: linear-gradient(135deg, #00b956, #008a3e) !important;
+  color: #ffffff !important; border: none !important; border-radius: 14px !important;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  box-shadow: 0 5px 14px rgba(0, 168, 79, 0.22);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.banner-trigger-btn:active { transform: scale(0.975); }
+.banner-trigger-btn.red-btn { background: linear-gradient(135deg, #ef4444, #dc2626) !important; box-shadow: 0 5px 14px rgba(220, 38, 38, 0.22); }
+
+/* 5. Сетка и карточки тарифов (с пружинным откликом, свечением МегаСемьи и чистой цветной заливкой) */
+.tariff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.yota-plan-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+.tariff-btn, .yota-plan-btn {
+  position: relative;
+  background: var(--lg-surface) !important;
+  color: var(--lg-text) !important;
+  border: 1px solid var(--lg-line) !important;
+  border-radius: 19px !important;
+  padding: 14px !important;
+  min-height: 86px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(31, 41, 55, 0.04);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+.tariff-btn::after, .yota-plan-btn::after { display: none !important; content: none !important; }
+.tariff-btn:active, .yota-plan-btn:active { transform: scale(0.975) !important; }
+
+.t-name, .yota-plan-name { color: var(--lg-text) !important; font-size: 14px !important; font-weight: 700 !important; margin-bottom: 3px; letter-spacing: -0.02em; }
+.t-price { font-size: 15px; font-weight: 700; color: var(--lg-green) !important; font-variant-numeric: tabular-nums; }
+.t-specs, .yota-plan-specs { font-size: 11px !important; color: var(--lg-muted) !important; margin-top: 3px; line-height: 1.4; }
+.yota-plan-btn { border-left: 3px solid var(--lg-blue) !important; }
+.yota-plan-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.yota-plan-name { font-size: 16px !important; font-weight: 800 !important; }
+.yota-plan-price { color: var(--lg-blue) !important; font-size: 18px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Обычный тариф МегаФон при выборе — деликатная зелёная заливка */
 #page-tariffs .tariff-btn:not(.ms-highlight).selected {
   background: rgba(0, 185, 86, 0.13) !important;
   border: 1.5px solid rgba(0, 185, 86, 0.72) !important;
@@ -2593,23 +905,37 @@ body.dark-theme #page-about .card {
 }
 body.dark-theme #page-tariffs button.tariff-btn:not(.ms-highlight).selected {
   background: rgba(0, 217, 100, 0.16) !important;
-  background-color: rgba(0, 217, 100, 0.16) !important;
   border: 1.5px solid rgba(0, 217, 100, 0.78) !important;
   box-shadow: 0 6px 18px rgba(0, 217, 100, 0.24) !important;
 }
 
-/* 2. Фиолетовый тариф (МегаСемья) при выборе — более выраженная фиолетовая заливка */
+/* Фиолетовые тарифы (МегаСемья) — неоновое свечение и плотная фиолетовая заливка при выборе */
+#tariffGrid button.tariff-btn.ms-highlight,
+body.dark-theme #tariffGrid button.tariff-btn.ms-highlight {
+  border: 1.5px solid rgba(139, 92, 246, 0.78) !important;
+  box-shadow: 0 5px 15px rgba(139, 92, 246, 0.20), inset 0 1px 1.5px rgba(255, 255, 255, 0.65), inset 0 -1px 1.5px rgba(139, 92, 246, 0.22) !important;
+}
+body.dark-theme #tariffGrid button.tariff-btn.ms-highlight {
+  border-color: rgba(167, 139, 250, 0.85) !important;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.30), inset 0 1px 1.5px rgba(255, 255, 255, 0.35), inset 0 -1px 1.5px rgba(167, 139, 250, 0.28) !important;
+}
 #tariffGrid .tariff-btn.ms-highlight.selected {
   background: rgba(139, 92, 246, 0.20) !important;
-  border-color: rgba(139, 92, 246, 0.9) !important;
+  border-color: rgba(139, 92, 246, 0.92) !important;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35) !important;
 }
 body.dark-theme #tariffGrid button.tariff-btn.ms-highlight.selected {
   background: rgba(139, 92, 246, 0.26) !important;
-  background-color: rgba(139, 92, 246, 0.26) !important;
   border-color: rgba(167, 139, 250, 0.95) !important;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.45) !important;
+}
+.ms-tag {
+  display: inline-block; background: rgba(139, 92, 246, 0.16) !important;
+  color: var(--lg-purple) !important; font-size: 10px; font-weight: 700;
+  padding: 3px 8px !important; border-radius: 999px !important; margin-top: 6px; width: fit-content;
 }
 
-/* 3. Тариф Yota («Просто») при выборе — полупрозрачная голубая заливка */
+/* Тариф Yota («Просто») при выборе — полупрозрачная голубая заливка */
 #page-yota .yota-plan-btn.selected {
   background: rgba(0, 170, 255, 0.14) !important;
   border: 1.5px solid rgba(0, 170, 255, 0.78) !important;
@@ -2617,245 +943,562 @@ body.dark-theme #tariffGrid button.tariff-btn.ms-highlight.selected {
 }
 body.dark-theme #page-yota button.yota-plan-btn.selected {
   background: rgba(0, 170, 255, 0.18) !important;
-  background-color: rgba(0, 170, 255, 0.18) !important;
   border: 1.5px solid rgba(56, 189, 248, 0.85) !important;
   box-shadow: 0 6px 18px rgba(0, 170, 255, 0.26) !important;
 }
-/* Неоновая рамка нижней панели навигации с плавной сменой цвета под активную вкладку */
-body:not(.dark-theme) .bottom-nav,
-body.dark-theme .bottom-nav {
-  transition: transform .35s cubic-bezier(.2, .8, .2, 1),
-              opacity .25s ease,
-              border-color .45s ease,
-              box-shadow .45s ease !important;
+
+/* Заблокированный тариф с красной обводкой и замочком */
+.tariff-btn.tariff-locked, .yota-plan-btn.tariff-locked {
+  pointer-events: none !important; opacity: 0.72 !important;
+  border: 1.5px solid rgba(239, 68, 68, 0.72) !important;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.16) !important;
+}
+.tariff-btn.tariff-locked::before, .yota-plan-btn.tariff-locked::before {
+  content: "🔒"; position: absolute; top: 8px; right: 8px; width: 24px; height: 24px;
+  border-radius: 50%; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.55);
+  display: flex; align-items: center; justify-content: center; font-size: 12px;
 }
 
-/* 1. Клонирование — изумрудно-зелёное свечение */
+/* 6. Сегментные переключатели Liquid Glass с пружинящими линзами (Yota 3/6/12 мес. + Скорость ДИ + Роутеры) */
+.yota-term-seg, .lg-seg {
+  position: relative !important;
+  display: grid !important;
+  align-items: center !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(242, 244, 248, 0.9) !important;
+  border: 1px solid rgba(20, 20, 30, 0.08) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  isolation: isolate !important;
+  touch-action: none !important;
+  user-select: none !important;
+}
+.yota-term-seg { grid-template-columns: repeat(3, 1fr) !important; margin-top: 12px !important; }
+.lg-seg { margin: 8px 0 4px !important; }
+.lg-seg-2 { grid-template-columns: repeat(2, 1fr) !important; }
+.lg-seg-3 { grid-template-columns: repeat(3, 1fr) !important; }
+.lg-seg[style*="display:none"], .lg-seg[style*="display: none"] { display: none !important; }
+
+body.dark-theme .yota-term-seg, body.dark-theme .lg-seg {
+  background: rgba(24, 24, 28, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+.yota-term-lens, .lg-seg-lens {
+  position: absolute !important; z-index: 3 !important;
+  top: 4px !important; bottom: 4px !important; left: 4px !important;
+  border-radius: 999px !important; pointer-events: none !important;
+  transition: transform 0.38s cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 0.2s ease !important;
+}
+.yota-term-lens, .lg-seg-3 .lg-seg-lens { width: calc((100% - 8px) / 3) !important; }
+.lg-seg-2 .lg-seg-lens { width: calc((100% - 8px) / 2) !important; }
+
+.yota-term-lens {
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.35) 0%, rgba(0, 170, 255, 0.14) 65%, rgba(0, 170, 255, 0.06) 100%) !important;
+  border: 1.5px solid rgba(0, 170, 255, 0.78) !important;
+  box-shadow: 0 6px 14px rgba(0, 170, 255, 0.25), inset 0 1.5px 2px rgba(255, 255, 255, 0.9), inset 0 -1.5px 2px rgba(0, 170, 255, 0.25) !important;
+}
+body.dark-theme .yota-term-lens {
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.22) 0%, rgba(0, 170, 255, 0.18) 65%, rgba(0, 170, 255, 0.08) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.85) !important;
+  box-shadow: 0 6px 16px rgba(0, 170, 255, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.7), inset 0 -1.5px 2px rgba(56, 189, 248, 0.3) !important;
+}
+
+.lg-seg-green .lg-seg-lens {
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.35) 0%, rgba(0, 185, 86, 0.16) 65%, rgba(0, 185, 86, 0.07) 100%) !important;
+  border: 1.5px solid rgba(0, 185, 86, 0.78) !important;
+  box-shadow: 0 6px 14px rgba(0, 185, 86, 0.25), inset 0 1.5px 2px rgba(255, 255, 255, 0.9), inset 0 -1.5px 2px rgba(0, 185, 86, 0.25) !important;
+}
+body.dark-theme .lg-seg-green .lg-seg-lens {
+  background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.22) 0%, rgba(0, 217, 100, 0.20) 65%, rgba(0, 217, 100, 0.09) 100%) !important;
+  border-color: rgba(0, 217, 100, 0.85) !important;
+  box-shadow: 0 6px 16px rgba(0, 217, 100, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.7), inset 0 -1.5px 2px rgba(0, 217, 100, 0.3) !important;
+}
+
+.yota-term-seg.is-dragging .yota-term-lens,
+.lg-seg.is-dragging .lg-seg-lens { transition: none !important; }
+
+#yotaTermSeg button.yota-term-item,
+.lg-seg button.lg-seg-item,
+body.dark-theme #yotaTermSeg button.yota-term-item,
+body.dark-theme .lg-seg button.lg-seg-item {
+  position: relative !important; z-index: 2 !important;
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+  padding: 7px 4px !important; border-radius: 999px !important;
+  font-size: 13px !important; font-weight: 600 !important; color: var(--lg-muted) !important;
+  cursor: pointer; transition: color 0.2s ease, transform 0.2s ease !important;
+}
+#yotaTermSeg button.yota-term-item.active { color: #0088cc !important; font-weight: 700 !important; transform: scale(1.05) !important; }
+body.dark-theme #yotaTermSeg button.yota-term-item.active { color: #38bdf8 !important; }
+.lg-seg-green button.lg-seg-item.active { color: #059669 !important; font-weight: 700 !important; transform: scale(1.04) !important; }
+body.dark-theme .lg-seg-green button.lg-seg-item.active { color: #00d964 !important; }
+
+/* 7. Вкладка «О приложении» */
+.about-content { font-size: 14px; line-height: 1.65; }
+.about-content p, .about-content li { color: var(--lg-muted) !important; }
+.about-sources { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 10px; }
+.about-sources a { color: var(--lg-blue) !important; overflow-wrap: anywhere; }
+.app-version-footer { text-align: center; font-size: 11px; color: var(--lg-muted) !important; }
+.yota-changelog {
+  margin-top: 10px; background: var(--lg-surface-2) !important;
+  border: 1px solid var(--lg-line) !important; border-radius: 17px !important; overflow: hidden;
+}
+.yota-changelog summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 15px; font-size: 14px; font-weight: 700; color: var(--lg-text) !important; cursor: pointer;
+}
+.yota-changelog summary::-webkit-details-marker { display: none; }
+.yota-changelog summary::after { content: '+'; color: var(--lg-purple); font-size: 20px; }
+.yota-changelog[open] summary::after { content: '−'; }
+.yota-changelog-content { padding: 0 15px 15px; font-size: 12px; line-height: 1.55; color: var(--lg-muted) !important; }
+.yota-changelog-version { color: var(--lg-text) !important; font-weight: 800; margin: 8px 0 4px; }
+
+/* 8. Нижняя панель навигации с неоновой рамкой, хроматической линзой и пружинной анимацией */
+.bottom-nav {
+  position: fixed !important;
+  left: 18px !important; right: 18px !important;
+  bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  width: auto !important; max-width: 520px !important;
+  min-height: 66px !important; padding: 5px !important; gap: 3px !important;
+  margin: 0 auto !important;
+  display: flex !important; align-items: stretch !important; justify-content: space-around !important;
+  border-radius: 34px !important;
+  background: rgba(248, 249, 252, 0.82) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+  backdrop-filter: blur(8px) saturate(140%) !important;
+  border: 1.5px solid rgba(0, 185, 86, 0.72) !important;
+  box-shadow: 0 10px 28px rgba(0, 185, 86, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transform: translate3d(0, 0, 0) !important;
+  overflow: visible !important; isolation: isolate !important; z-index: 1000 !important;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease !important;
+}
+body.dark-theme .bottom-nav {
+  background: rgba(24, 24, 28, 0.82) !important;
+  border-color: rgba(0, 217, 100, 0.78) !important;
+  box-shadow: 0 10px 30px rgba(0, 217, 100, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+.bottom-nav.nav-hidden { transform: translate3d(0, calc(100% + 24px), 0) !important; pointer-events: none; }
+
+/* Цвет рамки нижней панели под активную вкладку */
 body:not(.dark-theme) .bottom-nav.nav-theme-clone {
-  border: 1.5px solid rgba(16, 185, 129, 0.72) !important;
-  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(16, 185, 129, 0.75) !important;
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 body.dark-theme .bottom-nav.nav-theme-clone {
-  border: 1.5px solid rgba(52, 211, 153, 0.78) !important;
-  box-shadow: 0 12px 34px rgba(52, 211, 153, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.82) !important;
+  box-shadow: 0 10px 30px rgba(52, 211, 153, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
-
-/* 2. МегаФон — фирменное зелёное свечение */
-body:not(.dark-theme) .bottom-nav, body:not(.dark-theme) .bottom-nav.nav-theme-tariffs {
-  border: 1.5px solid rgba(0, 185, 86, 0.72) !important;
-  box-shadow: 0 12px 32px rgba(0, 185, 86, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-}
-body.dark-theme .bottom-nav, body.dark-theme .bottom-nav.nav-theme-tariffs {
-  border: 1.5px solid rgba(0, 217, 100, 0.78) !important;
-  box-shadow: 0 12px 34px rgba(0, 217, 100, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-}
-
-/* 3. Yota — фирменное голубое свечение */
 body:not(.dark-theme) .bottom-nav.nav-theme-yota {
-  border: 1.5px solid rgba(0, 170, 255, 0.72) !important;
-  box-shadow: 0 12px 32px rgba(0, 170, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 170, 255, 0.75) !important;
+  box-shadow: 0 10px 28px rgba(0, 170, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 body.dark-theme .bottom-nav.nav-theme-yota {
-  border: 1.5px solid rgba(56, 189, 248, 0.80) !important;
-  box-shadow: 0 12px 34px rgba(0, 170, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.82) !important;
+  box-shadow: 0 10px 30px rgba(0, 170, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
-
-/* 4. О приложении — фиолетовое свечение */
 body:not(.dark-theme) .bottom-nav.nav-theme-about {
-  border: 1.5px solid rgba(139, 92, 246, 0.72) !important;
-  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(139, 92, 246, 0.75) !important;
+  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 body.dark-theme .bottom-nav.nav-theme-about {
-  border: 1.5px solid rgba(167, 139, 250, 0.80) !important;
-  box-shadow: 0 12px 34px rgba(139, 92, 246, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-}
-/* Неоновое свечение только иконки и текста активной вкладки в нижней навигации */
-.bottom-nav .nav-item.active,
-body.dark-theme .bottom-nav .nav-item.active {
-  font-weight: 700 !important;
-  transition: color 0.3s ease, filter 0.3s ease, text-shadow 0.3s ease !important;
+  border-color: rgba(167, 139, 250, 0.82) !important;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-/* 1. Клонирование — изумрудно-зелёный неон */
-.bottom-nav #nav-clone.active {
-  color: #059669 !important;
-  text-shadow: 0 0 10px rgba(16, 185, 129, 0.38) !important;
+.bottom-nav .nav-item {
+  position: relative !important; z-index: 2 !important; flex: 1 1 0 !important;
+  min-width: 0 !important; border: 0 !important; border-radius: 28px !important;
+  background: transparent !important; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; padding: 3px 1px !important;
+  color: var(--lg-muted) !important; font: inherit; font-size: 10px !important; font-weight: 600 !important;
+  white-space: nowrap; cursor: pointer; transition: color 0.24s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
-.bottom-nav #nav-clone.active .nav-icon {
-  filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55)) !important;
+.bottom-nav .nav-item:active { transform: scale(0.95) !important; }
+.bottom-nav .nav-pill {
+  width: 100% !important; height: 34px !important; display: flex;
+  align-items: center; justify-content: center; background: transparent !important; color: inherit !important;
 }
-body.dark-theme .bottom-nav #nav-clone.active {
-  color: #34d399 !important;
-  text-shadow: 0 0 12px rgba(52, 211, 153, 0.65) !important;
+.bottom-nav .nav-icon { width: 21px !important; height: 21px !important; fill: currentColor !important; }
+
+/* Неоновый цвет только у активной иконки и текста */
+.bottom-nav .nav-item.active { font-weight: 700 !important; }
+.bottom-nav #nav-clone.active { color: #059669 !important; text-shadow: 0 0 10px rgba(16, 185, 129, 0.38); }
+body.dark-theme .bottom-nav #nav-clone.active { color: #34d399 !important; text-shadow: 0 0 12px rgba(52, 211, 153, 0.65); }
+.bottom-nav #nav-tariffs.active { color: #00a84f !important; text-shadow: 0 0 10px rgba(0, 185, 86, 0.38); }
+body.dark-theme .bottom-nav #nav-tariffs.active { color: #00d964 !important; text-shadow: 0 0 12px rgba(0, 217, 100, 0.65); }
+.bottom-nav #nav-yota.active { color: #0088cc !important; text-shadow: 0 0 10px rgba(0, 170, 255, 0.40); }
+body.dark-theme .bottom-nav #nav-yota.active { color: #38bdf8 !important; text-shadow: 0 0 12px rgba(56, 189, 248, 0.70); }
+.bottom-nav #nav-about.active { color: #7c3aed !important; text-shadow: 0 0 10px rgba(139, 92, 246, 0.40); }
+body.dark-theme .bottom-nav #nav-about.active { color: #a78bfa !important; text-shadow: 0 0 12px rgba(167, 139, 250, 0.70); }
+
+/* Прозрачная линза навигации с хроматическим бликом при перетаскивании */
+.bottom-nav .nav-glass-lens {
+  display: block !important; position: absolute !important; z-index: 4 !important;
+  top: 4px !important; height: calc(100% - 8px) !important;
+  border-radius: 28px !important; pointer-events: none !important; overflow: hidden !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 3px 10px rgba(20, 25, 40, 0.08), inset 0 1px 1px #ffffff !important;
+  transition: left 0.46s cubic-bezier(0.22, 1.32, 0.36, 1), width 0.46s cubic-bezier(0.22, 1.32, 0.36, 1), transform 0.28s cubic-bezier(0.2, 1.45, 0.35, 1), box-shadow 0.24s ease !important;
 }
-body.dark-theme .bottom-nav #nav-clone.active .nav-icon {
-  filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.85)) !important;
+body.dark-theme .bottom-nav .nav-glass-lens {
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(255, 255, 255, 0.12) !important;
+}
+.bottom-nav.is-jumping .nav-glass-lens { transform: scaleX(1.22) scaleY(0.90) !important; }
+
+.nav-lens-magnifier {
+  padding: 5px; box-sizing: border-box; position: absolute; top: 0; left: 0; height: 100%;
+  display: flex; align-items: stretch; justify-content: space-around;
+  pointer-events: none; opacity: 0; transition: opacity 0.16s ease;
+}
+.bottom-nav.is-dragging .nav-lens-magnifier { opacity: 1; }
+.nav-lens-magnifier .nav-item {
+  color: #2ea6ff !important; font-weight: 700 !important;
+  filter: drop-shadow(-1.2px 0 0 rgba(255, 55, 110, 0.55)) drop-shadow(1.2px 0 0 rgba(0, 210, 255, 0.65));
 }
 
-/* 2. МегаФон — фирменный зелёный неон */
-.bottom-nav #nav-tariffs.active {
-  color: #00a84f !important;
-  text-shadow: 0 0 10px rgba(0, 185, 86, 0.38) !important;
+.bottom-nav.is-dragging .nav-glass-lens {
+  transition: transform 0.2s cubic-bezier(0.2, 1.5, 0.35, 1), box-shadow 0.2s ease !important;
+  transform: scale(1.25, 1.46) !important;
+  border-radius: 36px !important;
+  background: radial-gradient(90% 85% at 50% 50%, rgba(248, 249, 252, 0.99) 0%, rgba(248, 249, 252, 0.85) 70%, #ffffff 100%) !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.22),
+    inset 0 2px 3px #ffffff,
+    inset 3px 0 6px rgba(0, 180, 255, 0.45),
+    inset -3px 0 6px rgba(255, 65, 130, 0.45) !important;
 }
-.bottom-nav #nav-tariffs.active .nav-icon {
-  filter: drop-shadow(0 0 6px rgba(0, 185, 86, 0.55)) !important;
-}
-body.dark-theme .bottom-nav #nav-tariffs.active {
-  color: #00d964 !important;
-  text-shadow: 0 0 12px rgba(0, 217, 100, 0.65) !important;
-}
-body.dark-theme .bottom-nav #nav-tariffs.active .nav-icon {
-  filter: drop-shadow(0 0 8px rgba(0, 217, 100, 0.85)) !important;
-}
-
-/* 3. Yota — фирменный голубой неон */
-.bottom-nav #nav-yota.active {
-  color: #0088cc !important;
-  text-shadow: 0 0 10px rgba(0, 170, 255, 0.40) !important;
-}
-.bottom-nav #nav-yota.active .nav-icon {
-  filter: drop-shadow(0 0 6px rgba(0, 170, 255, 0.55)) !important;
-}
-body.dark-theme .bottom-nav #nav-yota.active {
-  color: #38bdf8 !important;
-  text-shadow: 0 0 12px rgba(56, 189, 248, 0.70) !important;
-}
-body.dark-theme .bottom-nav #nav-yota.active .nav-icon {
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.90)) !important;
+body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
+  background: radial-gradient(90% 85% at 50% 50%, rgba(28, 28, 33, 0.99) 0%, rgba(22, 22, 26, 0.85) 70%, rgba(255, 255, 255, 0.14) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.55),
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.45),
+    inset 3px 0 6px rgba(0, 180, 255, 0.55),
+    inset -3px 0 6px rgba(255, 65, 130, 0.55) !important;
 }
 
-/* 4. О программе — фиолетовый неон */
-.bottom-nav #nav-about.active {
-  color: #7c3aed !important;
-  text-shadow: 0 0 10px rgba(139, 92, 246, 0.40) !important;
-}
-.bottom-nav #nav-about.active .nav-icon {
-  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.55)) !important;
-}
-body.dark-theme .bottom-nav #nav-about.active {
-  color: #a78bfa !important;
-  text-shadow: 0 0 12px rgba(167, 139, 250, 0.70) !important;
-}
-body.dark-theme .bottom-nav #nav-about.active .nav-icon {
-  filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.90)) !important;
-}
-/* Единые оттенки для «Клонирования» + оптимизация FPS для Telegram WebView */
+/* 9. Клиентский модальный баннер */
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cardSpring { from { opacity: 0; transform: translateY(22px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-/* 1. Выравниваем оттенок подложек на вкладке «Клонирование» под изумрудный цвет шапки и навигации */
-#page-clone .card {
-  border-color: rgba(16, 185, 129, 0.34) !important;
-  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08) !important;
+.banner-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(9, 12, 20, 0.48) !important;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  z-index: 9999;
+  padding: calc(env(safe-area-inset-top, 0px) + 26px) 18px calc(env(safe-area-inset-bottom, 0px) + 20px);
+  flex-direction: column; justify-content: center; overflow-y: auto;
 }
-body.dark-theme #page-clone .card {
-  border-color: rgba(52, 211, 153, 0.40) !important;
-  box-shadow: 0 6px 18px rgba(52, 211, 153, 0.14) !important;
+.banner-overlay.open { display: flex; animation: overlayIn 0.26s ease both; }
+body.dark-theme .banner-overlay { background: rgba(0, 0, 0, 0.82) !important; }
+
+.banner-close-stealth {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(15, 23, 42, 0.1); color: #64748b;
+  border: none; width: 42px; height: 42px; border-radius: 50%;
+  font-size: 20px; cursor: pointer; display: grid; place-items: center;
+  transition: transform 0.18s ease;
+}
+.banner-close-stealth:active { transform: scale(0.92); }
+body.dark-theme .banner-close-stealth { background: #26262b !important; color: #ffffff !important; }
+
+.banner-card {
+  position: relative; background: #ffffff; color: #0f172a;
+  border-radius: 30px; padding: 54px 18px 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  margin: auto 0; text-align: center;
+  animation: cardSpring 0.44s cubic-bezier(0.18, 0.85, 0.25, 1.15) both;
+}
+body.dark-theme .banner-card {
+  background: #131316 !important; border: 1px solid #38383f !important; color: #f5f5f7 !important;
+}
+.green-banner-theme .banner-card { border: 1.5px solid rgba(0, 185, 86, 0.45); }
+.yota-banner-theme .banner-card { border: 1.5px solid rgba(0, 170, 255, 0.45); }
+
+.b-subtitle {
+  display: inline-block; background: #ecfdf5; color: #059669;
+  font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 20px;
+  margin-bottom: 8px; text-transform: uppercase;
+}
+.yota-banner-theme .b-subtitle { background: #eaf7ff !important; color: #009de8 !important; }
+body.dark-theme .b-subtitle { background: #162920 !important; color: #86efac !important; }
+body.dark-theme .yota-banner-theme .b-subtitle { background: #122838 !important; color: #38bdf8 !important; }
+
+.b-title { font-size: 24px; font-weight: 800; margin: 0 0 14px 0; }
+.b-specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.b-spec-item {
+  background: var(--lg-surface-2) !important; border: 1px solid var(--lg-line) !important;
+  border-radius: 14px; padding: 10px 4px;
+}
+.b-spec-val { font-size: 14px; font-weight: 800; color: var(--lg-green); margin-bottom: 2px; }
+.yota-banner-theme .b-spec-val, .yota-banner-theme .b-price-main { color: var(--lg-blue) !important; }
+.b-spec-lbl { font-size: 11px; color: var(--lg-muted); font-weight: 600; }
+.b-extra-badge {
+  background: rgba(139, 92, 246, 0.16); color: var(--lg-purple);
+  font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 10px;
+  margin-bottom: 12px; display: inline-block;
+}
+.b-inet-box {
+  background: rgba(22, 141, 224, 0.08); border: 1px solid rgba(22, 141, 224, 0.25);
+  border-radius: 14px; padding: 12px; margin-bottom: 14px; text-align: left;
+}
+.b-inet-head { font-size: 14px; font-weight: 800; color: var(--lg-blue); display: flex; justify-content: space-between; }
+.b-inet-promo {
+  display: inline-block; background: #fef08a; color: #854d0e;
+  font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 7px; margin-top: 6px;
+}
+.b-price-box {
+  background: var(--lg-surface-2) !important; border: 1px solid var(--lg-line) !important;
+  border-radius: 18px; padding: 16px 12px; margin-bottom: 12px;
+}
+.b-price-label { font-size: 13px; color: var(--lg-muted); font-weight: 600; margin-bottom: 4px; }
+.b-price-main { font-size: 32px; font-weight: 900; line-height: 1.15; }
+.autopay-banner-old-price { font-size: 22px; color: var(--lg-muted); font-weight: 700; margin-right: 6px; }
+.b-price-sub { font-size: 14px; color: var(--lg-muted); margin-top: 8px; font-weight: 600; line-height: 1.45; }
+.b-save-box {
+  background: #dcfce7; border: 1px solid #86efac; color: #15803d;
+  border-radius: 14px; padding: 11px; font-size: 15px; font-weight: 800;
+}
+.yota-banner-theme .b-save-box { background: #eaf7ff !important; border-color: #8dd8ff !important; color: #007db8 !important; }
+
+
+input[type="checkbox"] {
+  position: relative !important;
+}
+input[type="checkbox"]:checked,
+body.dark-theme input[type="checkbox"]:checked {
+  background-color: #0b9f72 !important;
+  background-image: none !important;
+  border-color: #0b9f72 !important;
+}
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #ffffff;
+  border-width: 0 2.4px 2.4px 0;
+  transform: rotate(45deg);
+}
+body.dark-theme .ms-toggle-title,
+body.dark-theme .inet-toggle-title {
+  color: #f5f5f7 !important;
+}
+body.dark-theme .ms-toggle-sub,
+body.dark-theme .inet-toggle-sub {
+  color: #a7a7af !important;
+}
+body.dark-theme .chk-label {
+  color: #d5deeb !important;
 }
 
-/* 2. Аппаратное ускорение и облегчение размытия для плавных 60/120 FPS */
-.workspace-track {
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+/*  Глубокий чёрный фон полей ввода и выпадающих списков в ночной теме */
+body.dark-theme input[type="number"],
+body.dark-theme input[type="text"],
+body.dark-theme textarea,
+body.dark-theme select {
+  background: #0b0b0d !important;
+  background-color: #0b0b0d !important;
+  border-color: #38383f !important;
+  color: #f5f5f7 !important;
 }
 
-.workspace-slide {
-  contain: content;
-  will-change: scroll-position;
+/* Контрастные графитовые карточки тарифов поверх подложки */
+body.dark-theme .tariff-btn,
+body.dark-theme .yota-plan-btn {
+  background: #1b1b1f !important;
+  border-color: #323238 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
-.bottom-nav {
-  -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
-  backdrop-filter: blur(10px) saturate(135%) !important;
-  will-change: transform, border-color;
-  transform: translate3d(0, 0, 0);
+/*  Тёмно-изумрудная плашка выгоды клиента на модальном баннере в ночной теме */
+body.dark-theme .b-save-box {
+  background: #18251e !important;
+  border-color: #315c43 !important;
+  color: #b9f1d0 !important;
 }
-.bottom-nav.nav-hidden {
-  transform: translate3d(0, calc(100% + 24px), 0) !important;
+body.dark-theme .yota-banner-theme .b-save-box {
+  background: #17334a !important;
+  border-color: #354c68 !important;
+  color: #d9f1ff !important;
 }
 
-/* Оптимизация перерисовки карточек тарифов */
-.tariff-btn,
-.yota-plan-btn {
-  contain: layout style;
+/* 6. Стеклянный объём линзы навигации в состоянии покоя (как в оригинале) */
+body.dark-theme .bottom-nav .nav-glass-lens {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32), inset 0 -1px 1px rgba(255, 255, 255, 0.06) !important;
 }
-/* OПТИМИЗАЦИЯ ДЛЯTELEGRAM  WEBVIEW */
+body:not(.dark-theme) .bottom-nav .nav-glass-lens {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.22)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+}
+.ms-toggle-box {
+  background: rgba(124, 58, 237, 0.08) !important;
+  border-color: rgba(124, 58, 237, 0.25) !important;
+}
+.ms-toggle-title { color: #6d28d9 !important; }
+.ms-toggle-sub { color: #7c3aed !important; }
 
-/* 1. Снимаем перегрузку GPU от лишних will-change и contain: strict */
-.workspace-viewport {
-  contain: layout style !important;
+body.dark-theme .ms-toggle-box {
+  background: rgba(139, 92, 246, 0.14) !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
 }
-.workspace-slide {
-  contain: layout style !important;
-  will-change: auto !important;
-  transform: none !important;
+body.dark-theme .ms-toggle-title { color: #c4b5fd !important; }
+body.dark-theme .ms-toggle-sub { color: #a78bfa !important; }
+
+.inet-toggle-box {
+  background: rgba(2, 132, 199, 0.08) !important;
+  border-color: rgba(2, 132, 199, 0.25) !important;
 }
+.inet-toggle-title { color: #0369a1 !important; }
+.inet-toggle-sub { color: #0284c7 !important; }
+
+body.dark-theme .inet-toggle-box {
+  background: rgba(14, 165, 233, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+body.dark-theme .inet-toggle-title { color: #7dd3fc !important; }
+body.dark-theme .inet-toggle-sub { color: #38bdf8 !important; }
+
+.autopay-toggle-box {
+  background: rgba(234, 179, 8, 0.10) !important;
+  border-color: rgba(234, 179, 8, 0.35) !important;
+}
+.autopay-toggle-title { color: #854d0e !important; }
+.autopay-toggle-sub { color: #a16207 !important; }
+
+body.dark-theme .autopay-toggle-box {
+  background: rgba(234, 179, 8, 0.14) !important;
+  border-color: rgba(250, 204, 21, 0.38) !important;
+}
+body.dark-theme .autopay-toggle-title { color: #fde68a !important; }
+body.dark-theme .autopay-toggle-sub { color: #facc15 !important; }
+
+body .bottom-nav.is-dragging .nav-glass-lens {
+  background: rgba(255, 255, 255, 0.88) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18), inset 0 1px 2px #ffffff !important;
+}
+body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
+  background: rgba(28, 28, 34, 0.88) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.35) !important;
+}
+
+.nav-lens-magnifier .nav-item {
+  filter: none !important;
+}
+.nav-lens-magnifier .nav-item:nth-child(1) { color: #059669 !important; }
+.nav-lens-magnifier .nav-item:nth-child(2) { color: #00a84f !important; }
+.nav-lens-magnifier .nav-item:nth-child(3) { color: #0088cc !important; }
+.nav-lens-magnifier .nav-item:nth-child(4) { color: #7c3aed !important; }
+
+body.dark-theme .nav-lens-magnifier .nav-item:nth-child(1) { color: #34d399 !important; }
+body.dark-theme .nav-lens-magnifier .nav-item:nth-child(2) { color: #00d964 !important; }
+body.dark-theme .nav-lens-magnifier .nav-item:nth-child(3) { color: #38bdf8 !important; }
+body.dark-theme .nav-lens-magnifier .nav-item:nth-child(4) { color: #a78bfa !important; }
 .bottom-nav,
-.nav-glass-lens,
-.nav-lens-magnifier,
-.yota-term-lens,
-.lg-seg-lens {
-  will-change: auto !important;
-}
-
-/* 2. Лёгкий полупрозрачный эффект стекла без дорогого двойного readback в Telegram WebView */
-body:not(.dark-theme) .bottom-nav {
-  -webkit-backdrop-filter: blur(4px) !important;
-  backdrop-filter: blur(4px) !important;
-  background: rgba(248, 249, 252, 0.86) !important;
-}
-body.dark-theme .bottom-nav {
-  -webkit-backdrop-filter: blur(4px) !important;
-  backdrop-filter: blur(4px) !important;
-  background: rgba(24, 24, 28, 0.86) !important;
-}
-
-/* 3. Убираем тяжёлые тени на вложенных элементах и карточках внутри WebView */
-.tariff-btn,
-.yota-plan-btn,
-.page-title-strip,
-.theme-circle-btn {
-  box-shadow: none !important;
-}
-/* Ускорение переключения вкладок: убираем двойную анимацию и лишнюю перерисовку */
-.page.active {
-  animation: none !important;
-}
-.workspace-track {
-  will-change: transform !important;
-  transition-property: transform !important;
-}
-/* Финальная зачистка тормозов при переключении вкладок в Telegram WebView */
-
-/* 1. Отключаем медленный transition: all на кнопках и навигации */
-.nav-item,
-.nav-pill,
-.tariff-btn,
-.yota-plan-btn,
-.card {
-  transition-property: transform, opacity, border-color, background-color, color !important;
-}
-
-/* 2. Облегчаем многослойные box-shadow на нижней панели и заголовках, оставляя неоновый контур */
-body:not(.dark-theme) .bottom-nav,
 body.dark-theme .bottom-nav,
-body:not(.dark-theme) .bottom-nav.nav-theme-clone,
-body.dark-theme .bottom-nav.nav-theme-clone,
-body:not(.dark-theme) .bottom-nav.nav-theme-tariffs,
-body.dark-theme .bottom-nav.nav-theme-tariffs,
-body:not(.dark-theme) .bottom-nav.nav-theme-yota,
-body.dark-theme .bottom-nav.nav-theme-yota,
-body:not(.dark-theme) .bottom-nav.nav-theme-about,
-body.dark-theme .bottom-nav.nav-theme-about {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+body:not(.dark-theme) .bottom-nav {
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
 }
 
-.clone-title-strip,
-.megafon-title-strip,
-.yota-title-strip,
-.about-title-strip,
-#tariffGrid button.tariff-btn.ms-highlight {
-  box-shadow: none !important;
+.nav-lens-magnifier {
+  display: none !important;
 }
+
+body .bottom-nav.is-dragging .nav-glass-lens,
+body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
+  background: radial-gradient(
+    75% 45% at 50% 8%,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.04) 60%,
+    transparent 100%
+  ) !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: saturate(190%) contrast(1.16) brightness(1.12) !important;
+  backdrop-filter: saturate(190%) contrast(1.16) brightness(1.12) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.40),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.40),
+    inset 3px 0 6px rgba(0, 180, 255, 0.45),
+    inset -3px 0 6px rgba(255, 65, 130, 0.45) !important;
+}
+
+body:not(.dark-theme) .bottom-nav.is-dragging .nav-glass-lens {
+  border-color: #ffffff !important;
+  box-shadow:
+    0 12px 26px rgba(20, 25, 40, 0.18),
+    inset 0 2px 3px #ffffff,
+    inset 0 -2px 3px rgba(255, 255, 255, 0.7),
+    inset 3px 0 6px rgba(0, 180, 255, 0.35),
+    inset -3px 0 6px rgba(255, 65, 130, 0.35) !important;
+}
+
+body.dark-theme .ms-toggle-title {
+  color: #c4b5fd !important;
+}
+body.dark-theme .inet-toggle-title {
+  color: #7dd3fc !important;
+}
+body.dark-theme .autopay-toggle-title {
+  color: #fde68a !important;
+}
+body.dark-theme .autopay-toggle-sub {
+  color: #facc15 !important;
+}
+.bottom-nav.is-dragging .nav-lens-magnifier {
+  display: flex !important;
+  opacity: 1 !important;
+  z-index: 1 !important;
+}
+
+body:not(.dark-theme) .bottom-nav.is-dragging .nav-glass-lens {
+  background: radial-gradient(
+    85% 55% at 50% 10%,
+    #ffffff 0%,
+    rgba(246, 248, 252, 0.97) 75%,
+    rgba(238, 242, 248, 0.95) 100%
+  ) !important;
+}
+
+body.dark-theme .bottom-nav.is-dragging .nav-glass-lens {
+  background: radial-gradient(
+    85% 55% at 50% 10%,
+    rgba(42, 42, 48, 0.96) 0%,
+    rgba(24, 24, 29, 0.98) 75%,
+    rgba(18, 18, 22, 0.98) 100%
+  ) !important;
+}
+
+.nav-lens-magnifier .nav-item {
+  filter: none !important;
+}
+.nav-lens-magnifier .nav-item:nth-child(1) { color: #059669 !important; }
+.nav-lens-magnifier .nav-item:nth-child(2) { color: #00a84f !important; }
+.nav-lens-magnifier .nav-item:nth-child(3) { color: #0088cc !important; }
+.nav-lens-magnifier .nav-item:nth-child(4) { color: #7c3aed !important; }
+
+body.dark-theme .nav-lens-magnifier .nav-item:nth-child(1) { color: #34d399 !important; }
+body.dark-theme .nav-lens-magnifier .nav-item:nth-child(2) { color: #00d964 !important; }
+body.dark-theme .nav-lens-magnifier .nav-item:nth-child(3) { color: #38bdf8 !important; }
+body.dark-theme .nav-lens-magnifier .nav-item:nth-child(4) { color: #a78bfa !important; }
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
