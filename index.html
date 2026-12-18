@@ -1837,6 +1837,44 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     #page-yota .yota-plan-btn {
       min-height: 124px !important;
     }
+      #page-yota .yota-plan-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+  #page-yota .yota-plan-btn {
+    min-height: 112px !important;
+    padding: 12px !important;
+  }
+  #page-yota .yota-plan-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+  #page-yota .yota-plan-name {
+    font-size: 14px !important;
+  }
+  #page-yota .yota-plan-price {
+    font-size: 15px !important;
+  }
+  #page-yota #yotaProstoCard {
+    margin-top: 12px !important;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px 10px !important;
+  }
+  #page-yota #yotaProstoCard[style*="display:none"],
+  #page-yota #yotaProstoCard[style*="display: none"] {
+    display: none !important;
+  }
+  #page-yota #yotaProstoCard h2,
+  #page-yota #yotaProstoCard #outputYotaProsto {
+    grid-column: 1 / -1 !important;
+  }
+  #page-yota #yotaProstoCard .yota-opt-box {
+    margin-bottom: 0 !important;
+  }
+    
     #page-yota #yotaProstoCard {
       margin-top: 16px !important;
       display: grid;
