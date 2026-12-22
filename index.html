@@ -2090,8 +2090,7 @@ body:not(.dark-theme) #tariffInetPanel.home-only-options > .chk-label#homePromo1
 }
 #homeTariffCard:not(.selected) #homeTariffLens {
   transition: none !important;
-}
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -2519,9 +2518,12 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
             const startFee = baseMapFee + msMapFee + msSimOnce;
         const homePromoType = isHomeOnly ? opts.homePromoType : null;
     const discountedHomeFee = homePromoType === '100' ? 0 : (homePromoType === '50' ? Math.round(fee * 0.5) : fee);
+        const round10Up = v => Math.ceil(v / 10) * 10;
+    const shouldRound100Mbit = mode === 'msk' && !isHomeOnly && !isMp5 && opts.inetOn && mskInetSpeed === 100;
     const bundleFirstMonthFree = mode === 'msk' && !isHomeOnly && opts.inetOn && opts.inetPromo;
-const effectiveTariffFirstMonth = isHomeOnly ? discountedHomeFee : (bundleFirstMonthFree ? 0 : discountedTariffFee);
-const nextMonthTotal = effectiveTariffFirstMonth + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
+    const effectiveTariffFirstMonth = isHomeOnly ? discountedHomeFee : (bundleFirstMonthFree ? 0 : discountedTariffFee);
+    const rawNextMonthTotal = effectiveTariffFirstMonth + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
+    const nextMonthTotal = (shouldRound100Mbit && !bundleFirstMonthFree) ? round10Up(rawNextMonthTotal) : rawNextMonthTotal;
 
         let partsList = [isHomeOnly ? `МАП ${mskTariff.fixedMap} ₽` : (isMp5 ? 'базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток)' : '50% АП + 150 ₽ активация')];
     if (opts.msOn) {
@@ -2550,8 +2552,9 @@ if (opts.inetOn && !isHomeOnly) {
         promoLine = `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">1-й месяц: ${opts.equipMonthly} ₽/мес${opts.routerOn ? ' (только рассрочка роутера)' : ''}. Со 2-го месяца: ${fee + opts.equipMonthly} ₽/мес.</div>`;
     } else if (homePromoType === '50') {
         promoLine = `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">Первые 2 месяца: ${discountedHomeFee + opts.equipMonthly} ₽/мес. С 3-го месяца: ${fee + opts.equipMonthly} ₽/мес.</div>`;
-      } else if (opts.inetOn && opts.inetPromo) {
-    const regularMonthTotal = discountedTariffFee + opts.msMonthly + opts.inetPrice + opts.equipMonthly;
+          } else if (opts.inetOn && opts.inetPromo) {
+    const rawRegularMonth = discountedTariffFee + opts.msMonthly + opts.inetPrice + opts.equipMonthly;
+    const regularMonthTotal = shouldRound100Mbit ? round10Up(rawRegularMonth) : rawRegularMonth;
     promoLine = bundleFirstMonthFree
         ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">1-й месяц: ${nextMonthTotal} ₽/мес (тариф и ДИ = 0 ₽${opts.msOn || opts.equipMonthly > 0 ? ', оплачиваются только доп. опции' : ''}). Со 2-го месяца: ${regularMonthTotal} ₽/мес.</div>`
         : `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">1-й месяц: ${nextMonthTotal} ₽/мес (ДИ = 0 ₽). Со 2-го месяца: ${regularMonthTotal} ₽/мес (+${opts.inetPrice} ₽ ДИ).</div>`;
@@ -2884,7 +2887,12 @@ function selectMoscowTariff(btn, name, price) {
         document.getElementById('homePromo100').checked = false;
         routerCheck.checked = false;
         tvCheck.checked = false;
-        routerPanel.style.display = 'none';
+                routerPanel.style.display = 'none';
+        mskInetSpeed = 100;
+        document.getElementById('mskSpd100').classList.add('active');
+        document.getElementById('mskSpd500').classList.remove('active');
+        const mskLens = document.getElementById('mskSpeedLens');
+        if (mskLens) mskLens.style.transform = 'translate3d(0%, 0, 0) scale(1)';
         document.getElementById('tariffInetSub').textContent = `${mskTariff.inet100} ₽ (100 Мбит) / ${mskTariff.inet500} ₽ (500 Мбит)`;
         document.getElementById('mskSpd100').textContent = `100 Мбит/с (${mskTariff.inet100} ₽)`;
         document.getElementById('mskSpd500').textContent = `500 Мбит/с (${mskTariff.inet500} ₽)`;
@@ -3306,19 +3314,22 @@ function openBanner(mode, months, fee) {
     // Это добавляется только к стартовому платежу баннера; расчет сотрудника не меняется.
     const bannerAutopayExtra = !isMoscowInetDiscountOn() && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked ? 1000 : 0;
     const startFee = baseMapFee + bannerAutopayExtra + msMapFee + msSimOnce;
+  const round10Up = v => Math.ceil(v / 10) * 10;
+const isHomePlan = mode === 'msk' && !!(mskTariff && mskTariff.isHomeOnly);
+const shouldRound100Mbit = mode === 'msk' && !isHomePlan && !isMp5 && opts.inetOn && mskInetSpeed === 100;
     const nextMonthFee = (mode === 'msk' ? getMoscowTariffFeeAfterDiscount(fee) : fee) + opts.msMonthly + opts.equipMonthly;
 
     if (months === 0) {
         const autopayDiscount = !isMoscowInetDiscountOn() && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
         const tariffMonthly = mode === 'msk' ? getMoscowTariffFeeAfterDiscount(fee) : (autopayDiscount ? Math.round(fee * 0.80) : fee);
-        const isHomePlan = mode === 'msk' && !!(mskTariff && mskTariff.isHomeOnly);
         const hPromo = isHomePlan ? opts.homePromoType : null;
         const isMskBundlePromo1 = mode === 'msk' && !isHomePlan && opts.inetOn && opts.inetPromo;
         const isCloneInetPromo1 = mode === 'clone' && opts.inetOn && opts.inetPromo;
         const discountedHome = hPromo === '100' ? 0 : (hPromo === '50' ? Math.round(fee * 0.5) : fee);
         const firstMonthTariffPrice = isHomePlan ? discountedHome : (isMskBundlePromo1 ? 0 : tariffMonthly);
         const fullMonthlyTotal = fee + opts.msMonthly + opts.inetPrice + opts.equipMonthly;
-        const discountedMonthlyTotal = firstMonthTariffPrice + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
+        const rawDiscountedMonthly = firstMonthTariffPrice + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly; 
+        const discountedMonthlyTotal = (shouldRound100Mbit && !isMskBundlePromo1) ? round10Up(rawDiscountedMonthly) : rawDiscountedMonthly;
         const anyTariffDiscount = isHomePlan ? Boolean(hPromo) : (isMskBundlePromo1 || isCloneInetPromo1 || (mode === 'msk' ? getMoscowTariffDiscountRate() > 0 : autopayDiscount));
         bPriceLbl.style.display = 'block';
         bPriceLbl.textContent = (hPromo === '100' || isMskBundlePromo1 || isCloneInetPromo1)
