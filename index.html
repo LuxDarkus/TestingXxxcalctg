@@ -297,7 +297,19 @@
 <span class="ms-tag">МегаСемья (3 бесплатно)</span>
 </button>
       </div>
-      <h3 style="margin:18px 0 10px;">Домашний интернет</h3>
+      
+      <h3 style="margin:18px 0 10px;">Тарифы для устройств</h3>
+      <div class="tariff-grid" id="deviceTariffGrid">
+       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 35 ГБ', 700, 0)"><div><div class="t-name">Тариф 35 ГБ</div><div class="t-price">700 ₽ за 30 дней</div></div></button>
+       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 60 ГБ', 1000, 30)"><div><div class="t-name">Тариф 60 ГБ</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонентом</div></div></button>
+       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 100 ГБ', 1300, 30)"><div><div class="t-name">Тариф 100 ГБ</div><div class="t-price">1300 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонементом</div></div></button>
+       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 300 ГБ', 3000, 50)"><div><div class="t-name">Тариф 300 ГБ</div><div class="t-price">3000 ₽ за 30 дней</div><div class="t-specs">+50 ГБ с абонементом</div></div></button>
+       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 2 ГБ', 200, -1)"><div><div class="t-name">Тариф 2 ГБ</div><div class="t-price">200 ₽ за 30 дней</div><div class="t-specs">2 ГБ • 100 мин • 100 SMS</div></div></button>
+       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Мобильный Домашний Интернет', 300, -2)"><div><div class="t-name">Мобильный Домашний Интернет</div><div class="t-price">300 ₽ за 30 дней</div><div class="t-specs">100 ГБ • вместо 1200 ₽ к номеру МегаФона</div></div></button>
+
+      </div>
+     </div>
+<h3 style="margin:18px 0 10px;">Домашний интернет</h3>
       <div class="tariff-grid" id="homeInetTariffGrid">
        <div class="tariff-btn home-combo-card" id="homeTariffCard">
         <div class="home-combo-heading">
@@ -315,15 +327,6 @@
         </div>
        </div>
       </div>
-      <h3 style="margin:18px 0 10px;">Тарифы для устройств</h3>
-      <div class="tariff-grid" id="deviceTariffGrid">
-       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 35 ГБ', 700, 0)"><div><div class="t-name">Тариф 35 ГБ</div><div class="t-price">700 ₽ за 30 дней</div></div></button>
-       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 60 ГБ', 1000, 30)"><div><div class="t-name">Тариф 60 ГБ</div><div class="t-price">1000 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонентом</div></div></button>
-       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 100 ГБ', 1300, 30)"><div><div class="t-name">Тариф 100 ГБ</div><div class="t-price">1300 ₽ за 30 дней</div><div class="t-specs">+30 ГБ с абонементом</div></div></button>
-       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 300 ГБ', 3000, 50)"><div><div class="t-name">Тариф 300 ГБ</div><div class="t-price">3000 ₽ за 30 дней</div><div class="t-specs">+50 ГБ с абонементом</div></div></button>
-       <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 2 ГБ', 200, -1)"><div><div class="t-name">Тариф 2 ГБ</div><div class="t-price">200 ₽ за 30 дней</div><div class="t-specs">2 ГБ • 100 мин • 100 SMS</div></div></button>
-      </div>
-     </div>
      <div class="card">
       <h2 id="selectedTariffTitle">Расчет по тарифу</h2>
       <label class="ms-toggle-box" id="tariffMsBox" for="tariffMsCheck" style="display: none;">
@@ -495,16 +498,20 @@
        </ul>
       </section>
       </section>
-      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.3.0</div>
+      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.4.1</div>
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
-        <div class="yota-changelog-version">Версия 3.3.0</div>
+        <div class="yota-changelog-version">Версия 3.4.1</div>
+        <p>• Добалвены МегаКино и Ускорение</p>
+        <p>• Добавлен тариф Мобильный Домашний интернет</p>
+        <p>• Ленейка ДляДома перемещена вниз страницы ближе к расчетам  </p>
+      <div class="yota-changelog-version">Версия 3.3.0</div>
         <p>• На вкладке Клонирования МС и ДИ подняты под поле ввода цены </p>
         <p>• Цена 400₽ теперь вписана по умолчанию </p>
-        <p>Обновлены цены на ДИ</p>
-        <p>Добавлены ТП ДляДома и ДляДома+</p>
-        <p>Активирована скикда 35% на тп, Срок скидки на ДИ 3м -> 1м и теперь зануляет АП</p>
+        <p>• Обновлены цены на ДИ</p>
+        <p>• Добавлены ТП ДляДома и ДляДома+</p>
+        <p>• Активирована скикда 35% на тп, Срок скидки на ДИ 3м -> 1м и теперь зануляет АП</p>
         <div class="yota-changelog-version">Версия 3.2.0</div>
         <p>• Добалены цвета акцента</p>
         <p>• Вырезан старый дизайн для исключения двойной отрисовки</p>
@@ -3059,6 +3066,17 @@ document.querySelectorAll('#homeTariff100, #homeTariff500').forEach(b => b.class
     scrollToSelectedTariffHeading();
 }
 function buildDeviceTariffHtml(t) {
+    if (t.bonusGb === -2) {
+        const map = roundMega((t.price / 2) + 150);
+        return `<div class="no-ab-box">
+            <div class="no-ab-title">Без абонемента (30 дней)</div>
+            <div class="no-ab-row"><span>МАП (50% АП + 150 ₽ активация):</span><span class="start-price">${map} ₽</span></div>
+            <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">300 ₽/мес</span></div>
+            <div class="sub-sum" style="font-size:12px; margin-top:4px;">100 ГБ • Спеццена 300 ₽/мес (вместо 1 200 ₽) при подключении к основному номеру МегаФона</div>
+            <button class="banner-trigger-btn red-btn" onclick="openDeviceBanner('mob-home', ${map}, 300, ${map + 300}, 'Мобильный Домашний Интернет', 100, 0, 0, 0)">Показать баннер клиенту</button>
+        </div>`;
+    }
+
     if (t.bonusGb === -1) {
         return `<div class="no-ab-box">
             <div class="no-ab-title">бБез абонемента (30 дней)</div>
@@ -3108,7 +3126,8 @@ function buildDeviceTariffHtml(t) {
     });
     return html;
 }
-function openDeviceBanner(months, mapFee, abonement, total, name, gb, min, sms, bonusGb) {
+function openDeviceBanner
+(months, mapFee, abonement, total, name, gb, min, sms, bonusGb) {
     const banner = document.getElementById('clientBanner');
     banner.classList.remove('yota-banner-theme');
     banner.classList.add('green-banner-theme', 'open');
@@ -3131,7 +3150,15 @@ function openDeviceBanner(months, mapFee, abonement, total, name, gb, min, sms, 
     const saveBox = document.getElementById('bSaveBox');
 
     // Клиентский баннер
-    if (months === 0) {
+    if (months === 'mob-home') {
+        priceLabel.style.display = 'block';
+        priceLabel.textContent = 'Абонентская плата за 30 дней';
+        priceMain.innerHTML = `<span class="autopay-banner-old-price"><del>1200 ₽</del></span> <span>300 ₽ / мес</span>`;
+        priceSub.innerHTML = `Стартовый платёж: ${Math.round(mapFee)} ₽<br>Цена 300 ₽ при подключении к основному номеру МегаФон`;
+        saveBox.style.display = 'none';
+    } else 
+    
+if (months === 0) {
         priceLabel.style.display = 'block';
         priceLabel.textContent = 'Абонентская плата за 30 дней';
         priceMain.textContent = `${Math.round(abonement)} ₽ / мес`;
@@ -4126,23 +4153,33 @@ if (tg) {
             : `translate3d(${idx * 100}%, 0, 0) scale(1)`;
     }
 
-    function bindDrag(segId, lensId, values, onSelect) {
+     function bindDrag(segId, lensId, values, onSelect) {
         const seg = document.getElementById(segId);
         const lens = document.getElementById(lensId);
         if (!seg || !lens) return;
         const count = values.length;
-        let dragging = false, pid = null, currentVal = values[0];
+        let tracking = false, dragging = false, pid = null, startX = 0, currentVal = values[0];
 
         seg.addEventListener('pointerdown', e => {
-            dragging = true;
+            if (e.button !== undefined && e.button !== 0) return;
+            tracking = true;
+            dragging = false;
             pid = e.pointerId;
-            seg.setPointerCapture?.(pid);
-            seg.classList.add('is-dragging');
-            try { if (navigator.vibrate) navigator.vibrate(7); } catch (_) {}
+            startX = e.clientX;
+            const activeBtn = seg.querySelector('.lg-seg-item.active');
+            const activeIdx = Array.from(seg.querySelectorAll('.lg-seg-item')).indexOf(activeBtn);
+            if (activeIdx >= 0) currentVal = values[activeIdx];
         });
 
         seg.addEventListener('pointermove', e => {
-            if (!dragging || e.pointerId !== pid) return;
+            if (!tracking || e.pointerId !== pid) return;
+            if (!dragging) {
+                if (Math.abs(e.clientX - startX) < 5) return;
+                dragging = true;
+                seg.setPointerCapture?.(pid);
+                seg.classList.add('is-dragging');
+                try { if (navigator.vibrate) navigator.vibrate(7); } catch (_) {}
+            }
             const r = seg.getBoundingClientRect();
             const innerW = r.width - 8;
             const lensW = innerW / count;
@@ -4158,18 +4195,22 @@ if (tg) {
         });
 
         function endDrag(e) {
-            if (!dragging || e.pointerId !== pid) return;
+            if (!tracking || e.pointerId !== pid) return;
+            if (dragging) {
+                seg.classList.remove('is-dragging');
+                const activeBtn = seg.querySelector('.lg-seg-item.active');
+                const idx = Array.from(seg.querySelectorAll('.lg-seg-item')).indexOf(activeBtn);
+                moveLens(lensId, idx >= 0 ? idx : 0, null);
+            }
+            tracking = false;
             dragging = false;
-            seg.classList.remove('is-dragging');
-            const activeBtn = seg.querySelector('.lg-seg-item.active');
-            const idx = Array.from(seg.querySelectorAll('.lg-seg-item')).indexOf(activeBtn);
-            moveLens(lensId, idx >= 0 ? idx : 0, null);
             pid = null;
         }
 
         seg.addEventListener('pointerup', endDrag);
         seg.addEventListener('pointercancel', endDrag);
     }
+
 
     const origSetCloneSpd = window.setCloneInetSpeed;
     window.setCloneInetSpeed = function(spd, customX = null) {
