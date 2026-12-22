@@ -84,6 +84,14 @@
 <input type="checkbox" id="cloneTvBox" onchange="calcManual()">
 📺 ТВ-приставка (+99 ₽/мес к АП)
 </label>
+         <label class="chk-label">
+<input type="checkbox" id="cloneMegaKino" onchange="calcManual()">
+🎬 МегаКино
+</label>
+         <label class="chk-label">
+<input type="checkbox" id="cloneAcceleration" onchange="calcManual()">
+⚡ Ускорение
+</label>
         </div>
        </div>
       </div>
@@ -240,6 +248,14 @@
         <label class="chk-label" style="color:#64748b;">
 <input type="checkbox" id="tariffTvBox" onchange="recalcMsk()">
 📺 ТВ-приставка (+99 ₽/мес к АП)
+</label>
+        <label class="chk-label">
+<input type="checkbox" id="tariffMegaKino" onchange="recalcMsk()">
+🎬 МегаКино
+</label>
+        <label class="chk-label">
+<input type="checkbox" id="tariffAcceleration" onchange="recalcMsk()">
+⚡ Ускорение
 </label>
        </div>
       </div>
@@ -2091,8 +2107,38 @@ body:not(.dark-theme) #tariffInetPanel.home-only-options > .chk-label#homePromo1
 #homeTariffCard:not(.selected) #homeTariffLens {
   transition: none !important;
 }
-#tariffInetPanel.home-only-options > .chk-label:has(#tariffTvBox)::after {
-  content: "99 ₽/мес для 100 Мбит/с • 0 ₽/мес для 500 Мбит/с" !important;
+/* Пояснения для «МегаКино» и «Ускорения» в карточках «ДляДома» / «ДляДома+» */
+#tariffInetPanel.home-only-options > .chk-label:has(#tariffMegaKino)::after {
+  content: "Подписка на кино и сериалы (399 ₽/мес на 100 Мбит/с • 0 ₽ на 500 Мбит/с)";
+}
+#tariffInetPanel.home-only-options > .chk-label:has(#tariffAcceleration)::after {
+  content: "Повышение скорости интернета (150 ₽/мес на 100 Мбит/с • 0 ₽ на 500 Мбит/с)";
+}
+#page-tariffs:has(#homeTariff500.active) #tariffInetPanel.home-only-options > .chk-label:has(#tariffMegaKino)::after,
+#page-tariffs:has(#homeTariff500.active) #tariffInetPanel.home-only-options > .chk-label:has(#tariffAcceleration)::after {
+  content: "Включено бесплатно (0 ₽/мес) на скорости 500 Мбит/с";
+}
+/* Единая зелёная гамма МегаФона для блока опций «ДляДома» и «ДляДома+» */
+#tariffInetBox:has(#tariffInetPanel.home-only-options) {
+  background: rgba(0, 185, 86, 0.07) !important;
+  border-color: rgba(0, 185, 86, 0.28) !important;
+}
+body.dark-theme #tariffInetBox:has(#tariffInetPanel.home-only-options) {
+  background: linear-gradient(145deg, rgba(0, 217, 100, 0.08), rgba(23, 23, 27, 0.96)) !important;
+  border-color: rgba(0, 217, 100, 0.30) !important;
+}
+#tariffInetPanel.home-only-options {
+  border-top: none !important;
+  margin-top: 0 !important;
+  padding-top: 2px !important;
+}
+#tariffInetPanel.home-only-options > .chk-label {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border-color: rgba(20, 20, 30, 0.08) !important;
+}
+body.dark-theme #tariffInetPanel.home-only-options > .chk-label {
+  background: #1b1b1f !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
 }
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
@@ -2454,15 +2500,20 @@ function getOptionsState(mode) {
         const routerMonthly = routerOn ? cloneRouterPrice : 0;
         const routerName = rtrLabels[cloneRouterPrice] || 'РТК';
         const tvOn = inetOn && document.getElementById('cloneTvBox').checked;
-        const tvMonthly = tvOn ? (cloneInetSpeed === 500 ? 0 : 99) : 0;
-        const equipMonthly = routerMonthly + tvMonthly;
+        const tvMonthly = tvOn ? 99 : 0;
+        const megaKinoOn = inetOn && document.getElementById('cloneMegaKino').checked;
+        const megaKinoMonthly = megaKinoOn ? (cloneInetSpeed === 100 ? 399 : 0) : 0;
+        const accelerationOn = inetOn && document.getElementById('cloneAcceleration').checked;
+        const accelerationMonthly = accelerationOn ? (cloneInetSpeed === 100 ? 150 : 0) : 0;
+        const mediaMonthly = megaKinoMonthly + accelerationMonthly;
+        const equipMonthly = routerMonthly + tvMonthly + mediaMonthly;
         return {
             msOn, msCount, paidMsCount,
             msMonthly: paidMsCount * 300,
             msFreeCount: 0,
             inetOn, inetPrice, inetPromo,
             routerOn, routerMonthly, routerName,
-            tvOn, tvMonthly, equipMonthly,
+            tvOn, tvMonthly, megaKinoOn, megaKinoMonthly, accelerationOn, accelerationMonthly, mediaMonthly, equipMonthly,
             inetMonthlyNow: (inetOn && !inetPromo) ? inetPrice : 0
         };
     } else {
@@ -2481,15 +2532,20 @@ function getOptionsState(mode) {
         const routerMonthly = routerOn ? mskRouterPrice : 0;
         const routerName = rtrLabels[mskRouterPrice] || 'РТК';
         const tvOn = inetOn && document.getElementById('tariffTvBox').checked;
-        const tvMonthly = tvOn ? (mskInetSpeed === 500 ? 0 : 99) : 0;
-        const equipMonthly = routerMonthly + tvMonthly;
+        const tvMonthly = tvOn ? 99 : 0;
+        const megaKinoOn = inetOn && document.getElementById('tariffMegaKino').checked;
+        const megaKinoMonthly = megaKinoOn ? (mskInetSpeed === 100 ? 399 : 0) : 0;
+        const accelerationOn = inetOn && document.getElementById('tariffAcceleration').checked;
+        const accelerationMonthly = accelerationOn ? (mskInetSpeed === 100 ? 150 : 0) : 0;
+        const mediaMonthly = megaKinoMonthly + accelerationMonthly;
+        const equipMonthly = routerMonthly + tvMonthly + mediaMonthly;
         return {
             msOn, msCount, paidMsCount,
             msMonthly: paidMsCount * 300,
             msFreeCount,
             inetOn, inetPrice, inetPromo, homePromoType,
             routerOn, routerMonthly, routerName,
-            tvOn, tvMonthly, equipMonthly,
+            tvOn, tvMonthly, megaKinoOn, megaKinoMonthly, accelerationOn, accelerationMonthly, mediaMonthly, equipMonthly,
             inetMonthlyNow: (inetOn && !inetPromo) ? inetPrice : 0
         };
     }
@@ -2527,7 +2583,7 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     const bundleFirstMonthFree = mode === 'msk' && !isHomeOnly && opts.inetOn && opts.inetPromo;
     const effectiveTariffFirstMonth = isHomeOnly ? discountedHomeFee : (bundleFirstMonthFree ? 0 : discountedTariffFee);
     const rawNextMonthTotal = effectiveTariffFirstMonth + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
-    const nextMonthTotal = (shouldRound100Mbit && !bundleFirstMonthFree) ? round10Up(rawNextMonthTotal) : rawNextMonthTotal;
+    const nextMonthTotal = (shouldRound100Mbit && !bundleFirstMonthFree) ? round10Up(rawNextMonthTotal - (opts.mediaMonthly || 0)) + (opts.mediaMonthly || 0) : rawNextMonthTotal;
 
         let partsList = [isHomeOnly ? `МАП ${mskTariff.fixedMap} ₽` : (isMp5 ? 'базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток)' : '50% АП + 150 ₽ активация')];
     if (opts.msOn) {
@@ -2549,7 +2605,9 @@ if (opts.inetOn && !isHomeOnly) {
     monthBreakdown.push(opts.inetPromo ? 'ДИ 0 ₽ (1-й мес.)' : `${opts.inetPrice} ₽ ДИ`);
 }
     if (opts.routerOn) monthBreakdown.push(`роутер ${opts.routerName} +${opts.routerMonthly} ₽/мес (36 мес.)`);
-    if (opts.tvOn) monthBreakdown.push(opts.tvMonthly > 0 ? `ТВ-приставка +${opts.tvMonthly} ₽/мес` : 'ТВ-приставка 0 ₽/мес');
+    if (opts.tvOn) monthBreakdown.push(`ТВ-приставка +${opts.tvMonthly} ₽/мес`);
+    if (opts.megaKinoOn) monthBreakdown.push(`МегаКино +${opts.megaKinoMonthly} ₽/мес`);
+    if (opts.accelerationOn) monthBreakdown.push(`Ускорение +${opts.accelerationMonthly} ₽/мес`);
 
     let promoLine = '';
     if (homePromoType === '100') {
@@ -2558,7 +2616,7 @@ if (opts.inetOn && !isHomeOnly) {
         promoLine = `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">Первые 2 месяца: ${discountedHomeFee + opts.equipMonthly} ₽/мес. С 3-го месяца: ${fee + opts.equipMonthly} ₽/мес.</div>`;
           } else if (opts.inetOn && opts.inetPromo) {
     const rawRegularMonth = discountedTariffFee + opts.msMonthly + opts.inetPrice + opts.equipMonthly;
-    const regularMonthTotal = shouldRound100Mbit ? round10Up(rawRegularMonth) : rawRegularMonth;
+    const regularMonthTotal = shouldRound100Mbit ? round10Up(rawRegularMonth - (opts.mediaMonthly || 0)) + (opts.mediaMonthly || 0) : rawRegularMonth;
     promoLine = bundleFirstMonthFree
         ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">1-й месяц: ${nextMonthTotal} ₽/мес (тариф и ДИ = 0 ₽${opts.msOn || opts.equipMonthly > 0 ? ', оплачиваются только доп. опции' : ''}). Со 2-го месяца: ${regularMonthTotal} ₽/мес.</div>`
         : `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">1-й месяц: ${nextMonthTotal} ₽/мес (ДИ = 0 ₽). Со 2-го месяца: ${regularMonthTotal} ₽/мес (+${opts.inetPrice} ₽ ДИ).</div>`;
@@ -2607,7 +2665,9 @@ if (opts.inetOn && !isHomeOnly) {
             abBreakdown.push(opts.inetPromo ? `${opts.inetPrice} ₽ ДИ (1-й мес. 0 ₽)` : `${opts.inetPrice} ₽ ДИ`);
         }
         if (opts.routerOn) abBreakdown.push(`роутер ${opts.routerName} +${opts.routerMonthly} ₽/мес`);
-        if (opts.tvOn) abBreakdown.push(opts.tvMonthly > 0 ? `ТВ-приставка +${opts.tvMonthly} ₽/мес` : 'ТВ-приставка 0 ₽/мес');
+        if (opts.tvOn) abBreakdown.push(`ТВ-приставка +${opts.tvMonthly} ₽/мес`);
+        if (opts.megaKinoOn) abBreakdown.push(`МегаКино +${opts.megaKinoMonthly} ₽/мес`);
+        if (opts.accelerationOn) abBreakdown.push(`Ускорение +${opts.accelerationMonthly} ₽/мес`);
         let abPromoLine = (opts.inetOn && opts.inetPromo)
             ? (bundleFirstMonthFree
                 ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-bottom:6px;">1-й месяц: ${opts.msMonthly + opts.equipMonthly} ₽/мес (тариф и ДИ = 0 ₽). Со 2-го месяца: ${monthlyAb + opts.inetPrice} ₽/мес.</div>`
@@ -2992,10 +3052,21 @@ function setMoscowInetSpeed(spd) {
 
 function syncTvBoxLabels() {
     const cloneTvText = document.getElementById('cloneTvBox')?.parentElement?.lastChild;
-    if (cloneTvText) cloneTvText.textContent = cloneInetSpeed === 500 ? '\n📺 ТВ-приставка (0 ₽/мес к АП)\n' : '\n📺 ТВ-приставка (+99 ₽/мес к АП)\n';
+    if (cloneTvText) cloneTvText.textContent = '\n📺 ТВ-приставка (+99 ₽/мес к АП)\n';
     const mskTvText = document.getElementById('tariffTvBox')?.parentElement?.lastChild;
-    if (mskTvText) mskTvText.textContent = mskInetSpeed === 500 ? '\n📺 ТВ-приставка (0 ₽/мес к АП)\n' : '\n📺 ТВ-приставка (+99 ₽/мес к АП)\n';
+    if (mskTvText) mskTvText.textContent = '\n📺 ТВ-приставка (+99 ₽/мес к АП)\n';
+
+    const cloneKinoText = document.getElementById('cloneMegaKino')?.parentElement?.lastChild;
+    if (cloneKinoText) cloneKinoText.textContent = cloneInetSpeed === 500 ? '\n🎬 МегаКино (0 ₽/мес к АП)\n' : '\n🎬 МегаКино (+399 ₽/мес к АП)\n';
+    const mskKinoText = document.getElementById('tariffMegaKino')?.parentElement?.lastChild;
+    if (mskKinoText) mskKinoText.textContent = mskInetSpeed === 500 ? '\n🎬 МегаКино (0 ₽/мес к АП)\n' : '\n🎬 МегаКино (+399 ₽/мес к АП)\n';
+
+    const cloneAccText = document.getElementById('cloneAcceleration')?.parentElement?.lastChild;
+    if (cloneAccText) cloneAccText.textContent = cloneInetSpeed === 500 ? '\n⚡ Ускорение (0 ₽/мес к АП)\n' : '\n⚡ Ускорение (+150 ₽/мес к АП)\n';
+    const mskAccText = document.getElementById('tariffAcceleration')?.parentElement?.lastChild;
+    if (mskAccText) mskAccText.textContent = mskInetSpeed === 500 ? '\n⚡ Ускорение (0 ₽/мес к АП)\n' : '\n⚡ Ускорение (+150 ₽/мес к АП)\n';
 }
+
 function recalcMsk() { syncTvBoxLabels(); if (!mskTariff) return; document.getElementById('outputTariff').innerHTML = buildAbonementHtml(mskTariff.price, 'msk', mskTariff.price); } let yotaAbonMonths = 3;
 const YOTA_ABON_PLANS = {
     3: { title: 'Абонемент на 3 месяца', price: '1 793 ₽', internet: '50 ГБ', minutes: '100', sms: '—' },
@@ -3340,7 +3411,7 @@ const shouldRound100Mbit = mode === 'msk' && !isHomePlan && !isMp5 && opts.inetO
         const firstMonthTariffPrice = isHomePlan ? discountedHome : (isMskBundlePromo1 ? 0 : tariffMonthly);
         const fullMonthlyTotal = fee + opts.msMonthly + opts.inetPrice + opts.equipMonthly;
         const rawDiscountedMonthly = firstMonthTariffPrice + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly; 
-        const discountedMonthlyTotal = (shouldRound100Mbit && !isMskBundlePromo1) ? round10Up(rawDiscountedMonthly) : rawDiscountedMonthly;
+        const discountedMonthlyTotal = (shouldRound100Mbit && !isMskBundlePromo1) ? round10Up(rawDiscountedMonthly - (opts.mediaMonthly || 0)) + (opts.mediaMonthly || 0) : rawDiscountedMonthly;
         const anyTariffDiscount = isHomePlan ? Boolean(hPromo) : (isMskBundlePromo1 || isCloneInetPromo1 || (mode === 'msk' ? getMoscowTariffDiscountRate() > 0 : autopayDiscount));
         bPriceLbl.style.display = 'block';
         bPriceLbl.textContent = (hPromo === '100' || isMskBundlePromo1 || isCloneInetPromo1)
@@ -3355,7 +3426,9 @@ const shouldRound100Mbit = mode === 'msk' && !isHomePlan && !isMp5 && opts.inetO
         if (opts.msMonthly > 0) extraParts.push(`МегаСемья ${opts.msMonthly} ₽/мес`);
         if (opts.inetMonthlyNow > 0) extraParts.push(`домашний интернет ${opts.inetMonthlyNow} ₽/мес`);
         if (opts.routerMonthly > 0) extraParts.push(`роутер ${opts.routerName} ${opts.routerMonthly} ₽/мес`);
-        if (opts.tvOn) extraParts.push(opts.tvMonthly > 0 ? `ТВ-приставка ${opts.tvMonthly} ₽/мес` : 'ТВ-приставка 0 ₽/мес');
+        if (opts.tvOn) extraParts.push(`ТВ-приставка ${opts.tvMonthly} ₽/мес`);
+        if (opts.megaKinoOn) extraParts.push(`МегаКино ${opts.megaKinoMonthly} ₽/мес`);
+        if (opts.accelerationOn) extraParts.push(`Ускорение ${opts.accelerationMonthly} ₽/мес`);
         if (extraParts.length > 0) notes.push(`Дополнительно: ${extraParts.join(', ')}`);
         if (isHomePlan && hPromo === '100') {
             notes.push(`Со 2-го месяца: ${fee + opts.equipMonthly} ₽ / 30 дней`);
@@ -3388,7 +3461,9 @@ const shouldRound100Mbit = mode === 'msk' && !isHomePlan && !isMp5 && opts.inetO
 
         let subLines = [`Выходит ${monthlyAb + opts.inetMonthlyNow} ₽ / 30 дней`];
         if (opts.routerOn) subLines.push(`Роутер ${opts.routerName} (рассрочка 36 мес.): +${opts.routerMonthly} ₽/мес к АП.`);
-        if (opts.tvOn) subLines.push(opts.tvMonthly > 0 ? `ТВ-приставка: +${opts.tvMonthly} ₽/мес к АП.` : 'ТВ-приставка: 0 ₽/мес.');
+        if (opts.tvOn) subLines.push(`ТВ-приставка: +${opts.tvMonthly} ₽/мес к АП.`);
+        if (opts.megaKinoOn) subLines.push(`МегаКино: +${opts.megaKinoMonthly} ₽/мес.`);
+        if (opts.accelerationOn) subLines.push(`Ускорение: +${opts.accelerationMonthly} ₽/мес.`);
         if (opts.inetOn && opts.inetPromo) {
             if (isMskBundlePromo1) {
                 subLines.push(`1-й месяц: ${opts.msMonthly + opts.equipMonthly} ₽ / 30 дней (тариф и ДИ = 0 ₽)`);
