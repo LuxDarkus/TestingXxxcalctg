@@ -2624,11 +2624,24 @@ function enforceLimit(inp, maxVal, msg) {
     }
 }
 
+/* ==========================================================================
+   НАСТРОЙКА СТАРТОВОЙ ВКЛАДКИ ПО УМОЛЧАНИЮ
+   Впишите в кавычках одно из значений:
+   'promo'   — Реклама
+   'clone'   — Клонирование
+   'tariffs' — MegaFon (основная линейка)
+   'yota'    — Yota
+   'about'   — О программе
+   ========================================================================== */
+const DEFAULT_START_TAB = 'promo';
+
 const WORKSPACE_TABS = ['promo', 'clone', 'tariffs', 'yota', 'about'];
 const workspaceViewport = document.getElementById('workspaceViewport');
 const workspaceTrack = document.getElementById('workspaceTrack');
 const workspaceSlides = Array.from(document.querySelectorAll('.workspace-slide'));
-let activeWorkspace = document.querySelector('.page.active')?.id.replace('page-', '') || 'tariffs';
+let activeWorkspace = WORKSPACE_TABS.includes(DEFAULT_START_TAB) ? DEFAULT_START_TAB : 'tariffs';
+document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + activeWorkspace));
+document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.id === 'nav-' + activeWorkspace));
 let activeWorkspaceIndex = Math.max(0, WORKSPACE_TABS.indexOf(activeWorkspace));
 const workspaceScrollY = { promo: 0, clone: 0, tariffs: 0, yota: 0, about: 0 };
 let cachedViewportWidth = window.innerWidth;
