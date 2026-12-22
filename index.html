@@ -4,7 +4,7 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
- <title>Калькулятор абонементов · 3.0 Beta</title>
+ <title>Калькулятор абонементов</title>
  <script src="https://telegram.org/js/telegram-web-app.js">
  </script>
 </head>
@@ -35,15 +35,8 @@
       </div>
       <div id="limitToast" class="limit-toast"></div>
       <div class="sms-fixed-note">✉️ В любом варианте клона включено: <b>100 SMS</b></div>
-      <input type="number" id="fee" min="400" step="1" placeholder="Абон. плата (мин. 400)" oninput="onManualFeeInput()">
-      <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
-      <div id="cloneOutput" class="result clone-res" style="display:none;"></div>
-     </div>
-     <div class="card">
-      <button type="button" class="megafon-header-strip clone-accordion" id="cloneAccordionBtn" aria-expanded="false" aria-controls="cloneOptionalPanel" onclick="toggleCloneOptional()">
-Дополнительные параметры<span id="cloneAccordionArrow" aria-hidden="true">＋</span>
-</button>
-      <div class="clone-always-options">
+      <input type="number" id="fee" min="400" step="1" value="400" placeholder="Абон. плата (мин. 400)" oninput="onManualFeeInput()">
+      <div class="clone-always-options" style="margin-top: 4px; margin-bottom: 12px;">
        <label class="ms-toggle-box" for="cloneMsCheck">
 <div class="ms-toggle-left">
 <input type="checkbox" id="cloneMsCheck" onchange="toggleMsCount('clone')">
@@ -64,18 +57,18 @@
 <input type="checkbox" id="cloneInetCheck" onchange="toggleCloneInet()">
 <div>
 <div class="inet-toggle-title">Добавить домашний интернет</div>
-<div class="inet-toggle-sub">490₽ (100 Мбит) / 590 ₽ (500 Мбит)</div>
+<div class="inet-toggle-sub">ДляДома / ДляДома+</div>
 </div>
 </label>
         <div class="inet-sub-panel" id="cloneInetPanel">
          <div class="lg-seg lg-seg-2 lg-seg-green" id="cloneSpeedSeg">
           <span class="lg-seg-lens" id="cloneSpeedLens" aria-hidden="true"></span>
-          <button type="button" class="lg-seg-item active" id="cloneSpd100" onclick="setCloneInetSpeed(100)">100 Мбит/с (490 ₽)</button>
-          <button type="button" class="lg-seg-item" id="cloneSpd500" onclick="setCloneInetSpeed(500)">500 Мбит/с (590 ₽)</button>
+          <button type="button" class="lg-seg-item active" id="cloneSpd100" onclick="setCloneInetSpeed(100)">ДляДом (520₽)</button>
+          <button type="button" class="lg-seg-item" id="cloneSpd500" onclick="setCloneInetSpeed(500)">ДляДома+ (820₽)</button>
          </div>
          <label class="chk-label" style="color:#1e40af;">
 <input type="checkbox" id="cloneInetPromo3" style="accent-color:#2563eb;" onchange="calcManual()">
-🎁 Первые 3 месяца бесплатно
+🎁 Первый месяц домашнего интернета бесплатно
 </label>
          <label class="chk-label" style="color:#64748b;">
 <input type="checkbox" id="cloneRouterInstallment" onchange="toggleCloneRouter()">
@@ -94,6 +87,13 @@
         </div>
        </div>
       </div>
+      <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
+      <div id="cloneOutput" class="result clone-res" style="display:none;"></div>
+     </div>
+     <div class="card">
+      <button type="button" class="megafon-header-strip clone-accordion" id="cloneAccordionBtn" aria-expanded="false" aria-controls="cloneOptionalPanel" onclick="toggleCloneOptional()">
+Дополнительные параметры<span id="cloneAccordionArrow" aria-hidden="true">＋</span>
+</button>
       <div id="cloneOptionalPanel" class="clone-optional-panel" hidden>
        <input type="number" id="baseFee" placeholder="Исходная цена тарифа (₽)" oninput="calcClone()">
        <input type="number" id="cloneDiscount" min="0" max="99" step="1" inputmode="numeric" placeholder="Скидка на клон (%) — пусто = 0%" oninput="calcClone()">
@@ -157,6 +157,24 @@
 <span class="ms-tag">МегаСемья (3 бесплатно)</span>
 </button>
       </div>
+      <h3 style="margin:18px 0 10px;">Домашний интернет</h3>
+      <div class="tariff-grid" id="homeInetTariffGrid">
+       <div class="tariff-btn home-combo-card" id="homeTariffCard">
+        <div class="home-combo-heading">
+         <div class="home-combo-icon">⌂</div>
+         <div class="home-combo-copy">
+          <div class="t-name">Домашний интернет</div>
+          <div class="t-specs">Выберите подходящую скорость подключения</div>
+         </div>
+         <div class="home-combo-badge">2 тарифа</div>
+        </div>
+        <div class="lg-seg lg-seg-2 lg-seg-green home-tariff-switch" id="homeTariffSwitch" aria-label="Выбор тарифа домашнего интернета">
+         <span class="lg-seg-lens" id="homeTariffLens" aria-hidden="true"></span>
+         <button type="button" class="lg-seg-item" id="homeTariff100" onclick="selectHomeTariff(100)"><span>ДляДома</span><small>100 Мбит/с · 575 ₽</small></button>
+         <button type="button" class="lg-seg-item" id="homeTariff500" onclick="selectHomeTariff(500)"><span>ДляДома+</span><small>до 500 Мбит/с · 875 ₽</small></button>
+        </div>
+       </div>
+      </div>
       <h3 style="margin:18px 0 10px;">Тарифы для устройств</h3>
       <div class="tariff-grid" id="deviceTariffGrid">
        <button class="tariff-btn" onclick="selectDeviceTariff(this, 'Тариф 35 ГБ', 700, 0)"><div><div class="t-name">Тариф 35 ГБ</div><div class="t-price">700 ₽ за 30 дней</div></div></button>
@@ -194,12 +212,20 @@
        <div class="inet-sub-panel" id="tariffInetPanel">
         <div class="lg-seg lg-seg-2 lg-seg-green" id="mskSpeedSeg">
          <span class="lg-seg-lens" id="mskSpeedLens" aria-hidden="true"></span>
-         <button type="button" class="lg-seg-item active" id="mskSpd100" onclick="setMoscowInetSpeed(100)">100 Мбит/с</button>
-         <button type="button" class="lg-seg-item" id="mskSpd500" onclick="setMoscowInetSpeed(500)">500 Мбит/с</button>
+         <button type="button" class="lg-seg-item active" id="mskSpd100" onclick="setMoscowInetSpeed(100)">ДляДома</button>
+         <button type="button" class="lg-seg-item" id="mskSpd500" onclick="setMoscowInetSpeed(500)">ДляДома+</button>
         </div>
         <label class="chk-label" style="color:#1e40af;">
 <input type="checkbox" id="tariffInetPromo3" style="accent-color:#2563eb;" onchange="recalcMsk()">
-🎁 Первые 3 месяца бесплатно
+🎁 Первый месяц бесплатно (ТП + ДИ)
+</label>
+        <label class="chk-label home-promo-opt" id="homePromo50Box" style="display:none; color:#1e40af;">
+<input type="checkbox" id="homePromo50" style="accent-color:#2563eb;" onchange="toggleHomePromo('50')">
+🎁 Скидка 50% на 2 месяца
+</label>
+        <label class="chk-label home-promo-opt home-promo-locked" id="homePromo100Box" style="display:none;">
+<input type="checkbox" id="homePromo100" disabled onchange="toggleHomePromo('100')">
+🔒 Скидка 100% на 1-й месяц
 </label>
         <label class="chk-label" style="color:#64748b;">
 <input type="checkbox" id="tariffRouterInstallment" onchange="toggleMoscowRouter()">
@@ -256,9 +282,13 @@
 <div class="yota-plan-top"><span class="yota-plan-name">Абонемент на Максимум</span><span class="yota-plan-price">1 250 ₽</span></div>
 <div class="yota-plan-specs">800 минут • Безлимитный интернет • Безлимитные SMS</div>
 </button>
-       <button id="yotaProstoPlan" class="yota-plan-btn" onclick="selectYotaProsto(this)">
+       <button id="yotaProstoPlan" class="yota-plan-btn" onclick="selectYotaProsto(this, 'prosto')">
 <div class="yota-plan-top"><span class="yota-plan-name">Тариф «Просто»</span><span class="yota-plan-price">560 ₽ за 30 дней </span></div>
 <div class="yota-plan-specs">400 минут • 50 ГБ</div>
+</button>
+       <button id="yotaUdobnoPlan" class="yota-plan-btn" onclick="selectYotaProsto(this, 'udobno')">
+<div class="yota-plan-top"><span class="yota-plan-name">Тариф «Удобно»</span><span class="yota-plan-price">450 ₽ за 30 дней</span></div>
+<div class="yota-plan-specs">1000 минут • Безлимитный интернет</div>
 </button>
       </div>
       <div class="card" id="yotaProstoCard" style="display:none;">
@@ -268,7 +298,7 @@
 <input type="checkbox" id="yotaProstoUnlim" onchange="recalcYotaProsto()">
 <div>
 <div class="yota-opt-title">Безлимитный интернет</div>
-<div class="yota-opt-sub">+300 ₽ к ежемесячной плате</div>
+<div class="yota-opt-sub">+300 ₽ к абонентской плате</div>
 </div>
 </div>
 </label>
@@ -286,7 +316,7 @@
 <input type="checkbox" id="yotaProstoSms" onchange="recalcYotaProsto()">
 <div>
 <div class="yota-opt-title">Безлимитные СМС</div>
-<div class="yota-opt-sub">+200 ₽ к ежемесячной плате</div>
+<div class="yota-opt-sub">+200 ₽ к абонентской плате</div>
 </div>
 </div>
 </label>
@@ -317,10 +347,16 @@
        </ul>
       </section>
       </section>
-      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.2.0</div>
+      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.3.0</div>
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
+        <div class="yota-changelog-version">Версия 3.3.0</div>
+        <p>• На вкладке Клонирования МС и ДИ подняты под поле ввода цены </p>
+        <p>• Цена 400₽ теперь вписана по умолчанию </p>
+        <p>Обновлены цены на ДИ</p>
+        <p>Добавлены ТП ДляДома и ДляДома+</p>
+        <p>Активирована скикда 35% на тп, Срок скидки на ДИ 3м -> 1м и теперь зануляет АП</p>
         <div class="yota-changelog-version">Версия 3.2.0</div>
         <p>• Добалены цвета акцента</p>
         <p>• Вырезан старый дизайн для исключения двойной отрисовки</p>
@@ -403,18 +439,16 @@
 </button>
   <button type="button" class="nav-item active" id="nav-tariffs" onclick="switchTab('tariffs')" aria-label="МегаФон">
 <span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M12.2 2A10 10 0 0 0 9.6 21.7V11.2h2.6V2zm1.5.1V11.6c0 .7-.5 1.2-1.2 1.2h-1.4v9.1A10 10 0 0 0 13.7 2.1zM8.5 6.3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5.2 7.7a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7zm3.4 0a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7zm3.3 0a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7z"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.2 2A10 10 0 0 0 9.6 21.7V11.2h2.6V2zm1.5.1V11.6c0 .7-.5 1.2-1.2 1.2h-1.4v9.1A10 10 0 0 0 13.7 2.1zM8.5 6.3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5.2 7.7a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7zm3.4 0a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7zm3.3 0a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7z"/>
 </svg>
-  
 </span>
 <span>MegaFon</span>
 </button>
   <button type="button" class="nav-item" id="nav-yota" onclick="switchTab('yota')" aria-label="Yota">
 <span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
-  <path d="M8.5 3.2A1.45 1.45 0 0 0 7.05 4.65v1.6a4.95 4.95 0 0 0 3.5 4.73v2.04a4.95 4.95 0 0 0-3.5 4.73v1.6a1.45 1.45 0 0 0 2.9 0v-1.6a2.05 2.05 0 0 1 4.1 0v1.6a1.45 1.45 0 0 0 2.9 0v-1.6a4.95 4.95 0 0 0-3.5-4.73v-2.04a4.95 4.95 0 0 0 3.5-4.73v-1.6a1.45 1.45 0 0 0-2.9 0v1.6a2.05 2.05 0 0 1-4.1 0v-1.6A1.45 1.45 0 0 0 8.5 3.2z"/>
-  <circle cx="12" cy="18.6" r="1.95"/>
+<path d="M8.5 3.2A1.45 1.45 0 0 0 7.05 4.65v1.6a4.95 4.95 0 0 0 3.5 4.73v2.04a4.95 4.95 0 0 0-3.5 4.73v1.6a1.45 1.45 0 0 0 2.9 0v-1.6a2.05 2.05 0 0 1 4.1 0v1.6a1.45 1.45 0 0 0 2.9 0v-1.6a4.95 4.95 0 0 0-3.5-4.73v-2.04a4.95 4.95 0 0 0 3.5-4.73v-1.6a1.45 1.45 0 0 0-2.9 0v1.6a2.05 2.05 0 0 1-4.1 0v-1.6A1.45 1.45 0 0 0 8.5 3.2z"/>
+<circle cx="12" cy="18.6" r="1.95"/>
 </svg>
-  
 </span>
 <span>Yota</span>
 </button>
@@ -445,8 +479,8 @@
    <div id="bExtra" class="b-extra-badge" style="display: none;"></div>
    <div id="bInetBox" class="b-inet-box" style="display: none;">
     <div class="b-inet-head">
-     <span id="bInetTitle">🌐 Дом. интернет 100 Мбит/с</span>
-     <span id="bInetPrice">490 ₽/мес</span>
+     <span id="bInetTitle">🌐 Дом. интернет ДляДома</span>
+     <span id="bInetPrice">520 ₽/30 дн.</span>
     </div>
     <div id="bInetPromo" class="b-inet-promo" style="display: none;">🎁 Первые 3 месяца бесплатно (0 ₽)</div>
    </div>
@@ -1968,7 +2002,96 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     font-size: 13px !important;
     border-radius: 11px !important;
   }
-}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}
+/* Домашняя линейка: единая широкая карточка и аккуратные опции */
+#homeInetTariffGrid .home-combo-card {
+  grid-column:1 / -1 !important; display:block !important; width:100%; min-height:0;
+  padding:16px !important; border-radius:22px !important; cursor:default !important;
+  background:radial-gradient(120% 130% at 0% 0%,rgba(0,185,110,.13),transparent 58%),var(--lg-surface) !important;
+  border:1px solid rgba(16,185,129,.34) !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+#homeInetTariffGrid .home-combo-card.selected {
+  border-color:rgba(0,217,100,.82) !important;
+  box-shadow:0 0 0 1px rgba(0,217,100,.18),0 10px 26px rgba(0,180,95,.16),inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+.home-combo-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.home-combo-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;color:#6ee7b7;font-size:25px;font-weight:800;background:rgba(16,185,129,.13);border:1px solid rgba(16,185,129,.24)}
+.home-combo-copy{min-width:0;flex:1}
+.home-combo-copy .t-name{font-size:16px;font-weight:800;margin-bottom:3px}
+.home-combo-copy .t-specs{font-size:11px;opacity:.76}
+.home-combo-badge{padding:5px 9px;border-radius:999px;font-size:10px;font-weight:800;color:#6ee7b7;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.2);white-space:nowrap}
+.home-tariff-switch{margin:0 !important;min-height:66px}
+.home-tariff-switch .lg-seg-item{min-height:58px;display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;padding:8px 5px !important;white-space:normal}
+.home-tariff-switch .lg-seg-item span{font-size:14px;font-weight:800}
+.home-tariff-switch .lg-seg-item small{display:block;font-size:10px;font-weight:650;opacity:.82}
+.home-tariff-switch .lg-seg-item.active small{opacity:1}
+.home-tariff-switch.is-dragging{cursor:grabbing}
+#tariffInetPanel.home-only-options{padding-top:8px}
+#tariffInetPanel.home-only-options > .chk-label{
+ position:relative;display:grid !important;grid-template-columns:24px minmax(0,1fr);align-items:center;column-gap:12px;row-gap:3px;
+ min-height:62px;padding:11px 13px !important;margin-top:9px !important;border-radius:16px;
+ border:1px solid rgba(148,163,184,.22);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 4px 12px rgba(0,0,0,.08);font-size:13px;line-height:1.25;
+ transition:border-color .2s ease,background .2s ease,transform .2s ease
+}
+#tariffInetPanel.home-only-options > .chk-label:has(input:checked){border-color:rgba(16,185,129,.62);background:linear-gradient(145deg,rgba(16,185,129,.16),rgba(16,185,129,.055));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 16px rgba(16,185,129,.09)}
+#tariffInetPanel.home-only-options > .chk-label input{grid-row:1 / span 2;width:22px !important;height:22px !important}
+#tariffInetPanel.home-only-options > .chk-label::after{grid-column:2;font-size:10px;line-height:1.3;font-weight:500;color:var(--lg-muted)}
+#tariffInetPanel.home-only-options > .chk-label:has(#homePromo50)::after{content:"Первые 2 месяца тариф со скидкой 50%"}
+#tariffInetPanel.home-only-options > .chk-label:has(#homePromo100)::after{content:"Первый месяц тариф бесплатно (0 ₽)"}
+#tariffInetPanel.home-only-options > .chk-label:has(#tariffRouterInstallment)::after{content:"Ежемесячная доплата зависит от выбранной модели роутера"}
+#tariffInetPanel.home-only-options > .chk-label:has(#tariffTvBox)::after{content:"Дополнительно 99 ₽ в месяц к абонентской плате"}
+#tariffInetPanel.home-only-options #mskRouterPanel{margin:10px 0 4px !important}
+@media(max-width:380px){.home-combo-badge{display:none}.home-tariff-switch .lg-seg-item span{font-size:12px}.home-tariff-switch .lg-seg-item small{font-size:9px}}
+#homeTariffCard:not(.selected) #homeTariffLens {
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+#tariffInetPanel.home-only-options > .chk-label:has(#tariffInetPromo3) {
+  display: none !important;
+}
+/* Заблокированная опция скидки 100% на 1-й месяц для «ДляДома» */
+#tariffInetPanel.home-only-options > .chk-label#homePromo100Box {
+  border-color: rgba(239, 68, 68, 0.65) !important;
+  background: linear-gradient(145deg, rgba(239, 68, 68, 0.22), rgba(220, 38, 38, 0.10)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(239, 68, 68, 0.16) !important;
+  color: #fca5a5 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+body:not(.dark-theme) #tariffInetPanel.home-only-options > .chk-label#homePromo100Box {
+  background: linear-gradient(145deg, rgba(239, 68, 68, 0.16), rgba(254, 202, 202, 0.35)) !important;
+  color: #b91c1c !important;
+}
+#tariffInetPanel.home-only-options > .chk-label#homePromo100Box::after {
+  color: rgba(252, 165, 165, 0.85) !important;
+}
+body:not(.dark-theme) #tariffInetPanel.home-only-options > .chk-label#homePromo100Box::after {
+  color: #dc2626 !important;
+}
+#tariffInetPanel.home-only-options > .chk-label#homePromo100Box input[type="checkbox"] {
+  border-color: rgba(239, 68, 68, 0.7) !important;
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  opacity: 0.7 !important;
+}
+/* Запрет выделения текста и нажатий по внешней карточке «Домашний интернет» */
+#homeInetTariffGrid .home-combo-card {
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+#homeInetTariffGrid .home-combo-card:active {
+  transform: none !important;
+}
+#homeInetTariffGrid .home-tariff-switch {
+  pointer-events: auto !important;
+}
+#homeTariffCard:not(.selected) #homeTariffLens {
+  transition: none !important;
+}
+</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -2013,16 +2136,19 @@ if (tg) {
 }
 
 const moscowTariffsData = {
-    'МП5': { bannerName: 'Для развлечений', gb: 'Безлимитный', min: '1000', sms: '100', inet100: 490, inet500: 590, msCost: 300, msFreeCount: 0 },
-    'Минимум': { gb: '10 ГБ', min: '200', sms: '30 ', inet100: 250, inet500: 350, msCost: 0, msFreeCount: 0 },
-    'Минимум +': { gb: '50 ГБ', min: '400', sms: '30', inet100: 100, inet500: 200, msCost: 0, msFreeCount: 0 },
-    'Максимум': { gb: '50 ГБ', min: '800', sms: '300', inet100: 100, inet500: 200, msCost: 0, msFreeCount: 0 },
-    'Оптимальный': { gb: 'Безлимитный', min: '1500', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
-    'Безлимит +': { gb: 'Безлимитный', min: '800', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
-    'Продвинутый': { gb: 'Безлимитный', min: '2000', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 0 },
-    'Семейный +': { gb: 'Безлимитный', min: '2500', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 1 },
-    'ВИП +': { gb: 'Безлимитный', min: '4000', sms: '300', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 2 },
-    'Премиум': { gb: 'Безлимитный', min: '6000', sms: '1000', inet100: 50, inet500: 150, msCost: 0, msFreeCount: 3, noAbonement: true }
+    'МП5': { bannerName: 'Для развлечений', gb: 'Безлимитный', min: '1000', sms: '100', inet100: 520, inet500: 820, msCost: 300, msFreeCount: 0 },
+    'Минимум': { gb: '10 ГБ', min: '200', sms: '30 ', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 0 },
+    'Минимум +': { gb: '50 ГБ', min: '400', sms: '30', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 0 },
+    'Максимум': { gb: '50 ГБ', min: '800', sms: '300', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 0 },
+    'Оптимальный': { gb: 'Безлимитный', min: '1500', sms: '300', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 0 },
+    'Безлимит +': { gb: 'Безлимитный', min: '800', sms: '300', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 0 },
+    'Продвинутый': { gb: 'Безлимитный', min: '2000', sms: '300', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 0 },
+    'Семейный +': { gb: 'Безлимитный', min: '2500', sms: '300', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 1 },
+    'ВИП +': { gb: 'Безлимитный', min: '4000', sms: '300', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 2 },
+    'Премиум': { gb: 'Безлимитный', min: '6000', sms: '1000', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 3, noAbonement: true },
+    'ДляДома': { gb: '—', min: '—', sms: '—', inet100: 0, inet500: 0, defaultSpeed: 100, isHomeOnly: true, fixedMap: 150, noAbonement: true },
+    'ДляДома+': { gb: '—', min: '—', sms: '—', inet100: 0, inet500: 0, defaultSpeed: 500, isHomeOnly: true, fixedMap: 150, noAbonement: true }
+
 };
 
 let cloneInetSpeed = 100, cloneRouterPrice = 200;
@@ -2040,11 +2166,12 @@ function roundMega(val) {
 // Абонементная скидка применяется только к стоимости самого тарифа.
 // Сначала считаем весь срок тарифа со скидкой и округляем только МАП,
 // затем отдельно прибавляем полную АП платных участников за каждый месяц.
-function calcAbonementTotal(tariffFee, months, discount, paidParticipantsMonthly, inetPrice = 0, inetPromo = false, shouldRound = true) {
-    const rawTariffPart = (tariffFee * months * discount) + 150;
+function calcAbonementTotal(tariffFee, months, discount, paidParticipantsMonthly, inetPrice = 0, inetPromo = false, shouldRound = true, zeroTariffFirstMonth = false) {
+    const paidTariffMonths = zeroTariffFirstMonth ? Math.max(0, months - 1) : months;
+    const rawTariffPart = (tariffFee * paidTariffMonths * discount) + 150;
     const tariffPart = shouldRound ? roundMega(rawTariffPart) : Math.round(rawTariffPart);
     const participantsPart = paidParticipantsMonthly * months;
-    const paidInetMonths = inetPromo ? Math.max(0, months - 3) : months;
+    const paidInetMonths = inetPromo ? Math.max(0, months - 1) : months;
     const inetPart = inetPrice * paidInetMonths;
     return tariffPart + participantsPart + inetPart;
 }
@@ -2122,7 +2249,7 @@ window.addEventListener('resize', () => {
 if (workspaceViewport && workspaceTrack) {
     let tracking = false, horizontal = false;
     let sx = 0, sy = 0, lx = 0, lt = 0, vx = 0;
-    const excluded = 'input,textarea,select,option,summary,[contenteditable="true"],.bottom-nav,.banner-overlay,.yota-term-seg,.lg-seg';
+    const excluded = 'input,textarea,select,option,summary,[contenteditable="true"],.bottom-nav,.banner-overlay,.yota-term-seg,.lg-seg,.home-tariff-switch';
     // Карточки и кнопки тарифов не исключаем: короткое касание по-прежнему
     // вызывает их click, а горизонтальное движение перехватывается как свайп страницы.
     workspaceViewport.addEventListener('touchstart', e => {
@@ -2282,8 +2409,10 @@ function onManualFeeInput() {
 const AUTOPAY_DISCOUNT_TARIFFS = new Set(['Минимум', 'Максимум', 'Оптимальный', 'Безлимит +', 'Семейный +', 'Продвинутый', 'ВИП +']);
 function isAutopayDiscountEligible() { return !!(mskTariff && AUTOPAY_DISCOUNT_TARIFFS.has(mskTariff.name)); }
   // Переключатель Скидка с ДИ.
-const ENABLE_MSK_INET_DISCOUNT = false; function isMoscowInetDiscountOn() { return ENABLE_MSK_INET_DISCOUNT && !!(mskTariff && mskTariff.name !== 'Премиум' && document.getElementById('tariffInetCheck').checked); }
+const ENABLE_MSK_INET_DISCOUNT = true; function isMoscowInetDiscountOn() { return ENABLE_MSK_INET_DISCOUNT && !!(mskTariff && !mskTariff.isHomeOnly && mskTariff.name !== 'Премиум' && document.getElementById('tariffInetCheck').checked); }
 function getMoscowTariffDiscountRate() {
+    // Для тарифов «ДляДома» / «ДляДома+» скидки на тариф не действуют.
+    if (mskTariff && mskTariff.isHomeOnly) return 0;
     // Скидки не складываются: выбирается наибольшая применимая скидка к самому тарифу.
     if (isMoscowInetDiscountOn()) return 0.35;
     if (isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked) return 0.20;
@@ -2316,7 +2445,7 @@ function getOptionsState(mode) {
         const msCount = msOn ? Math.min(5, Math.max(1, parseInt(document.getElementById('cloneMsCount').value, 10) || 1)) : 0;
         const paidMsCount = msCount;
         const inetOn = document.getElementById('cloneInetCheck').checked;
-        const inetPrice = inetOn ? (cloneInetSpeed === 100 ? 490 : 590) : 0;
+        const inetPrice = inetOn ? (cloneInetSpeed === 100 ? 520 : 820) : 0;
         const inetPromo = inetOn && document.getElementById('cloneInetPromo3').checked;
         const routerOn = inetOn && document.getElementById('cloneRouterInstallment').checked;
         const routerMonthly = routerOn ? cloneRouterPrice : 0;
@@ -2336,11 +2465,15 @@ function getOptionsState(mode) {
     } else {
         const msOn = document.getElementById('tariffMsCheck').checked;
         const msCount = msOn ? Math.min(5, Math.max(1, parseInt(document.getElementById('tariffMsCount').value, 10) || 1)) : 0;
-        const msFreeCount = mskTariff ? mskTariff.msFreeCount : 0;
+        const msFreeCount = (mskTariff && Number.isFinite(mskTariff.msFreeCount)) ? mskTariff.msFreeCount : 0;
         const paidMsCount = Math.max(0, msCount - msFreeCount);
-        const inetOn = document.getElementById('tariffInetCheck').checked;
-        const inetPrice = inetOn ? (mskInetSpeed === 100 ? mskTariff.inet100 : mskTariff.inet500) : 0;
+        const isHomeOnly = !!(mskTariff && mskTariff.isHomeOnly);
+        const inetOn = isHomeOnly || document.getElementById('tariffInetCheck').checked;
+        const inetPrice = (inetOn && !isHomeOnly) ? (mskInetSpeed === 100 ? mskTariff.inet100 : mskTariff.inet500) : 0;
         const inetPromo = inetOn && document.getElementById('tariffInetPromo3').checked;
+        const homePromoType = mskTariff && mskTariff.isHomeOnly
+            ? (document.getElementById('homePromo50')?.checked ? '50' : (document.getElementById('homePromo100')?.checked ? '100' : null))
+            : null;
         const routerOn = inetOn && document.getElementById('tariffRouterInstallment').checked;
         const routerMonthly = routerOn ? mskRouterPrice : 0;
         const routerName = rtrLabels[mskRouterPrice] || 'РТК';
@@ -2351,7 +2484,7 @@ function getOptionsState(mode) {
             msOn, msCount, paidMsCount,
             msMonthly: paidMsCount * 300,
             msFreeCount,
-            inetOn, inetPrice, inetPromo,
+            inetOn, inetPrice, inetPromo, homePromoType,
             routerOn, routerMonthly, routerName,
             tvOn, tvMonthly, equipMonthly,
             inetMonthlyNow: (inetOn && !inetPromo) ? inetPrice : 0
@@ -2381,32 +2514,53 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     const regularMsMapFee = opts.msOn && opts.msMonthly > 0 ? opts.msMonthly / 2 : opts.msMonthly;
     const msMapFee = isMp5 && opts.msOn ? Math.max(0, regularMsMapFee - 150) : regularMsMapFee;
     // У МП5 базовый МАП фиксированный: 600 ₽ (400 ₽ активация + 200 ₽ остаётся после активации).
-    const baseMapFee = isMp5 ? 600 : roundMega((fee / 2) + 150) + (autopayDiscount ? 1000 : 0);
+        const isHomeOnly = mode === 'msk' && mskTariff && mskTariff.isHomeOnly;
+    const baseMapFee = isHomeOnly ? mskTariff.fixedMap : (isMp5 ? 600 : roundMega((fee / 2) + 150) + (autopayDiscount ? 1000 : 0));
             const startFee = baseMapFee + msMapFee + msSimOnce;
-    const nextMonthTotal = discountedTariffFee + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
+        const homePromoType = isHomeOnly ? opts.homePromoType : null;
+    const discountedHomeFee = homePromoType === '100' ? 0 : (homePromoType === '50' ? Math.round(fee * 0.5) : fee);
+    const bundleFirstMonthFree = mode === 'msk' && !isHomeOnly && opts.inetOn && opts.inetPromo;
+const effectiveTariffFirstMonth = isHomeOnly ? discountedHomeFee : (bundleFirstMonthFree ? 0 : discountedTariffFee);
+const nextMonthTotal = effectiveTariffFirstMonth + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
 
-    let partsList = [isMp5 ? 'базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток)' : '50% АП + 150 ₽ активация'];
+        let partsList = [isHomeOnly ? `МАП ${mskTariff.fixedMap} ₽` : (isMp5 ? 'базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток)' : '50% АП + 150 ₽ активация')];
     if (opts.msOn) {
         partsList.push(`${opts.msCount} уч. МегаСемьи: ${opts.paidMsCount} платн. • + ${msMapFee} ₽ МС (15 дней) + ${msSimOnce} ₽ SIM (по 100 ₽ за участника)`);
     }
 
-    let monthBreakdown = [autopayDiscount ? `${fee} ₽ тариф → ${discountedTariffFee} ₽ с автоплатежом` : `${fee} ₽ тариф`];
-    if (opts.msOn) {
-        monthBreakdown.push(`${opts.msCount} уч. МС: ${opts.paidMsCount} платн. (${opts.msMonthly} ₽/мес)`);
-    }
-    if (opts.inetOn) {
-        monthBreakdown.push(opts.inetPromo ? 'ДИ 0 ₽ (3 мес.)' : `${opts.inetPrice} ₽ ДИ`);
-    }
+      const homeLabel = homePromoType === '100'
+        ? `Домашний интернет ${mskInetSpeed} Мбит/с (1-й месяц бесплатно 0 ₽)`
+        : (homePromoType === '50'
+            ? `Домашний интернет ${mskInetSpeed} Мбит/с (${discountedHomeFee} ₽/мес первые 2 мес.)`
+            : `Домашний интернет ${mskInetSpeed} Мбит/с (${fee} ₽/мес)`);
+
+    const regularTariffLabel = autopayDiscount ? `${fee} ₽ тариф → ${discountedTariffFee} ₽ с автоплатежом` : `${fee} ₽ тариф`;
+let monthBreakdown = [isHomeOnly ? homeLabel : (bundleFirstMonthFree ? 'Тариф 0 ₽ (1-й мес.)' : regularTariffLabel)];
+if (opts.msOn) {
+    monthBreakdown.push(`${opts.msCount} уч. МС: ${opts.paidMsCount} платн. (${opts.msMonthly} ₽/мес)`);
+}
+if (opts.inetOn && !isHomeOnly) {
+    monthBreakdown.push(opts.inetPromo ? 'ДИ 0 ₽ (1-й мес.)' : `${opts.inetPrice} ₽ ДИ`);
+}
     if (opts.routerOn) monthBreakdown.push(`роутер ${opts.routerName} +${opts.routerMonthly} ₽/мес (36 мес.)`);
     if (opts.tvOn) monthBreakdown.push('ТВ-приставка +99 ₽/мес');
 
-    let promoLine = (opts.inetOn && opts.inetPromo)
-        ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">С 4-го месяца: ${discountedTariffFee + opts.msMonthly + opts.inetPrice + opts.equipMonthly} ₽/мес (+${opts.inetPrice} ₽ ДИ)</div>`
-        : '';
+    let promoLine = '';
+    if (homePromoType === '100') {
+        promoLine = `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">1-й месяц: ${opts.equipMonthly} ₽/мес${opts.routerOn ? ' (только рассрочка роутера)' : ''}. Со 2-го месяца: ${fee + opts.equipMonthly} ₽/мес.</div>`;
+    } else if (homePromoType === '50') {
+        promoLine = `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">Первые 2 месяца: ${discountedHomeFee + opts.equipMonthly} ₽/мес. С 3-го месяца: ${fee + opts.equipMonthly} ₽/мес.</div>`;
+      } else if (opts.inetOn && opts.inetPromo) {
+    const regularMonthTotal = discountedTariffFee + opts.msMonthly + opts.inetPrice + opts.equipMonthly;
+    promoLine = bundleFirstMonthFree
+        ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">1-й месяц: ${nextMonthTotal} ₽/мес (тариф и ДИ = 0 ₽${opts.msOn || opts.equipMonthly > 0 ? ', оплачиваются только доп. опции' : ''}). Со 2-го месяца: ${regularMonthTotal} ₽/мес.</div>`
+        : `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">1-й месяц: ${nextMonthTotal} ₽/мес (ДИ = 0 ₽). Со 2-го месяца: ${regularMonthTotal} ₽/мес (+${opts.inetPrice} ₽ ДИ).</div>`;
+}
+
 
     let html = `<div class="no-ab-box"><div class="no-ab-title">Без абонемента (30 дней)</div>
         <div class="no-ab-row"><span>МАП (${partsList.join(' ')}${autopayDiscount ? ' + 1000 ₽ автоплатёж' : ''}):</span><span class="start-price">${startFee} ₽</span></div>
-        <div class="no-ab-ap"><span>Со 2-го месяца:</span><span class="monthly-price">${nextMonthTotal} ₽/мес</span></div>
+                <div class="no-ab-ap"><span>${(homePromoType === '100' || (opts.inetOn && opts.inetPromo)) ? '1-й месяц:' : (homePromoType === '50' ? 'Первые 2 месяца:' : 'Со 2-го месяца:')}</span><span class="monthly-price">${nextMonthTotal} ₽/мес</span></div>
         <div class="sub-sum" style="font-size:12px; margin-top:4px;">Состав: ${monthBreakdown.join(' + ')}</div>
         ${promoLine}
         <button class="banner-trigger-btn red-btn" onclick="openBanner('${mode}', 0, ${fee})">Показать баннер (без абонемента)</button>
@@ -2431,24 +2585,26 @@ function buildAbonementHtml(fee, mode, refBaseFee) {
     plans.forEach(p => {
                         const mPrice = fee * p.d;
         const monthlyAb = mPrice + opts.msMonthly + opts.equipMonthly;
-        const total = calcAbonementTotal(fee, p.m, p.d, opts.msMonthly, opts.inetPrice, opts.inetPromo, mode === 'clone') + (opts.equipMonthly * p.m);
+        const total = calcAbonementTotal(fee, p.m, p.d, opts.msMonthly, opts.inetPrice, opts.inetPromo, mode === 'clone', bundleFirstMonthFree) + (opts.equipMonthly * p.m);
         const save = (mode === 'clone' && !hasReferenceTariff)
             ? Math.round(fee * p.m * (1 - p.d))
             : Math.max(0, (baseCompare * p.m) - (mPrice * p.m));
 
         const monthlyWithAll = monthlyAb + opts.inetMonthlyNow;
 
-        let abBreakdown = [`${mPrice} ₽ тариф`];
+                let abBreakdown = [bundleFirstMonthFree ? `${mPrice} ₽ тариф (1-й мес. 0 ₽)` : `${mPrice} ₽ тариф`];
         if (opts.msOn) {
             abBreakdown.push(`${opts.msCount} уч. МС: ${opts.msMonthly} ₽ МС`);
         }
         if (opts.inetOn) {
-            abBreakdown.push(opts.inetPromo ? 'ДИ 0 ₽ (3 мес.)' : `${opts.inetPrice} ₽ ДИ`);
+            abBreakdown.push(opts.inetPromo ? `${opts.inetPrice} ₽ ДИ (1-й мес. 0 ₽)` : `${opts.inetPrice} ₽ ДИ`);
         }
         if (opts.routerOn) abBreakdown.push(`роутер ${opts.routerName} +${opts.routerMonthly} ₽/мес`);
         if (opts.tvOn) abBreakdown.push('ТВ-приставка +99 ₽/мес');
         let abPromoLine = (opts.inetOn && opts.inetPromo)
-            ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-bottom:6px;">С 4-го месяца: ${monthlyAb + opts.inetPrice} ₽/мес (+${opts.inetPrice} ₽ ДИ)</div>`
+            ? (bundleFirstMonthFree
+                ? `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-bottom:6px;">1-й месяц: ${opts.msMonthly + opts.equipMonthly} ₽/мес (тариф и ДИ = 0 ₽). Со 2-го месяца: ${monthlyAb + opts.inetPrice} ₽/мес.</div>`
+                : `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-bottom:6px;">1-й месяц: ${monthlyAb} ₽/мес (ДИ = 0 ₽). Со 2-го месяца: ${monthlyAb + opts.inetPrice} ₽/мес.</div>`)
             : '';
 
         html += `<div class="res-block">
@@ -2474,7 +2630,7 @@ function calcManual() {
 
     document.getElementById('outputClone').innerHTML = buildAbonementHtml(fee, 'clone', baseFee);
 }
-
+calcManual();
 
 let selectedDeviceTariff = null;
 function selectDeviceTariff(btn, name, price, bonusGb) {
@@ -2483,7 +2639,8 @@ function selectDeviceTariff(btn, name, price, bonusGb) {
     // При любом переходе в линейку устройств сбрасываем и чекбокс, и его модификатор.
     document.getElementById('tariffAutopayCheck').checked = false;
     document.getElementById('tariffAutopayBox').style.display = 'none';
-    document.querySelectorAll('#tariffGrid .tariff-btn, #deviceTariffGrid .tariff-btn').forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('.tariff-btn').forEach(b => b.classList.remove('selected'));
+document.querySelectorAll('#homeTariff100, #homeTariff500').forEach(b => b.classList.remove('active'));
     if (wasSelected) {
         selectedDeviceTariff = null;
         document.getElementById('selectedTariffTitle').textContent = 'Расчет по тарифу';
@@ -2634,6 +2791,7 @@ function scrollToSelectedTariffHeading() {
 function selectMoscowTariff(btn, name, price) {
     const wasSelected = btn.classList.contains('selected');
     document.querySelectorAll('.tariff-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('#homeTariff100, #homeTariff500').forEach(b => b.classList.remove('active'));
     if (wasSelected) {
         mskTariff = null;
         document.getElementById('selectedTariffTitle').textContent = 'Расчет по тарифу';
@@ -2645,6 +2803,7 @@ function selectMoscowTariff(btn, name, price) {
         document.getElementById('tariffAutopayBox').style.display = 'none';
         document.getElementById('tariffInetBox').style.display = 'none';
         document.getElementById('tariffInetPanel').style.display = 'none';
+        document.getElementById('tariffInetPanel').classList.remove('home-only-options');
         mskInetSpeed = 100;
         document.getElementById('mskSpd100').classList.add('active');
         document.getElementById('mskSpd500').classList.remove('active');
@@ -2678,15 +2837,71 @@ function selectMoscowTariff(btn, name, price) {
     autopayBox.style.display = autopayEligible ? 'flex' : 'none';
     autopayCheck.checked = false;
     autopayCheck.disabled = false;
+      document.getElementById('tariffInetCheck').checked = false;
     updateAutopayModifierState();
 
+        const inetCheck = document.getElementById('tariffInetCheck');
+    const speedSeg = document.getElementById('mskSpeedSeg');
     document.getElementById('tariffInetBox').style.display = 'block';
-    document.getElementById('tariffInetSub').textContent = `${mskTariff.inet100} ₽ (100 Мбит) / ${mskTariff.inet500} ₽ (500 Мбит)`;
-    document.getElementById('mskSpd100').textContent = `100 Мбит/с (${mskTariff.inet100} ₽)`;
-    document.getElementById('mskSpd500').textContent = `500 Мбит/с (${mskTariff.inet500} ₽)`;
+
+    const inetHead = document.querySelector('#tariffInetBox .inet-toggle-head');
+    const promoCheck = document.getElementById('tariffInetPromo3');
+    const routerCheck = document.getElementById('tariffRouterInstallment');
+    const tvCheck = document.getElementById('tariffTvBox');
+    const routerPanel = document.getElementById('mskRouterPanel');
+    if (mskTariff.isHomeOnly) {
+        document.getElementById('tariffInetPanel').classList.add('home-only-options');
+        // В тарифах «ДляДома» интернет уже включён в стоимость — отдельная галочка не нужна.
+        inetCheck.checked = true;
+        inetCheck.disabled = true;
+        if (inetHead) inetHead.style.display = 'none';
+        document.getElementById('tariffInetPanel').style.display = 'block';
+        speedSeg.style.display = 'none';
+        mskInetSpeed = mskTariff.defaultSpeed || 100;
+        document.getElementById('tariffInetSub').textContent = mskInetSpeed === 500 ? 'Домашний интернет до 500 Мбит/с уже включён в тариф' : 'Домашний интернет 100 Мбит/с уже включён в тариф';
+                promoCheck.closest('label').style.display = 'none';
+        promoCheck.checked = false;
+        document.getElementById('homePromo50Box').style.display = '';
+        document.getElementById('homePromo100Box').style.display = '';
+        document.getElementById('homePromo50').checked = false;
+        document.getElementById('homePromo100').checked = false;
+        document.getElementById('tariffRouterInstallment').checked = false;
+        routerPanel.style.display = 'none';
+        tvCheck.checked = false;
+    } else {
+        document.getElementById('tariffInetPanel').classList.remove('home-only-options');
+        inetCheck.checked = false;
+        inetCheck.disabled = false;
+        if (inetHead) inetHead.style.display = '';
+        document.getElementById('tariffInetPanel').style.display = 'none';
+        speedSeg.style.display = 'grid';
+        document.getElementById('tariffTvBox').closest('label').style.display = '';
+        promoCheck.checked = false;
+              promoCheck.closest('label').style.display = '';
+        document.getElementById('homePromo50Box').style.display = 'none';
+        document.getElementById('homePromo100Box').style.display = 'none';
+        document.getElementById('homePromo50').checked = false;
+        document.getElementById('homePromo100').checked = false;
+        routerCheck.checked = false;
+        tvCheck.checked = false;
+        routerPanel.style.display = 'none';
+        document.getElementById('tariffInetSub').textContent = `${mskTariff.inet100} ₽ (100 Мбит) / ${mskTariff.inet500} ₽ (500 Мбит)`;
+        document.getElementById('mskSpd100').textContent = `100 Мбит/с (${mskTariff.inet100} ₽)`;
+        document.getElementById('mskSpd500').textContent = `500 Мбит/с (${mskTariff.inet500} ₽)`;
+    }
 
     recalcMsk();
+    if (!mskTariff.isHomeOnly) {
     scrollToSelectedTariffHeading();
+}
+}
+function toggleHomePromo(type) {
+    if (type === '50' && document.getElementById('homePromo50').checked) {
+        document.getElementById('homePromo100').checked = false;
+    } else if (type === '100' && document.getElementById('homePromo100').checked) {
+        document.getElementById('homePromo50').checked = false;
+    }
+    recalcMsk();
 }
 
 function toggleMoscowInet() {
@@ -2714,6 +2929,45 @@ function setMoscowRouterPrice(price) {
     });
     recalcMsk();
 }
+
+function selectHomeTariff(speed, customTranslateX = null) {
+    const card = document.getElementById('homeTariffCard');
+  const wasHomeSelected = !!(mskTariff && mskTariff.isHomeOnly);
+    const isPlus = Number(speed) === 500;
+    const name = isPlus ? 'ДляДома+' : 'ДляДома';
+    const price = isPlus ? 875 : 575;
+    const alreadyActive = !!(mskTariff && mskTariff.isHomeOnly && mskTariff.name === name);
+
+    if (alreadyActive && customTranslateX === null) {
+        selectMoscowTariff(card, name, price);
+        return;
+    }
+
+    if (!alreadyActive) {
+        card.classList.remove('selected');
+        selectMoscowTariff(card, name, price);
+    }
+    mskInetSpeed = Number(speed);
+    document.getElementById('homeTariff100').classList.toggle('active', !isPlus);
+    document.getElementById('homeTariff500').classList.toggle('active', isPlus);
+    moveHomeTariffLens(customTranslateX, !wasHomeSelected && customTranslateX === null);
+    recalcMsk();
+}
+function moveHomeTariffLens(customX = null, instant = false) {
+    const lens = document.getElementById('homeTariffLens');
+    if (!lens) return;
+    if (instant) {
+        lens.style.setProperty('transition', 'none', 'important');
+    }
+    lens.style.transform = customX !== null
+        ? `translate3d(${customX}px, 0, 0) scale(1.05, 1.13)`
+        : `translate3d(${mskInetSpeed === 500 ? 100 : 0}%, 0, 0) scale(1)`;
+    if (instant) {
+        void lens.offsetWidth;
+        lens.style.transition = '';
+    }
+}
+
 
 function setMoscowInetSpeed(spd) {
   
@@ -2833,7 +3087,27 @@ function openYotaBanner(planKey) {
         if (tg.BackButton) tg.BackButton.show();
     }
 }
-function selectYotaProsto(btn) {
+let activeYotaTariffKey = 'prosto';
+const YOTA_CUSTOM_PLANS = {
+    prosto: {
+        title: 'Тариф «Просто»',
+        base: 560,
+        minutes: '400',
+        baseGb: '50 ГБ',
+        allowUnlim: true,
+        allowAutopay: true
+    },
+    udobno: {
+        title: 'Тариф «Удобно»',
+        base: 450,
+        minutes: '1000',
+        baseGb: 'Безлимитный',
+        allowUnlim: false,
+        allowAutopay: false
+    }
+};
+
+function selectYotaProsto(btn, planKey = 'prosto') {
     const wasSelected = btn.classList.contains('selected');
     document.querySelectorAll('.yota-plan-btn').forEach(b => b.classList.remove('selected'));
     const card = document.getElementById('yotaProstoCard');
@@ -2842,21 +3116,38 @@ function selectYotaProsto(btn) {
         closeBanner();
         return;
     }
+    activeYotaTariffKey = planKey;
+    const cfg = YOTA_CUSTOM_PLANS[planKey] || YOTA_CUSTOM_PLANS.prosto;
     btn.classList.add('selected');
     card.style.display = 'block';
+    document.getElementById('yotaProstoTitle').textContent = cfg.title;
+
+    const unlimBox = document.getElementById('yotaProstoUnlim').closest('label');
+    const autopayBox = document.getElementById('yotaProstoAutopay').closest('label');
+    document.getElementById('yotaProstoUnlim').checked = false;
+    document.getElementById('yotaProstoAutopay').checked = false;
+    document.getElementById('yotaProstoSms').checked = false;
+
+    unlimBox.style.display = cfg.allowUnlim ? 'flex' : 'none';
+    autopayBox.style.display = cfg.allowAutopay ? 'flex' : 'none';
+
     recalcYotaProsto();
     requestAnimationFrame(() => {
         const heading = document.getElementById('yotaProstoTitle');
         if (!heading) return;
         const offset = (Number(tg?.contentSafeAreaInset?.top) || 0) || ((Number(tg?.safeAreaInset?.top) || 0) + 64);
-        window.scrollTo({ top: Math.max(0, heading.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+        const slide = heading.closest('.workspace-slide');
+        if (slide) {
+            slide.scrollTo({ top: Math.max(0, heading.getBoundingClientRect().top + slide.scrollTop - offset), behavior: 'smooth' });
+        }
     });
 }
 
 function recalcYotaProsto() {
-    const base = 560;
-    const unlim = document.getElementById('yotaProstoUnlim').checked;
-    const autopay = document.getElementById('yotaProstoAutopay').checked;
+    const cfg = YOTA_CUSTOM_PLANS[activeYotaTariffKey] || YOTA_CUSTOM_PLANS.prosto;
+    const base = cfg.base;
+    const unlim = cfg.allowUnlim && document.getElementById('yotaProstoUnlim').checked;
+    const autopay = cfg.allowAutopay && document.getElementById('yotaProstoAutopay').checked;
     const sms = document.getElementById('yotaProstoSms').checked;
 
     const discountedBase = autopay ? Math.round(base * 0.80) : base;
@@ -2869,7 +3160,7 @@ function recalcYotaProsto() {
 
     document.getElementById('outputYotaProsto').innerHTML = `
         <div class="no-ab-box" style="margin-bottom:0;">
-            <div class="no-ab-title">Тариф YOTA «Просто»</div>
+            <div class="no-ab-title">Тариф YOTA ${cfg.title.replace('Тариф ', '')}</div>
             <div class="no-ab-row"><span>Стартовый платёж${autopay ? ' (условие автоплатежа)' : ''}:</span><span class="start-price">${startFee} ₽</span></div>
             <div class="no-ab-ap"><span>Абонентская плата (30 дней):</span><span class="monthly-price" style="color:#0284c7;">${monthlyTotal} ₽/мес</span></div>
             <div class="sub-sum" style="font-size:12px; margin-top:4px;">Состав: ${parts.join(' ')}</div>
@@ -2878,9 +3169,10 @@ function recalcYotaProsto() {
 }
 
 function openYotaProstoBanner() {
-    const base = 560;
-    const unlim = document.getElementById('yotaProstoUnlim').checked;
-    const autopay = document.getElementById('yotaProstoAutopay').checked;
+    const cfg = YOTA_CUSTOM_PLANS[activeYotaTariffKey] || YOTA_CUSTOM_PLANS.prosto;
+    const base = cfg.base;
+    const unlim = cfg.allowUnlim && document.getElementById('yotaProstoUnlim').checked;
+    const autopay = cfg.allowAutopay && document.getElementById('yotaProstoAutopay').checked;
     const sms = document.getElementById('yotaProstoSms').checked;
 
     const discountedBase = autopay ? Math.round(base * 0.80) : base;
@@ -2891,9 +3183,9 @@ function openYotaProstoBanner() {
     const bSub = document.getElementById('bSubtitle');
     bSub.style.display = 'inline-block';
     bSub.textContent = 'YOTA • ТАРИФ';
-    document.getElementById('bTitle').textContent = 'Тариф «Просто»';
-    document.getElementById('bGb').textContent = unlim ? 'Безлимитный' : '50 ГБ';
-    document.getElementById('bMin').textContent = '400';
+    document.getElementById('bTitle').textContent = cfg.title;
+    document.getElementById('bGb').textContent = cfg.allowUnlim ? (unlim ? 'Безлимитный' : cfg.baseGb) : cfg.baseGb;
+    document.getElementById('bMin').textContent = cfg.minutes;
     document.getElementById('bSms').textContent = sms ? 'Безлимитные' : '—';
     document.getElementById('bSpecsGrid').style.display = 'grid';
     document.getElementById('bExtra').style.display = 'none';
@@ -2917,6 +3209,7 @@ function openYotaProstoBanner() {
         if (tg.BackButton) tg.BackButton.show();
     }
 }
+
 
 function openBanner(mode, months, fee) {
     document.getElementById('clientBanner').classList.remove('yota-banner-theme');
@@ -2956,11 +3249,12 @@ function openBanner(mode, months, fee) {
             bExtra.style.display = 'inline-block';
             bExtra.textContent = `👨‍👩‍👧‍👦 МегаСемья: ${opts.msCount} уч. (${opts.paidMsCount} платн.)`;
         }
-        if (opts.inetOn) {
+                if (opts.inetOn) {
             bInetBox.style.display = 'block';
             document.getElementById('bInetTitle').textContent = `🌐 Дом. интернет ${cloneInetSpeed} Мбит/с`;
             document.getElementById('bInetPrice').textContent = `${opts.inetPrice} ₽/мес`;
             bInetPromo.style.display = opts.inetPromo ? 'inline-block' : 'none';
+            bInetPromo.textContent = '🎁 Первый месяц ДИ бесплатно (0 ₽)';
         }
     } else {
         bSub.style.display = 'inline-block';
@@ -2976,21 +3270,38 @@ function openBanner(mode, months, fee) {
             const freeShown = Math.min(opts.msCount, opts.msFreeCount);
             bExtra.textContent = `👨‍👩‍👧‍👦 МегаСемья: ${opts.msCount} уч. • бесплатно: ${freeShown} • платно: ${opts.paidMsCount}`;
         }
-        if (opts.inetOn) {
+                if (opts.inetOn) {
             bInetBox.style.display = 'block';
             document.getElementById('bInetTitle').textContent = `🌐 Дом. интернет ${mskInetSpeed} Мбит/с`;
             document.getElementById('bInetPrice').textContent = `${opts.inetPrice} ₽/мес`;
             bInetPromo.style.display = opts.inetPromo ? 'inline-block' : 'none';
+            bInetPromo.textContent = '🎁 Первый месяц бесплатно: тариф + ДИ = 0 ₽';
+        }
+              bInetPromo.style.display = opts.inetPromo ? 'inline-block' : 'none';
+    }
+        if (mode === 'msk' && mskTariff && mskTariff.isHomeOnly) {
+        bSub.textContent = 'Домашний интернет';
+        bSpecs.style.display = 'none';
+        bInetBox.style.display = 'block';
+        document.getElementById('bInetTitle').textContent = mskInetSpeed === 500 ? '🌐 Домашний интернет до 500 Мбит/с' : '🌐 Домашний интернет 100 Мбит/с';
+        document.getElementById('bInetPrice').textContent = 'Включён в тариф';
+        if (opts.homePromoType === '100') {
+            bInetPromo.style.display = 'inline-block';
+            bInetPromo.textContent = '🎁 Скидка 100% на 1-й месяц (0 ₽)';
+        } else if (opts.homePromoType === '50') {
+            bInetPromo.style.display = 'inline-block';
+            bInetPromo.textContent = '🎁 Скидка 50% на первые 2 месяца';
+        } else {
+            bInetPromo.style.display = 'none';
         }
     }
-
     const isMp5 = !!(mskTariff && mskTariff.name === 'МП5');
     const msSimOnce = opts.msOn ? opts.msCount * 100 : 0;
     // У МП5 первый участник не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽.
     const regularMsMapFee = opts.msOn && opts.msMonthly > 0 ? opts.msMonthly / 2 : opts.msMonthly;
     const msMapFee = isMp5 && opts.msOn ? Math.max(0, regularMsMapFee - 150) : regularMsMapFee;
     // Базовый МАП МП5 фиксированный — 600 ₽; у остальных тарифов действует общая формула.
-    const baseMapFee = isMp5 ? 600 : roundMega((fee / 2) + 150);
+        const baseMapFee = (mskTariff && mskTariff.isHomeOnly) ? mskTariff.fixedMap : (isMp5 ? 600 : roundMega((fee / 2) + 150));
     // В клиентском баннере акция с автоплатежом требует стартового пополнения на 1000 ₽.
     // Это добавляется только к стартовому платежу баннера; расчет сотрудника не меняется.
     const bannerAutopayExtra = !isMoscowInetDiscountOn() && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked ? 1000 : 0;
@@ -3000,16 +3311,23 @@ function openBanner(mode, months, fee) {
     if (months === 0) {
         const autopayDiscount = !isMoscowInetDiscountOn() && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
         const tariffMonthly = mode === 'msk' ? getMoscowTariffFeeAfterDiscount(fee) : (autopayDiscount ? Math.round(fee * 0.80) : fee);
-        const fullMonthlyTotal = fee + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
-        const discountedMonthlyTotal = tariffMonthly + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
-        const anyTariffDiscount = mode === 'msk' ? getMoscowTariffDiscountRate() > 0 : autopayDiscount;
-        const total30Days = discountedMonthlyTotal;
+        const isHomePlan = mode === 'msk' && !!(mskTariff && mskTariff.isHomeOnly);
+        const hPromo = isHomePlan ? opts.homePromoType : null;
+        const isMskBundlePromo1 = mode === 'msk' && !isHomePlan && opts.inetOn && opts.inetPromo;
+        const isCloneInetPromo1 = mode === 'clone' && opts.inetOn && opts.inetPromo;
+        const discountedHome = hPromo === '100' ? 0 : (hPromo === '50' ? Math.round(fee * 0.5) : fee);
+        const firstMonthTariffPrice = isHomePlan ? discountedHome : (isMskBundlePromo1 ? 0 : tariffMonthly);
+        const fullMonthlyTotal = fee + opts.msMonthly + opts.inetPrice + opts.equipMonthly;
+        const discountedMonthlyTotal = firstMonthTariffPrice + opts.msMonthly + opts.inetMonthlyNow + opts.equipMonthly;
+        const anyTariffDiscount = isHomePlan ? Boolean(hPromo) : (isMskBundlePromo1 || isCloneInetPromo1 || (mode === 'msk' ? getMoscowTariffDiscountRate() > 0 : autopayDiscount));
         bPriceLbl.style.display = 'block';
-        bPriceLbl.textContent = 'Абонентская плата за 30 дней';
+        bPriceLbl.textContent = (hPromo === '100' || isMskBundlePromo1 || isCloneInetPromo1)
+            ? 'Абонентская плата (1-й месяц)'
+            : (hPromo === '50' ? 'Абонентская плата (первые 2 месяца)' : 'Абонентская плата за 30 дней');
         bPriceMain.innerHTML = anyTariffDiscount
             ? `<span class="autopay-banner-old-price"><del>${fullMonthlyTotal} ₽/мес</del></span> <span>${discountedMonthlyTotal} ₽/мес</span>`
-            : `${total30Days} ₽ / 30 дней`;
-        
+            : `${discountedMonthlyTotal} ₽ / 30 дней`;
+
         let notes = [`Стартовый платёж: ${startFee} ₽`];
         let extraParts = [];
         if (opts.msMonthly > 0) extraParts.push(`МегаСемья ${opts.msMonthly} ₽/мес`);
@@ -3017,17 +3335,26 @@ function openBanner(mode, months, fee) {
         if (opts.routerMonthly > 0) extraParts.push(`роутер ${opts.routerName} ${opts.routerMonthly} ₽/мес`);
         if (opts.tvMonthly > 0) extraParts.push('ТВ-приставка 99 ₽/мес');
         if (extraParts.length > 0) notes.push(`Дополнительно: ${extraParts.join(', ')}`);
-        if (opts.inetOn && opts.inetPromo) {
-            notes.push(`С 4-го месяца: ${nextMonthFee + opts.inetPrice} ₽ / 30 дней`);
+        if (isHomePlan && hPromo === '100') {
+            notes.push(`Со 2-го месяца: ${fee + opts.equipMonthly} ₽ / 30 дней`);
+            if (opts.routerOn) notes.push(`В 1-й месяц оплачивается только роутер: ${opts.routerMonthly} ₽/мес`);
+        } else if (isHomePlan && hPromo === '50') {
+            notes.push(`С 3-го месяца: ${fee + opts.equipMonthly} ₽ / 30 дней`);
+        } else if (isMskBundlePromo1) {
+            notes.push(`1-й месяц: тариф и домашний интернет = 0 ₽${(opts.msMonthly + opts.equipMonthly) > 0 ? ` (оплачиваются только доп. опции: ${opts.msMonthly + opts.equipMonthly} ₽/мес)` : ''}`);
+            notes.push(`Со 2-го месяца: ${nextMonthFee + opts.inetPrice} ₽ / 30 дней`);
+        } else if (isCloneInetPromo1) {
+            notes.push(`Со 2-го месяца: ${nextMonthFee + opts.inetPrice} ₽ / 30 дней (+${opts.inetPrice} ₽ ДИ)`);
         }
-        if (mode === 'msk' && isMoscowInetDiscountOn()) notes.push('Скидка 35% на тариф при подключенном домашнем интернете');
+        if (mode === 'msk' && !isHomePlan && isMoscowInetDiscountOn()) notes.push('Скидка 35% на тариф при подключенном домашнем интернете');
         bPriceSub.innerHTML = notes.join('<br>');
         bSave.style.display = 'none';
     } else {
         const discMap = { 3: 0.90, 6: 0.85, 12: 0.80 };
         const mPrice = fee * discMap[months];
         const monthlyAb = mPrice + opts.msMonthly + opts.equipMonthly;
-        const total = calcAbonementTotal(fee, months, discMap[months], opts.msMonthly, opts.inetPrice, opts.inetPromo, mode === 'clone') + (opts.equipMonthly * months);
+        const isMskBundlePromo1 = mode === 'msk' && !(mskTariff && mskTariff.isHomeOnly) && opts.inetOn && opts.inetPromo;
+        const total = calcAbonementTotal(fee, months, discMap[months], opts.msMonthly, opts.inetPrice, opts.inetPromo, mode === 'clone', isMskBundlePromo1) + (opts.equipMonthly * months);
 
         const save = (mode === 'clone' && !(parseFloat(document.getElementById('baseFee').value) > 0))
             ? Math.round(fee * months * (1 - discMap[months]))
@@ -3041,7 +3368,13 @@ function openBanner(mode, months, fee) {
         if (opts.routerOn) subLines.push(`Роутер ${opts.routerName} (рассрочка 36 мес.): +${opts.routerMonthly} ₽/мес к АП.`);
         if (opts.tvOn) subLines.push('ТВ-приставка: +99 ₽/мес к АП.');
         if (opts.inetOn && opts.inetPromo) {
-            subLines.push(`С 4-го месяца: ${monthlyAb + opts.inetPrice} ₽ / 30 дней`);
+            if (isMskBundlePromo1) {
+                subLines.push(`1-й месяц: ${opts.msMonthly + opts.equipMonthly} ₽ / 30 дней (тариф и ДИ = 0 ₽)`);
+                subLines.push(`Со 2-го месяца: ${monthlyAb + opts.inetPrice} ₽ / 30 дней`);
+            } else {
+                subLines.push(`1-й месяц: ${monthlyAb} ₽ / 30 дней (ДИ = 0 ₽)`);
+                subLines.push(`Со 2-го месяца: ${monthlyAb + opts.inetPrice} ₽ / 30 дней`);
+            }
         }
         if (mode === 'msk' && isMoscowInetDiscountOn()) {
             subLines.push(`После окончания абонемента: ${Math.round(fee * 0.65) + opts.msMonthly + opts.inetPrice + opts.equipMonthly} ₽ / 30 дней (скидка 35% на тариф; МегаСемья и ДИ без скидки)`);
@@ -3050,6 +3383,7 @@ function openBanner(mode, months, fee) {
         bSave.style.display = 'block';
         bSave.textContent = `🎉 Ваша выгода: ${save} ₽`;
     }
+
 
     document.getElementById('clientBanner').classList.add('open');
     if (tg) {
@@ -3451,6 +3785,7 @@ if (tg) {
 
     bindDrag('cloneSpeedSeg', 'cloneSpeedLens', [100, 500], (v, x) => setCloneInetSpeed(v, x));
     bindDrag('mskSpeedSeg', 'mskSpeedLens', [100, 500], (v, x) => setMoscowInetSpeed(v, x));
+    bindDrag('homeTariffSwitch', 'homeTariffLens', [100, 500], (v, x) => selectHomeTariff(v, x));
     bindDrag('cloneRouterPanel', 'cloneRouterLens', [180, 200, 230], (v, x) => setCloneRouterPrice(v, x));
     bindDrag('mskRouterPanel', 'mskRouterLens', [180, 200, 230], (v, x) => setMoscowRouterPrice(v, x));
 })();
