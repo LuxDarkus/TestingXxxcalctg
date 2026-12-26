@@ -2909,8 +2909,7 @@ body:not(.dark-theme).new-year-theme #page-about .card {
 
 body.new-year-theme #page-about .card::after {
   display: none !important;
-}
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -2940,19 +2939,86 @@ function toggleTheme() {
 
 const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 
+function getThemeHeaderColor() {
+    const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
+    const isNewYear = document.body.classList.contains('new-year-theme');
+    if (isNewYear) {
+        return isDark ? '#030b17' : '#cbe8ff';
+    }
+    return isDark ? '#000000' : '#f2f2f7';
+}
+
+function updateSafeArea() {
+    if (!tg) return;
+    const bottom = tg.safeAreaInset?.bottom || 0;
+    const h = tg.viewportStableHeight || window.innerHeight;
+    document.documentElement.style.setProperty('--app-height', h + 'px');
+    document.documentElement.style.setProperty('--tg-safe-area-inset-top', (tg.safeAreaInset?.top || 0) + 'px');
+    document.documentElement.style.setProperty('--tg-content-safe-area-inset-top', (tg.contentSafeAreaInset?.top || 0) + 'px');
+    document.documentElement.style.setProperty('--tg-safe-area-inset-bottom', bottom + 'px');
+    window.scrollTo(0, 0);
+}
+
+function triggerTgHaptic(type = 'light') {
+    const haptic = tg && tg.HapticFeedback;
+    if (!haptic) return;
+    try {
+        if (type === 'selection') {
+            haptic.selectionChanged();
+        } else if (type === 'success') {
+            haptic.notificationOccurred('success');
+        } else {
+            haptic.impactOccurred(type);
+        }
+    } catch (e) {}
+}
+
 if (tg) {
     tg.ready();
     tg.expand();
-    if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
-    const initialThemeColor = document.body.classList.contains('dark-theme') ? '#000000' : '#f2f2f7';
-    if (tg.setHeaderColor) tg.setHeaderColor(initialThemeColor);
-    if (tg.setBackgroundColor) tg.setBackgroundColor(initialThemeColor);
+
+    if (typeof tg.requestFullscreen === 'function' && !tg.isFullscreen) {
+        try { tg.requestFullscreen(); } catch (e) {}
+    }
+
+    if (typeof tg.disableVerticalSwipes === 'function') {
+        tg.disableVerticalSwipes();
+    }
+
+    updateSafeArea();
+    tg.onEvent('safeAreaChanged', updateSafeArea);
+    tg.onEvent('contentSafeAreaChanged', updateSafeArea);
+    tg.onEvent('viewportChanged', updateSafeArea);
+    tg.onEvent('fullscreenChanged', updateSafeArea);
+
+    const headerColor = getThemeHeaderColor();
+    if (tg.setHeaderColor) tg.setHeaderColor(headerColor);
+    if (tg.setBackgroundColor) tg.setBackgroundColor(headerColor);
+
     if (tg.BackButton) {
-        tg.BackButton.onClick(function() {
+        tg.BackButton.onClick(function () {
             closeBanner();
         });
     }
+
+    document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+
+        if (target.closest('.nav-item, .lg-seg-item, .yota-term-item')) {
+            triggerTgHaptic('selection');
+            return;
+        }
+        if (target.closest('.banner-trigger-btn')) {
+            triggerTgHaptic('success');
+            return;
+        }
+        if (target.closest('.tariff-btn, .yota-plan-btn, .theme-circle-btn, .promo-nav-toggle-btn, .ms-toggle-box, .inet-toggle-box, .autopay-toggle-box, .yota-opt-box, summary, input[type="checkbox"]')) {
+            triggerTgHaptic('light');
+        }
+    }, { passive: true });
 }
+
 
 const moscowTariffsData = {
     'МП5': { bannerName: 'Для развлечений', gb: 'Безлимитный', min: '1000', sms: '100', inet100: 520, inet500: 820, msCost: 300, msFreeCount: 0 },
@@ -4300,39 +4366,6 @@ function closeBanner() {
         if (tg.BackButton) tg.BackButton.hide();
     }
 }
-// Функция для актуального цвета шапки с учетом текущей темы
-function getThemeHeaderColor() {
-    // Проверяем, включена ли темная тема (обычно класс dark-theme или dark  body)
-    const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
-    return isDark ? '#000000' : '#f2f2f7';
-}
-
-// Настройка отступов  шапки при запуске
-if (tg) {
-    tg.ready();
-    tg.expand();
-
-        function updateSafeArea() {
-        const top = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
-        const bottom = tg.safeAreaInset?.bottom || 0;
-        const h = tg.viewportStableHeight || window.innerHeight;
-        document.documentElement.style.setProperty('--app-height', h + 'px');
-        document.documentElement.style.setProperty('--tg-safe-area-inset-top', (tg.safeAreaInset?.top || 0) + 'px');
-        document.documentElement.style.setProperty('--tg-content-safe-area-inset-top', (tg.contentSafeAreaInset?.top || 0) + 'px');
-        document.documentElement.style.setProperty('--tg-safe-area-inset-bottom', bottom + 'px');
-        window.scrollTo(0, 0);
-        }
-  
-    updateSafeArea();
-    tg.onEvent('safeAreaChanged', updateSafeArea);
-    tg.onEvent('contentSafeAreaChanged', updateSafeArea);
-    tg.onEvent('viewportChanged', updateSafeArea);
-
-    // Красим шапку при старте
-    if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
-    if (tg.setBackgroundColor) tg.setBackgroundColor(getThemeHeaderColor());
-}
-
 
 // Линза навигации
 (function initDraggableNavLens(){
@@ -5070,5 +5103,8 @@ const NEW_YEAR_THEME_ENABLED = true;
 
     snowContainer.appendChild(frag);
     document.body.prepend(snowContainer);
-})();
-</script></html>
+      if (window.Telegram?.WebApp?.setHeaderColor) {
+        window.Telegram.WebApp.setHeaderColor(getThemeHeaderColor());
+        window.Telegram.WebApp.setBackgroundColor(getThemeHeaderColor());
+    }
+})();</script></html>
