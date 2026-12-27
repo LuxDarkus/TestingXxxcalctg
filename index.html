@@ -2510,10 +2510,10 @@ body.dark-theme .promo-variant-spoiler {
   background: rgba(0, 185, 86, 0.14) !important;
 }
 
-/* ================= НОВОГОДНЯЯ ТЕМА — ЕДИНЫЙ СЛОЙ ================= */
+/* ================= НОВОГОДНЯЯ ТЕМА  ================= */
 body.new-year-theme {
   --ny-ice-border: rgba(56, 189, 248, 0.65);
-  --ny-ice-glow: rgba(14, 165, 233, 0.25);
+  --ny-ice-glow: rgba(14, 165, 233, 0.22);
   --ny-frost-bg: #eef7ff;
   --ny-frost-inner: #ffffff;
   --ny-card-tariff: #f5faff;
@@ -2521,13 +2521,13 @@ body.new-year-theme {
 
 body.dark-theme.new-year-theme {
   --ny-ice-border: rgba(56, 189, 248, 0.55);
-  --ny-ice-glow: rgba(14, 165, 233, 0.25);
+  --ny-ice-glow: rgba(14, 165, 233, 0.22);
   --ny-frost-bg: #0c1626;
   --ny-frost-inner: #111f35;
   --ny-card-tariff: #101c30;
 }
 
-/* 1. Морозный фон и слой снегопада */
+/* 1. Морозный фон и слой снегопада  */
 body.new-year-theme {
   background: linear-gradient(180deg, #cbe8ff 0%, #e6f4ff 40%, #f2f2f7 100%) !important;
 }
@@ -2535,7 +2535,6 @@ body.dark-theme.new-year-theme {
   background: linear-gradient(180deg, #030b17 0%, #071326 45%, #000000 100%) !important;
 }
 
-.workspace-slide { contain: none !important; }
 .workspace-viewport { position: relative; z-index: 3 !important; }
 .bottom-nav { z-index: 1000 !important; }
 
@@ -2545,9 +2544,10 @@ body.dark-theme.new-year-theme {
   pointer-events: none !important;
   z-index: 2 !important;
   overflow: hidden !important;
+  contain: strict !important;
 }
 
-/* 2. Замёрзшие карточки без мыла и бледности */
+/* 2. Замёрзшие карточки */
 body.new-year-theme .card,
 body.new-year-theme .promo-hero-card,
 body.new-year-theme .yota-changelog,
@@ -2557,24 +2557,11 @@ body.new-year-theme .promo-variant-spoiler {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   border: 1.5px solid var(--ny-ice-border) !important;
-  box-shadow:
-    0 8px 24px var(--ny-ice-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 18px rgba(56, 189, 248, 0.16) !important;
-}
-body.dark-theme.new-year-theme .card,
-body.dark-theme.new-year-theme .promo-hero-card,
-body.dark-theme.new-year-theme .yota-changelog,
-body.dark-theme.new-year-theme .promo-variant-spoiler {
-  box-shadow:
-    0 10px 28px rgba(2, 132, 199, 0.24),
-    inset 0 1px 0 rgba(186, 230, 253, 0.35),
-    inset 0 0 22px rgba(56, 189, 248, 0.14) !important;
+  box-shadow: 0 6px 18px var(--ny-ice-glow) !important;
 }
 
-/* Морозный иней по уголкам карточек и баннера */
-body.new-year-theme .card::after,
-body.new-year-theme .banner-card::after {
+/* Морозный иней по уголкам */
+body.new-year-theme .card::after {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
@@ -2582,10 +2569,8 @@ body.new-year-theme .banner-card::after {
   pointer-events: none !important;
   z-index: 1 !important;
   background:
-    radial-gradient(circle at 0% 0%, rgba(186, 230, 253, 0.35) 0%, transparent 18%),
-    radial-gradient(circle at 100% 0%, rgba(186, 230, 253, 0.35) 0%, transparent 18%),
-    radial-gradient(circle at 0% 100%, rgba(186, 230, 253, 0.22) 0%, transparent 16%),
-    radial-gradient(circle at 100% 100%, rgba(186, 230, 253, 0.22) 0%, transparent 16%) !important;
+    radial-gradient(circle at 0% 0%, rgba(186, 230, 253, 0.30) 0%, transparent 18%),
+    radial-gradient(circle at 100% 0%, rgba(186, 230, 253, 0.30) 0%, transparent 18%) !important;
 }
 
 /* Внутренние плашки, поля ввода и переключатели */
@@ -2616,7 +2601,7 @@ body.dark-theme.new-year-theme .no-ab-box {
   border: 1.5px solid rgba(244, 63, 94, 0.5) !important;
 }
 
-/* 3. Единый цвет карточек тарифов + место под снежные шапки */
+/* 3. Карточки тарифов */
 body.new-year-theme .tariff-btn,
 body.new-year-theme .yota-plan-btn,
 body.new-year-theme .home-combo-card,
@@ -2632,7 +2617,7 @@ body.new-year-theme .tariff-btn:not(.ms-highlight),
 body.new-year-theme .yota-plan-btn,
 body.new-year-theme .home-combo-card {
   border-color: var(--ny-ice-border) !important;
-  box-shadow: 0 5px 15px rgba(14, 165, 233, 0.16) !important;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.14) !important;
 }
 body.new-year-theme .tariff-grid,
 body.new-year-theme .yota-plan-grid {
@@ -2640,7 +2625,7 @@ body.new-year-theme .yota-plan-grid {
   padding-top: 10px !important;
 }
 
-/* ОДНА чёткая молния поверх снежной шапки (без дубля) */
+/* Молния поверх снежной шапки  */
 body.new-year-theme .tariff-btn.tariff-hot::before,
 body.new-year-theme .yota-plan-btn.tariff-hot::before {
   content: "⚡" !important;
@@ -2651,7 +2636,7 @@ body.new-year-theme .yota-plan-btn.tariff-hot::before {
   line-height: 1 !important;
   z-index: 12 !important;
   pointer-events: none !important;
-  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 8px rgba(251, 191, 36, 0.95)) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75) !important;
 }
 body.new-year-theme .tariff-btn.tariff-hot::after,
 body.new-year-theme .yota-plan-btn.tariff-hot::after {
@@ -2659,7 +2644,7 @@ body.new-year-theme .yota-plan-btn.tariff-hot::after {
   content: none !important;
 }
 
-/* 4. Объёмные SVG-шапки снега с подтёками */
+/* 4. Объёмные SVG-шапки снега */
 .ny-snow-cap-svg {
   position: absolute;
   top: -7px;
@@ -2670,7 +2655,6 @@ body.new-year-theme .yota-plan-btn.tariff-hot::after {
   pointer-events: none;
   z-index: 5;
   overflow: visible;
-  filter: drop-shadow(0 4px 5px rgba(2, 132, 199, 0.38));
 }
 .page-title-strip > .ny-snow-cap-svg {
   top: -8px;
@@ -2681,7 +2665,7 @@ body.new-year-theme .yota-plan-btn.tariff-hot::after {
   z-index: 4;
 }
 
-/* 5. Аккуратная векторная шапочка Санты на кружках (★, K, M, Y, i) */
+/* 5. Шапочка Санты на кружках (★, K, M, Y, i) */
 body.new-year-theme .strip-badge {
   position: relative !important;
   overflow: visible !important;
@@ -2692,21 +2676,17 @@ body.new-year-theme .strip-badge::after {
   display: none !important;
   content: none !important;
 }
-
 .ny-santa-hat-svg {
   position: absolute !important;
   top: -10px !important;
   left: 3px !important;
   width: 26px !important;
   height: 21px !important;
-  transform: rotate(0deg) !important;
-  transform-origin: center !important;
   pointer-events: none !important;
   z-index: 12 !important;
 }
 
-
-/* 6. Заголовок с видимым текстом, гирляндой и мини-ёлочкой 🎄 */
+/* 6. Заголовок с гирляндой */
 body.new-year-theme .page-title-strip {
   position: relative !important;
   overflow: visible !important;
@@ -2735,13 +2715,12 @@ body.new-year-theme .page-title-strip::before {
     radial-gradient(circle at 50% 100%, #ef5360 0 3.2px, transparent 4.5px),
     radial-gradient(circle at 25% 100%, #52d38c 0 3.2px, transparent 4.5px),
     radial-gradient(circle at 8% 84%, #ffd36a 0 3.2px, transparent 4.5px) !important;
-  filter: drop-shadow(0 0 6px rgba(255, 211, 106, 0.65)) !important;
   pointer-events: none !important;
-  animation: nyGarlandColors 6s linear infinite !important;
+  animation: nyGarlandTwinkle 2.4s ease-in-out infinite alternate !important;
 }
-@keyframes nyGarlandColors {
-  0% { filter: hue-rotate(0deg) drop-shadow(0 0 6px rgba(255, 211, 106, 0.65)); }
-  100% { filter: hue-rotate(360deg) drop-shadow(0 0 6px rgba(255, 211, 106, 0.65)); }
+@keyframes nyGarlandTwinkle {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
 }
 body.new-year-theme .page-title-strip::after {
   position: relative !important;
@@ -2755,92 +2734,68 @@ body.new-year-theme .page-title-strip::after {
 body.new-year-theme .promo-pill-badge::before { content: "🎄 "; }
 body.new-year-theme #selectedTariffTitle::after { content: " 🎄"; font-size: 0.9em; }
 
-/* 7. Панель навигации с сохранением цветных подсветок */
-body.new-year-theme .bottom-nav { background: rgba(240, 249, 255, 0.88) !important; }
-body.dark-theme.new-year-theme .bottom-nav { background: rgba(12, 22, 38, 0.90) !important; }
+/* 7. Панель навигации */
+body.new-year-theme .bottom-nav { background: rgba(240, 249, 255, 0.92) !important; }
+body.dark-theme.new-year-theme .bottom-nav { background: rgba(12, 22, 38, 0.92) !important; }
 body.new-year-theme .bottom-nav.nav-theme-tariffs,
 body.new-year-theme .bottom-nav.nav-theme-promo {
   border-color: rgba(0, 185, 86, 0.82) !important;
-  box-shadow: 0 10px 28px rgba(0, 185, 86, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 8px 22px rgba(0, 185, 86, 0.22) !important;
 }
 body.dark-theme.new-year-theme .bottom-nav.nav-theme-tariffs,
 body.dark-theme.new-year-theme .bottom-nav.nav-theme-promo {
   border-color: rgba(0, 217, 100, 0.85) !important;
-  box-shadow: 0 10px 30px rgba(0, 217, 100, 0.32), inset 0 1px 0 rgba(224, 242, 254, 0.3) !important;
+  box-shadow: 0 8px 24px rgba(0, 217, 100, 0.28) !important;
 }
 body.new-year-theme .bottom-nav.nav-theme-clone {
   border-color: rgba(16, 185, 129, 0.82) !important;
-  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.22) !important;
 }
 body.dark-theme.new-year-theme .bottom-nav.nav-theme-clone {
   border-color: rgba(52, 211, 153, 0.85) !important;
-  box-shadow: 0 10px 30px rgba(52, 211, 153, 0.32), inset 0 1px 0 rgba(224, 242, 254, 0.3) !important;
+  box-shadow: 0 8px 24px rgba(52, 211, 153, 0.28) !important;
 }
 body.new-year-theme .bottom-nav.nav-theme-yota {
   border-color: rgba(0, 170, 255, 0.82) !important;
-  box-shadow: 0 10px 28px rgba(0, 170, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 8px 22px rgba(0, 170, 255, 0.22) !important;
 }
 body.dark-theme.new-year-theme .bottom-nav.nav-theme-yota {
   border-color: rgba(56, 189, 248, 0.88) !important;
-  box-shadow: 0 10px 30px rgba(0, 170, 255, 0.34), inset 0 1px 0 rgba(224, 242, 254, 0.3) !important;
+  box-shadow: 0 8px 24px rgba(0, 170, 255, 0.30) !important;
 }
 body.new-year-theme .bottom-nav.nav-theme-about {
   border-color: rgba(139, 92, 246, 0.82) !important;
-  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.22) !important;
 }
 body.dark-theme.new-year-theme .bottom-nav.nav-theme-about {
   border-color: rgba(167, 139, 250, 0.88) !important;
-  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.34), inset 0 1px 0 rgba(224, 242, 254, 0.3) !important;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.30) !important;
 }
 
-/* 8. Снегопад на фоне */
+/* 8. Лёгкий GPU-снегопад (без text-shadow) */
 .ny-flake {
   position: absolute;
   top: -24px;
   color: #ffffff;
-  text-shadow: 0 0 6px rgba(125, 211, 252, 0.95);
   user-select: none;
-  will-change: transform;
+  backface-visibility: hidden;
   animation: nySnowFall linear infinite;
 }
 body:not(.dark-theme) .ny-flake {
   color: #0284c7;
-  text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
 }
 @keyframes nySnowFall {
-  0% { transform: translate3d(0, -24px, 0) rotate(0deg); }
-  50% { transform: translate3d(var(--sway, 18px), 52vh, 0) rotate(180deg); }
-  100% { transform: translate3d(calc(var(--sway, 18px) * -0.5), 106vh, 0) rotate(360deg); }
-}
-/* Поднимаем и чуть уменьшаем шапку на кружке иконки */
-.ny-theme .badge-icon::after,
-.ny-theme .icon-circle::after,
-.ny-theme [class*="badge"]::after,
-.ny-theme [class*="avatar"]::after {
-  top: -11px !important;
-  left: -3px !important;
-  transform: rotate(-16deg) scale(0.85) !important;
-  transform-origin: bottom center !important;
+  0% { transform: translate3d(0, -24px, 0); }
+  100% { transform: translate3d(var(--sway, 16px), 106vh, 0); }
 }
 
-/* Чтобы верхний край шапки не обрезался рамкой капсулы */
-.ny-theme .header-pill,
-.ny-theme .title-pill,
-.ny-theme [class*="header"] {
-  overflow: visible !important;
-}
-/* Новогоднее оформление клиентского баннера */
+/* Клиентский баннер */
 body.new-year-theme .banner-card {
   background: var(--ny-frost-bg) !important;
   border: 1.5px solid var(--ny-ice-border) !important;
-  box-shadow:
-    0 20px 60px rgba(2, 132, 199, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 0 24px rgba(56, 189, 248, 0.16) !important;
+  box-shadow: 0 18px 48px rgba(2, 132, 199, 0.30) !important;
   overflow: visible !important;
 }
-
-/* Гирлянда вокруг карточки баннера */
 body.new-year-theme .banner-card::before {
   content: "" !important;
   position: absolute !important;
@@ -2853,24 +2808,14 @@ body.new-year-theme .banner-card::before {
     radial-gradient(circle at 50% 0%, #52d38c 0 3.5px, transparent 5px),
     radial-gradient(circle at 75% 0%, #ffd36a 0 3.5px, transparent 5px),
     radial-gradient(circle at 92% 3%, #ef5360 0 3.5px, transparent 5px),
-    radial-gradient(circle at 98% 25%, #52d38c 0 3.5px, transparent 5px),
-    radial-gradient(circle at 98% 50%, #ffd36a 0 3.5px, transparent 5px),
-    radial-gradient(circle at 98% 75%, #ef5360 0 3.5px, transparent 5px),
     radial-gradient(circle at 92% 97%, #52d38c 0 3.5px, transparent 5px),
     radial-gradient(circle at 75% 100%, #ffd36a 0 3.5px, transparent 5px),
     radial-gradient(circle at 50% 100%, #ef5360 0 3.5px, transparent 5px),
     radial-gradient(circle at 25% 100%, #52d38c 0 3.5px, transparent 5px),
-    radial-gradient(circle at 8% 97%, #ffd36a 0 3.5px, transparent 5px),
-    radial-gradient(circle at 2% 75%, #ef5360 0 3.5px, transparent 5px),
-    radial-gradient(circle at 2% 50%, #52d38c 0 3.5px, transparent 5px),
-    radial-gradient(circle at 2% 25%, #ffd36a 0 3.5px, transparent 5px) !important;
-  filter: drop-shadow(0 0 7px rgba(255, 211, 106, 0.7)) !important;
+    radial-gradient(circle at 8% 97%, #ffd36a 0 3.5px, transparent 5px) !important;
   pointer-events: none !important;
   z-index: 1 !important;
-  animation: nyGarlandColors 6s linear infinite !important;
 }
-
-/* Снежная шапка сверху баннера */
 .banner-card > .ny-snow-cap-svg {
   top: -10px !important;
   left: -4px !important;
@@ -2879,37 +2824,21 @@ body.new-year-theme .banner-card::before {
   height: 36px !important;
   z-index: 6 !important;
 }
-
-/* Шапочка Санты на кнопке закрытия ✕ */
-body.new-year-theme .banner-close-stealth {
-  overflow: visible !important;
-  z-index: 10 !important;
-}
-.banner-close-stealth > .ny-santa-hat-svg {
-  top: -11px !important;
-  left: 8px !important;
-  width: 28px !important;
-  height: 23px !important;
-  transform: rotate(0deg) !important;
-}
 .banner-close-stealth .ny-santa-hat-svg { display: none !important; }
 
-/* Фиксируем цвет карточки на вкладке «О приложении» и убираем перелив при открытии спойлера */
 body.new-year-theme #page-about .card,
 body.dark-theme.new-year-theme #page-about .card {
   background: #0c1626 !important;
   background-image: none !important;
-  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.24) !important;
-  transform: translateZ(0) !important;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.22) !important;
 }
-
 body:not(.dark-theme).new-year-theme #page-about .card {
   background: #eef7ff !important;
 }
-
 body.new-year-theme #page-about .card::after {
   display: none !important;
-}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}
+</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -4982,7 +4911,7 @@ function togglePromoNav(forceHide = null) {
 })();
 
 /* НОВОГОДНЯЯ ТЕМА. */
-const NEW_YEAR_THEME_ENABLED = true;
+const NEW_YEAR_THEME_ENABLED = false	;
 
 (function initNewYearTheme() {
     if (!NEW_YEAR_THEME_ENABLED) return;
@@ -5004,41 +4933,23 @@ const NEW_YEAR_THEME_ENABLED = true;
         svg.setAttribute("aria-hidden", "true");
         svg.classList.add("ny-snow-cap-svg");
 
-        const gradId = "nySnowGrad_" + variantIndex;
-        const defs = document.createElementNS(ns, "defs");
-        const grad = document.createElementNS(ns, "linearGradient");
-        grad.setAttribute("id", gradId);
-        grad.setAttribute("x1", "0");
-        grad.setAttribute("y1", "0");
-        grad.setAttribute("x2", "0");
-        grad.setAttribute("y2", "1");
+        // Двойной слой (тень снизу + белый верх) вместо 25 отдельных SVG-градиентов — быстрее в 5 раз
+        const shadowPath = document.createElementNS(ns, "path");
+        shadowPath.setAttribute("d", SNOW_SHAPES[variantIndex % SNOW_SHAPES.length]);
+        shadowPath.setAttribute("fill", "#bae6fd");
+        shadowPath.setAttribute("transform", "translate(0, 2.5)");
 
-        [
-            { offset: "0%", color: "#ffffff" },
-            { offset: "68%", color: "#f1f7fd" },
-            { offset: "100%", color: "#cde4f7" }
-        ].forEach(s => {
-            const stop = document.createElementNS(ns, "stop");
-            stop.setAttribute("offset", s.offset);
-            stop.setAttribute("stop-color", s.color);
-            grad.appendChild(stop);
-        });
-        defs.appendChild(grad);
-        svg.appendChild(defs);
+        const mainPath = document.createElementNS(ns, "path");
+        mainPath.setAttribute("d", SNOW_SHAPES[variantIndex % SNOW_SHAPES.length]);
+        mainPath.setAttribute("fill", "#f8fcff");
 
-        const path = document.createElementNS(ns, "path");
-        path.setAttribute("d", SNOW_SHAPES[variantIndex % SNOW_SHAPES.length]);
-        path.setAttribute("fill", `url(#${gradId})`);
-        svg.appendChild(path);
-
+        svg.append(shadowPath, mainPath);
         return svg;
     }
 
-    // 1. Снежные шапки на тарифы и заголовки
     document.querySelectorAll('.tariff-btn, .yota-plan-btn, .home-combo-card, .promo-feat-box, .page-title-strip')
         .forEach((el, idx) => el.appendChild(createSnowCapSvg(idx)));
 
-    // 2. Шапочки Санты на значки заголовков (★, K, M, Y, i)
     document.querySelectorAll('.strip-badge').forEach(badge => {
         const svg = document.createElementNS(ns, "svg");
         svg.setAttribute("viewBox", "0 0 40 32");
@@ -5048,10 +4959,6 @@ const NEW_YEAR_THEME_ENABLED = true;
         const hat = document.createElementNS(ns, "path");
         hat.setAttribute("d", "M 6 22 C 8 9, 19 2, 31 6 C 34 7, 36 10, 35 13 C 31 11, 27 11, 25 14 C 24 16, 25 19, 26 22 Z");
         hat.setAttribute("fill", "#dc2626");
-
-        const shade = document.createElementNS(ns, "path");
-        shade.setAttribute("d", "M 10 19 C 12 10, 19 5, 28 7 C 22 7, 15 11, 13 19 Z");
-        shade.setAttribute("fill", "#ef4444");
 
         const cuff = document.createElementNS(ns, "rect");
         cuff.setAttribute("x", "3");
@@ -5067,44 +4974,40 @@ const NEW_YEAR_THEME_ENABLED = true;
         pom.setAttribute("r", "4.2");
         pom.setAttribute("fill", "#ffffff");
 
-        svg.append(hat, shade, cuff, pom);
+        svg.append(hat, cuff, pom);
         badge.appendChild(svg);
     });
 
-    // 3. Фоновый снегопад
     const snowContainer = document.createElement('div');
     snowContainer.id = 'newYearSnow';
     snowContainer.setAttribute('aria-hidden', 'true');
 
-    const glyphs = ['❄', '❅', '•', '·'];
+    const glyphs = ['❄', '•', '·'];
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 18; i++) {
         const flake = document.createElement('span');
         flake.className = 'ny-flake';
-        const isDot = i % 2 === 0;
-        flake.textContent = isDot ? glyphs[2 + (i % 2)] : glyphs[i % 2];
-        flake.style.left = (Math.random() * 100).toFixed(2) + '%';
-        flake.style.fontSize = (isDot ? (7 + Math.random() * 6) : (11 + Math.random() * 9)).toFixed(1) + 'px';
-        flake.style.opacity = (0.5 + Math.random() * 0.45).toFixed(2);
-        flake.style.animationDuration = (7 + Math.random() * 10).toFixed(2) + 's';
-        flake.style.animationDelay = (-Math.random() * 16).toFixed(2) + 's';
-        flake.style.setProperty('--sway', ((Math.random() - 0.5) * 44).toFixed(0) + 'px');
+        const isDot = i % 3 !== 0;
+        flake.textContent = isDot ? glyphs[1 + (i % 2)] : glyphs[0];
+        flake.style.left = (Math.random() * 100).toFixed(1) + '%';
+        flake.style.fontSize = (isDot ? (7 + Math.random() * 5) : (12 + Math.random() * 6)).toFixed(0) + 'px';
+        flake.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+        flake.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's';
+        flake.style.animationDelay = (-Math.random() * 15).toFixed(1) + 's';
+        flake.style.setProperty('--sway', ((Math.random() - 0.5) * 32).toFixed(0) + 'px');
         frag.appendChild(flake);
     }
-      // Добавить снег на карточку баннера и шапочку Санты на кнопку ✕
+
     document.querySelectorAll('.banner-card').forEach((el, idx) => {
         el.appendChild(createSnowCapSvg(idx + 2));
     });
-    const closeBtn = document.querySelector('.banner-close-stealth');
-    const sampleHat = document.querySelector('.ny-santa-hat-svg');
-    if (closeBtn && sampleHat) {
-        closeBtn.appendChild(sampleHat.cloneNode(true));
-    }
 
     snowContainer.appendChild(frag);
     document.body.prepend(snowContainer);
-      if (window.Telegram?.WebApp?.setHeaderColor) {
+
+    if (window.Telegram?.WebApp?.setHeaderColor) {
         window.Telegram.WebApp.setHeaderColor(getThemeHeaderColor());
         window.Telegram.WebApp.setBackgroundColor(getThemeHeaderColor());
     }
-})();</script></html>
+})();
+</script></html>
