@@ -495,9 +495,25 @@
         <li><a href="https://www.yota.ru/" target="_blank" rel="noopener noreferrer">https://www.yota.ru/</a></li>
        </ul>
       </section>
-      </section>
       <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.4.2</div>
-      <details class="yota-changelog">
+         <div class="settings-card-box">
+       <div class="settings-box-title">Настройки</div>
+       <label class="settings-row" for="settingSyncTgTheme">
+        <div>
+         <div class="settings-row-title">Тема как в Telegram</div>
+         <div class="settings-row-sub">Автоматически подстраивать светлую/ночную тему под мессенджер</div>
+        </div>
+        <input type="checkbox" id="settingSyncTgTheme" checked onchange="onToggleSyncTgTheme(this.checked)">
+       </label>
+       <label class="settings-row" for="settingNewYearTheme">
+        <div>
+         <div class="settings-row-title">Новогодняя тема 🎄</div>
+         <div class="settings-row-sub">Снежные шапки, гирлянды и фоновый снегопад</div>
+        </div>
+        <input type="checkbox" id="settingNewYearTheme" checked onchange="onToggleNewYearTheme(this.checked)">
+       </label>
+      </div> 
+       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
          <div class="yota-changelog-version">Версия 3.4.2</div>
@@ -2846,7 +2862,55 @@ body:not(.dark-theme).new-year-theme #page-about .card {
 }
 body.new-year-theme #page-about .card::after {
   display: none !important;
-}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}
+/* ================= БЛОК НАСТРОЕК НА ВКЛАДКЕ «О ПРИЛОЖЕНИИ» ================= */
+.settings-card-box {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background: var(--lg-surface-2);
+  border: 1px solid var(--lg-line);
+  border-radius: 17px;
+  padding: 13px 15px;
+}
+.settings-box-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--lg-text);
+  margin-bottom: 10px;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px dashed var(--lg-line);
+  cursor: pointer;
+  user-select: none;
+}
+.settings-row:first-of-type {
+  border-top: none;
+  padding-top: 2px;
+}
+.settings-row:last-of-type {
+  padding-bottom: 2px;
+}
+.settings-row-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--lg-text);
+}
+.settings-row-sub {
+  font-size: 11px;
+  color: var(--lg-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+body.new-year-theme .settings-card-box {
+  background: var(--ny-frost-inner) !important;
+  border-color: var(--ny-ice-border) !important;
+}
+</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -2858,38 +2922,64 @@ function applyTheme(isDark) {
     });
     try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     if (window.Telegram && window.Telegram.WebApp) {
-        const color = isDark ? '#000000' : '#f2f2f7';
+        const color = typeof getThemeHeaderColor === 'function' ? getThemeHeaderColor() : (isDark ? '#000000' : '#f2f2f7');
         try {
             if (window.Telegram.WebApp.setHeaderColor) window.Telegram.WebApp.setHeaderColor(color);
             if (window.Telegram.WebApp.setBackgroundColor) window.Telegram.WebApp.setBackgroundColor(color);
         } catch (e) {}
     }
 }
+
+const SYNC_TG_THEME_KEY = 'tariffCalcSyncTgTheme';
+const NY_THEME_STORAGE_KEY = 'tariffCalcNewYearTheme';
+
+function getSystemOrTgDark() {
+    const tgApp = window.Telegram && window.Telegram.WebApp;
+    if (tgApp && tgApp.colorScheme) return tgApp.colorScheme === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function isSyncTgThemeEnabled() {
+    try {
+        const val = localStorage.getItem(SYNC_TG_THEME_KEY);
+        return val === null ? true : val === '1'; // По умолчанию включено
+    } catch (e) { return true; }
+}
+
 function toggleTheme() {
+    // Если пользователь нажал кнопку ☀/☾ вручную — отключаем авто-синхронизацию с Telegram
+    try { localStorage.setItem(SYNC_TG_THEME_KEY, '0'); } catch (e) {}
+    const syncChk = document.getElementById('settingSyncTgTheme');
+    if (syncChk) syncChk.checked = false;
     applyTheme(!document.body.classList.contains('dark-theme'));
 }
+
+function onToggleSyncTgTheme(enabled) {
+    try { localStorage.setItem(SYNC_TG_THEME_KEY, enabled ? '1' : '0'); } catch (e) {}
+    if (enabled) {
+        applyTheme(getSystemOrTgDark());
+    }
+}
+
 (function initTheme() {
     const tgApp = window.Telegram && window.Telegram.WebApp;
+    const syncEnabled = isSyncTgThemeEnabled();
+    const syncChk = document.getElementById('settingSyncTgTheme');
+    if (syncChk) syncChk.checked = syncEnabled;
 
-    function getSystemOrTgDark() {
-        if (tgApp && tgApp.colorScheme) {
-            return tgApp.colorScheme === 'dark';
-        }
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (syncEnabled) {
+        applyTheme(getSystemOrTgDark());
+    } else {
+        let saved = 'light';
+        try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (e) {}
+        applyTheme(saved === 'dark');
     }
 
-    let saved = null;
-    try { saved = localStorage.getItem(THEME_STORAGE_KEY); } catch (e) {}
-
-    // Если пользователь ещё не переключал тему вручную — берём тему из Telegram
-    applyTheme(saved ? saved === 'dark' : getSystemOrTgDark());
-
-    // Автоматически меняем тему
     if (tgApp && typeof tgApp.onEvent === 'function') {
         tgApp.onEvent('themeChanged', function () {
-            const isDark = tgApp.colorScheme === 'dark';
-            applyTheme(isDark);
-            try { localStorage.removeItem(THEME_STORAGE_KEY); } catch (e) {}
+            if (isSyncTgThemeEnabled()) {
+                applyTheme(tgApp.colorScheme === 'dark');
+            }
         });
     }
 })();
@@ -5047,15 +5137,35 @@ function togglePromoNav(forceHide = null) {
     nav.addEventListener('pointercancel', stop, { passive: true });
 })();
 
-/* НОВОГОДНЯЯ ТЕМА. */
-const NEW_YEAR_THEME_ENABLED = true	;
+/* НОВОГОДНЯЯ ТЕМА */
+let nyThemeInitialized = false;
 
-(function initNewYearTheme() {
-    if (!NEW_YEAR_THEME_ENABLED) return;
-    document.body.classList.add('new-year-theme');
+function setNewYearThemeState(enabled) {
+    document.body.classList.toggle('new-year-theme', enabled);
+    const snowEl = document.getElementById('newYearSnow');
+    if (snowEl) snowEl.style.display = enabled ? 'block' : 'none';
+    document.querySelectorAll('.ny-snow-cap-svg, .ny-santa-hat-svg').forEach(el => {
+        el.style.display = enabled ? '' : 'none';
+    });
 
+    if (enabled && !nyThemeInitialized) {
+        nyThemeInitialized = true;
+        buildNewYearDecorations();
+    }
+
+    if (window.Telegram?.WebApp?.setHeaderColor && typeof getThemeHeaderColor === 'function') {
+        window.Telegram.WebApp.setHeaderColor(getThemeHeaderColor());
+        window.Telegram.WebApp.setBackgroundColor(getThemeHeaderColor());
+    }
+}
+
+function onToggleNewYearTheme(enabled) {
+    try { localStorage.setItem(NY_THEME_STORAGE_KEY, enabled ? '1' : '0'); } catch (e) {}
+    setNewYearThemeState(enabled);
+}
+
+function buildNewYearDecorations() {
     const ns = ['http:/', 'www.w3.org', '2000', 'svg'].join('/');
-
     const SNOW_SHAPES = [
         "M 14 0 H 286 C 296 0 300 6 300 14 C 300 22 293 26 289 26 C 284 26 282 17 274 17 C 266 17 264 23 257 23 C 250 23 247 16 236 16 C 224 16 220 27 212 27 C 204 27 201 16 188 16 C 175 16 171 21 161 21 C 151 21 146 15 133 15 C 120 15 115 24 106 24 C 97 24 94 15 80 15 C 66 15 62 20 51 20 C 40 20 36 15 25 15 C 16 15 13 32 7 32 C 1 32 0 22 0 14 C 0 6 4 0 14 0 Z",
         "M 14 0 H 286 C 296 0 300 6 300 15 C 300 25 295 33 289 33 C 283 33 281 17 271 17 C 261 17 257 22 248 22 C 239 22 234 15 221 15 C 208 15 204 21 193 21 C 182 21 177 15 163 15 C 150 15 147 30 139 30 C 131 30 128 16 115 16 C 102 16 97 22 86 22 C 75 22 71 15 57 15 C 43 15 39 21 29 21 C 19 21 15 16 9 23 C 4 28 0 22 0 14 C 0 6 4 0 14 0 Z",
@@ -5070,7 +5180,6 @@ const NEW_YEAR_THEME_ENABLED = true	;
         svg.setAttribute("aria-hidden", "true");
         svg.classList.add("ny-snow-cap-svg");
 
-        // Двойной слой (тень снизу + белый верх) вместо 25 отдельных SVG-градиентов — быстрее в 5 раз
         const shadowPath = document.createElementNS(ns, "path");
         shadowPath.setAttribute("d", SNOW_SHAPES[variantIndex % SNOW_SHAPES.length]);
         shadowPath.setAttribute("fill", "#bae6fd");
@@ -5084,7 +5193,7 @@ const NEW_YEAR_THEME_ENABLED = true	;
         return svg;
     }
 
-    document.querySelectorAll('.tariff-btn, .yota-plan-btn, .home-combo-card, .promo-feat-box, .page-title-strip')
+    document.querySelectorAll('.tariff-btn, .yota-plan-btn, .home-combo-card, .promo-feat-box, .page-title-strip, .banner-card')
         .forEach((el, idx) => el.appendChild(createSnowCapSvg(idx)));
 
     document.querySelectorAll('.strip-badge').forEach(badge => {
@@ -5134,16 +5243,19 @@ const NEW_YEAR_THEME_ENABLED = true	;
         flake.style.setProperty('--sway', ((Math.random() - 0.5) * 32).toFixed(0) + 'px');
         frag.appendChild(flake);
     }
-
-    document.querySelectorAll('.banner-card').forEach((el, idx) => {
-        el.appendChild(createSnowCapSvg(idx + 2));
-    });
-
     snowContainer.appendChild(frag);
     document.body.prepend(snowContainer);
+}
 
-    if (window.Telegram?.WebApp?.setHeaderColor) {
-        window.Telegram.WebApp.setHeaderColor(getThemeHeaderColor());
-        window.Telegram.WebApp.setBackgroundColor(getThemeHeaderColor());
-    }
-})();</script></html>
+(function initNewYearTheme() {
+    let nyEnabled = true; // По умолчанию включено
+    try {
+        const saved = localStorage.getItem(NY_THEME_STORAGE_KEY);
+        if (saved !== null) nyEnabled = saved === '1';
+    } catch (e) {}
+
+    const nyChk = document.getElementById('settingNewYearTheme');
+    if (nyChk) nyChk.checked = nyEnabled;
+    setNewYearThemeState(nyEnabled);
+})();
+</script></html>
