@@ -496,10 +496,13 @@
        </ul>
       </section>
       </section>
-      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.4.1</div>
+      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.4.2</div>
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
+         <div class="yota-changelog-version">Версия 3.4.2</div>
+         <p>• Добавлены Тарифы Промо и Переходи на ноль</p>
+         <p>• Приложение теперь использует тему по умолчанию в зависимости от темы телеграмм</p>
         <div class="yota-changelog-version">Версия 3.4.1</div>
         <p>• Добалвены МегаКино и Ускорение</p>
         <p>• Добавлен тариф Мобильный Домашний интернет</p>
@@ -2866,9 +2869,29 @@ function toggleTheme() {
     applyTheme(!document.body.classList.contains('dark-theme'));
 }
 (function initTheme() {
-    let saved = 'light';
-    try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (e) {}
-    applyTheme(saved === 'dark');
+    const tgApp = window.Telegram && window.Telegram.WebApp;
+
+    function getSystemOrTgDark() {
+        if (tgApp && tgApp.colorScheme) {
+            return tgApp.colorScheme === 'dark';
+        }
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_STORAGE_KEY); } catch (e) {}
+
+    // Если пользователь ещё не переключал тему вручную — берём тему из Telegram
+    applyTheme(saved ? saved === 'dark' : getSystemOrTgDark());
+
+    // Автоматически меняем тему
+    if (tgApp && typeof tgApp.onEvent === 'function') {
+        tgApp.onEvent('themeChanged', function () {
+            const isDark = tgApp.colorScheme === 'dark';
+            applyTheme(isDark);
+            try { localStorage.removeItem(THEME_STORAGE_KEY); } catch (e) {}
+        });
+    }
 })();
 
 const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
