@@ -290,6 +290,12 @@
 <div><div class="t-name">Премиум</div><div class="t-price">3000 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 6000 мин • 1000 SMS</div></div>
 <span class="ms-tag">МегаСемья (3 бесплатно)</span>
 </button>
+               <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Промо', 12)">
+<div><div class="t-name">Промо</div><div class="t-price">12 ₽ в день</div><div class="t-specs">7 ГБ • 100 мин</div></div>
+</button>
+               <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Переходи на ноль', 0)">
+<div><div class="t-name">Переходи на ноль</div><div class="t-price">Без абонентской платы</div><div class="t-specs">Поминутно • Безлимит на МФ 5 ₽/день</div></div>
+</button>
       </div>
       <h3 style="margin:18px 0 10px;">Тарифы для устройств</h3>
       <div class="tariff-grid" id="deviceTariffGrid">
@@ -2837,8 +2843,7 @@ body:not(.dark-theme).new-year-theme #page-about .card {
 }
 body.new-year-theme #page-about .card::after {
   display: none !important;
-}
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     document.querySelectorAll('.theme-circle-btn').forEach(btn => {
@@ -2960,6 +2965,8 @@ const moscowTariffsData = {
     'Семейный +': { gb: 'Безлимитный', min: '2500', sms: '300', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 1 },
     'ВИП +': { gb: 'Безлимитный', min: '4000', sms: '300', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 2 },
     'Премиум': { gb: 'Безлимитный', min: '6000', sms: '1000', inet100: 400, inet500: 700, msCost: 0, msFreeCount: 3, noAbonement: true },
+    'Промо': { gb: '7 ГБ', min: '100', sms: '—', inet100: 0, inet500: 0, msCost: 0, msFreeCount: 0, fixedMap: 0, noAbonement: true, isDailyPromo: true },
+  'Переходи на ноль': { gb: '—', min: 'Поминутно', sms: 'Поштучно', inet100: 575, inet500: 875, msCost: 0, msFreeCount: 0, noAbonement: true, isZeroTariff: true },
     'ДляДома': { gb: '—', min: '—', sms: '—', inet100: 0, inet500: 0, defaultSpeed: 100, isHomeOnly: true, fixedMap: 0, noAbonement: true },
     'ДляДома+': { gb: '—', min: '—', sms: '—', inet100: 0, inet500: 0, defaultSpeed: 500, isHomeOnly: true, fixedMap: 0, noAbonement: true }
 
@@ -3238,7 +3245,8 @@ function onManualFeeInput() {
 const AUTOPAY_DISCOUNT_TARIFFS = new Set(['Минимум', 'Максимум', 'Оптимальный', 'Безлимит +', 'Семейный +', 'Продвинутый', 'ВИП +']);
 function isAutopayDiscountEligible() { return !!(mskTariff && AUTOPAY_DISCOUNT_TARIFFS.has(mskTariff.name)); }
   // Переключатель Скидка с ДИ.
-const ENABLE_MSK_INET_DISCOUNT = true; function isMoscowInetDiscountOn() { return ENABLE_MSK_INET_DISCOUNT && !!(mskTariff && !mskTariff.isHomeOnly && mskTariff.name !== 'Премиум' && document.getElementById('tariffInetCheck').checked); }
+const ENABLE_MSK_INET_DISCOUNT = true; 
+function isMoscowInetDiscountOn() { return ENABLE_MSK_INET_DISCOUNT && !!(mskTariff && !mskTariff.isHomeOnly && !mskTariff.isZeroTariff && mskTariff.name !== 'Премиум' && document.getElementById('tariffInetCheck').checked); }
 function getMoscowTariffDiscountRate() {
     // Для тарифов «ДляДома» / «ДляДома+» скидки на тариф не действуют.
     if (mskTariff && mskTariff.isHomeOnly) return 0;
@@ -3340,6 +3348,49 @@ function toggleMsCount(mode) {
 
 function buildAbonementHtml(fee, mode, refBaseFee) {
     if (fee == null || Number.isNaN(fee) || fee < 0) return 'Введите сумму выше для расчета';
+      if (mode === 'msk' && mskTariff && mskTariff.isZeroTariff) {
+        const opts = getOptionsState(mode);
+        const startFee = 650;
+        const monthlyTotal = opts.inetMonthlyNow + opts.equipMonthly;
+        let monthBreakdown = ['Тариф 0 ₽/мес (поминутно)'];
+        if (opts.inetOn) monthBreakdown.push(opts.inetPromo ? 'ДИ 0 ₽ (1-й мес.)' : `${opts.inetPrice} ₽ ДИ`);
+        if (opts.routerOn) monthBreakdown.push(`роутер ${opts.routerName} +${opts.routerMonthly} ₽/мес`);
+        if (opts.tvOn) monthBreakdown.push(`ТВ-приставка +${opts.tvMonthly} ₽/мес`);
+        if (opts.megaKinoOn) monthBreakdown.push(`МегаКино +${opts.megaKinoMonthly} ₽/мес`);
+        if (opts.accelerationOn) monthBreakdown.push(`Ускорение +${opts.accelerationMonthly} ₽/мес`);
+
+        let promoLine = '';
+        if (opts.inetOn && opts.inetPromo) {
+            const regMonth = opts.inetPrice + opts.equipMonthly;
+            promoLine = `<div style="font-size:12px; color:#1e40af; font-weight:600; margin-top:4px;">1-й месяц: ${monthlyTotal} ₽/мес (ДИ = 0 ₽). Со 2-го месяца: ${regMonth} ₽/мес.</div>`;
+        }
+
+        return `<div class="no-ab-box" style="margin-bottom:0;">
+            <div class="no-ab-title">Тариф без абонентской платы</div>
+            <div class="no-ab-row"><span>МАП (стартовый платёж):</span><span class="start-price">${startFee} ₽</span></div>
+            <div class="no-ab-ap"><span>${(opts.inetOn && opts.inetPromo) ? '1-й месяц:' : 'Ежемесячно:'}</span><span class="monthly-price">${monthlyTotal} ₽/мес</span></div>
+            <div class="sub-sum" style="font-size:12px; margin-top:6px;">Состав: ${monthBreakdown.join(' + ')}</div>
+            ${promoLine}
+            <div class="sub-sum" style="font-size:12px; margin-top:6px; line-height:1.45;">
+                • По умолчанию: <b>Безлимит на МегаФон за 5 ₽/день</b><br>
+                • Домашний регион: МегаФон <b>2,2 ₽/мин</b> • другие <b>3 ₽/мин</b><br>
+                • Другие регионы РФ: МегаФон <b>5,1 ₽/мин</b> • другие <b>13 ₽/мин</b><br>
+                • SMS: домашний регион <b>2,2 ₽</b> • другие регионы <b>3,3 ₽</b>
+            </div>
+            <button class="banner-trigger-btn red-btn" onclick="openBanner('${mode}', 0, ${fee})">Показать баннер клиенту</button>
+        </div>`;
+    }
+
+      if (mode === 'msk' && mskTariff && mskTariff.isDailyPromo) {
+        return `<div class="no-ab-box" style="margin-bottom:0;">
+            <div class="no-ab-title">Посуточный тариф (без абонемента)</div>
+            <div class="no-ab-row"><span>МАП (стартовый платёж):</span><span class="start-price">0 ₽</span></div>
+            <div class="no-ab-ap"><span>Первые 14 дней:</span><span class="monthly-price">0 ₽ (бесплатно)</span></div>
+            <div class="sub-sum" style="font-size:12px; margin-top:6px;">С 15-го дня: <b>${fee} ₽/день</b> (≈ ${fee * 30} ₽ за 30 дней)</div>
+            <div class="sub-sum" style="font-size:12px; margin-top:2px;">Состав: 7 ГБ • 100 мин • SMS не включены</div>
+            <button class="banner-trigger-btn red-btn" onclick="openBanner('${mode}', 0, ${fee})">Показать баннер клиенту</button>
+        </div>`;
+    }
 
     const opts = getOptionsState(mode);
     const autopayDiscount = mode === 'msk' && !isMoscowInetDiscountOn() && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked;
@@ -3708,7 +3759,7 @@ function selectMoscowTariff(btn, name, price) {
 
         const inetCheck = document.getElementById('tariffInetCheck');
     const speedSeg = document.getElementById('mskSpeedSeg');
-    document.getElementById('tariffInetBox').style.display = 'block';
+        document.getElementById('tariffInetBox').style.display = mskTariff.isDailyPromo ? 'none' : 'block';
 
     const inetHead = document.querySelector('#tariffInetBox .inet-toggle-head');
     const promoCheck = document.getElementById('tariffInetPromo3');
@@ -4120,6 +4171,9 @@ function openBanner(mode, months, fee) {
     const bSave = document.getElementById('bSaveBox');
 
     bSpecs.style.display = 'grid';
+      bSpecs.style.gridTemplateColumns = 'repeat(3, 1fr)';
+    document.getElementById('bGb').parentElement.style.display = '';
+    document.getElementById('bSms').parentElement.style.display = '';
     bExtra.style.display = 'none';
     bInetBox.style.display = 'none';
 
@@ -4279,9 +4333,69 @@ const shouldRound100Mbit = mode === 'msk' && !isHomePlan && !isMp5 && opts.inetO
         bSave.style.display = 'block';
         bSave.textContent = `🎉 Ваша выгода: ${save} ₽`;
     }
+    if (mode === 'msk' && mskTariff && mskTariff.isDailyPromo) {
+        bSub.style.display = 'inline-block';
+        bSub.textContent = 'Тарифное предложение';
+        bTitle.textContent = '📱 «Промо»';
+        bSpecs.style.display = 'grid';
+        bSpecs.style.gridTemplateColumns = 'repeat(2, 1fr)';
+        document.getElementById('bGb').parentElement.style.display = '';
+        document.getElementById('bSms').parentElement.style.display = 'none';
+        document.getElementById('bGb').textContent = '7 ГБ';
+        document.getElementById('bMin').textContent = '100';
+        bExtra.style.display = 'none';
+        bInetBox.style.display = 'none';
 
+        bPriceLbl.style.display = 'block';
+        bPriceLbl.textContent = 'Первые 14 дней';
+        bPriceMain.innerHTML = `<span class="autopay-banner-old-price"><del>${fee} ₽/день</del></span> <span>0 ₽</span>`;
+        bPriceSub.innerHTML = `Стартовый платёж: 0 ₽<br>С 15-го дня: ${fee} ₽ / день`;
+        bSave.style.display = 'block';
+        bSave.textContent = `🎁 14 дней связи бесплатно (выгода ${fee * 14} ₽)`;
+        document.getElementById('clientBanner').classList.add('open');
+        if (tg) {
+            if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
+            if (tg.BackButton) tg.BackButton.show();
+        }
+        return;
+    }
 
-    document.getElementById('clientBanner').classList.add('open');
+       if (mode === 'msk' && mskTariff && mskTariff.isZeroTariff) {
+        bSub.style.display = 'inline-block';
+        bSub.textContent = 'Тариф без абонентской платы';
+        bTitle.textContent = '📱 «Переходи на ноль»';
+
+        bSpecs.style.display = 'grid';
+        bSpecs.style.gridTemplateColumns = 'repeat(2, 1fr)';
+        document.getElementById('bGb').parentElement.style.display = 'none';
+        document.getElementById('bMin').textContent = 'от 2,2 ₽/мин';
+        document.getElementById('bSms').textContent = 'от 2,2 ₽';
+
+        bExtra.style.display = 'inline-block';
+        bExtra.textContent = '📞 Безлимитные звонки на МегаФон — 5 ₽/день';
+
+        const monthlyTotal = opts.inetMonthlyNow + opts.equipMonthly;
+        bPriceLbl.style.display = 'block';
+        bPriceLbl.textContent = 'Абонентская плата по тарифу';
+        bPriceMain.textContent = monthlyTotal > 0 ? `0 ₽ + ${monthlyTotal} ₽/мес` : '0 ₽ / мес';
+
+        let notes = [
+            `Стартовый платёж: 650 ₽`,
+            `Домашний регион: МегаФон 2,2 ₽/мин • другие 3 ₽/мин`,
+            `Другие регионы: МегаФон 5,1 ₽/мин • другие 13 ₽/мин`,
+            `SMS: домашний регион 2,2 ₽ • другие регионы 3,3 ₽`
+        ];
+        if (opts.inetOn && opts.inetPromo) {
+            notes.push(`1-й месяц ДИ бесплатно (0 ₽), со 2-го месяца: ${opts.inetPrice + opts.equipMonthly} ₽/мес`);
+        }
+        bPriceSub.innerHTML = notes.join('<br>');
+        bSave.style.display = 'none';
+    } else {
+        bSpecs.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        document.getElementById('bGb').parentElement.style.display = '';
+    }
+
+  document.getElementById('clientBanner').classList.add('open');
     if (tg) {
         if (tg.setHeaderColor) tg.setHeaderColor(getThemeHeaderColor());
         if (tg.BackButton) tg.BackButton.show();
@@ -5009,5 +5123,4 @@ const NEW_YEAR_THEME_ENABLED = true	;
         window.Telegram.WebApp.setHeaderColor(getThemeHeaderColor());
         window.Telegram.WebApp.setBackgroundColor(getThemeHeaderColor());
     }
-})();
-</script></html>
+})();</script></html>
