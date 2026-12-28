@@ -290,10 +290,10 @@
 <div><div class="t-name">Премиум</div><div class="t-price">3000 ₽ за 30 дней</div><div class="t-specs">Безлимитно ГБ • 6000 мин • 1000 SMS</div></div>
 <span class="ms-tag">МегаСемья (3 бесплатно)</span>
 </button>
-               <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Промо', 12)">
+       <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Промо', 12)">
 <div><div class="t-name">Промо</div><div class="t-price">12 ₽ в день</div><div class="t-specs">7 ГБ • 100 мин</div></div>
 </button>
-               <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Переходи на ноль', 0)">
+       <button class="tariff-btn" onclick="selectMoscowTariff(this, 'Переходи на ноль', 0)">
 <div><div class="t-name">Переходи на ноль</div><div class="t-price">Без абонентской платы</div><div class="t-specs">Поминутно • Безлимит на МФ 5 ₽/день</div></div>
 </button>
       </div>
@@ -496,29 +496,38 @@
        </ul>
       </section>
       <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.4.2</div>
-         <div class="settings-card-box">
+      <div class="settings-card-box">
        <div class="settings-box-title">Настройки</div>
        <label class="settings-row" for="settingSyncTgTheme">
-        <div>
-         <div class="settings-row-title">Тема как в Telegram</div>
-         <div class="settings-row-sub">Автоматически подстраивать светлую/ночную тему под мессенджер</div>
-        </div>
-        <input type="checkbox" id="settingSyncTgTheme" checked onchange="onToggleSyncTgTheme(this.checked)">
-       </label>
+<div>
+<div class="settings-row-title">Тема как в Telegram</div>
+<div class="settings-row-sub">Автоматически подстраивать светлую/ночную тему под мессенджер</div>
+</div>
+<input type="checkbox" id="settingSyncTgTheme" checked onchange="onToggleSyncTgTheme(this.checked)">
+</label>
        <label class="settings-row" for="settingNewYearTheme">
+<div>
+<div class="settings-row-title">Новогодняя тема 🎄</div>
+<div class="settings-row-sub">Снежные шапки, гирлянды и фоновый снегопад</div>
+</div>
+<input type="checkbox" id="settingNewYearTheme" checked onchange="onToggleNewYearTheme(this.checked)">
+</label>
+               </label>
+       <label class="settings-row" for="settingClassicTheme">
         <div>
-         <div class="settings-row-title">Новогодняя тема 🎄</div>
-         <div class="settings-row-sub">Снежные шапки, гирлянды и фоновый снегопад</div>
+         <div class="settings-row-title">Legacy тема</div>
+         <div class="settings-row-sub">Оформление версии 2.5</div>
         </div>
-        <input type="checkbox" id="settingNewYearTheme" checked onchange="onToggleNewYearTheme(this.checked)">
+        <input type="checkbox" id="settingClassicTheme" onchange="onToggleClassicTheme(this.checked)">
        </label>
-      </div> 
-       <details class="yota-changelog">
+      </div>
+      </div>
+      <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
-         <div class="yota-changelog-version">Версия 3.4.2</div>
-         <p>• Добавлены Тарифы Промо и Переходи на ноль</p>
-         <p>• Приложение теперь использует тему по умолчанию в зависимости от темы телеграмм</p>
+        <div class="yota-changelog-version">Версия 3.4.2</div>
+        <p>• Добавлены Тарифы Промо и Переходи на ноль</p>
+        <p>• Приложение теперь использует тему по умолчанию в зависимости от темы телеграмм</p>
         <div class="yota-changelog-version">Версия 3.4.1</div>
         <p>• Добалвены МегаКино и Ускорение</p>
         <p>• Добавлен тариф Мобильный Домашний интернет</p>
@@ -2910,6 +2919,273 @@ body.new-year-theme .settings-card-box {
   background: var(--ny-frost-inner) !important;
   border-color: var(--ny-ice-border) !important;
 }
+/* ================= legacy тема (v2.5) ================= */
+body.classic-theme {
+  --lg-page: #f1f5f9;
+  --lg-surface: #ffffff;
+  --lg-surface-2: #f8fafc;
+  --lg-text: #1e293b;
+  --lg-muted: #64748b;
+  --lg-line: #e2e8f0;
+  --lg-green: #059669;
+  --lg-blue: #168de0;
+  --lg-purple: #7c3aed;
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+body.dark-theme.classic-theme {
+  --lg-page: #0b1220;
+  --lg-surface: #151f30;
+  --lg-surface-2: #1e2b3e;
+  --lg-text: #e5edf7;
+  --lg-muted: #aebbd0;
+  --lg-line: #34445b;
+  --lg-green: #34d399;
+  --lg-blue: #38bdf8;
+  --lg-purple: #a78bfa;
+  background: #0b1220 !important;
+  color: #e5edf7 !important;
+}
+
+/* 1. legacy карточки-подложки  */
+body.classic-theme .card,
+body.classic-theme .promo-hero-card,
+body.classic-theme .yota-changelog,
+body.classic-theme .promo-variant-spoiler,
+body.classic-theme .settings-card-box {
+  background: var(--lg-surface) !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--lg-line) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.dark-theme.classic-theme .card,
+body.dark-theme.classic-theme .promo-hero-card,
+body.dark-theme.classic-theme .yota-changelog,
+body.dark-theme.classic-theme .promo-variant-spoiler,
+body.dark-theme.classic-theme .settings-card-box {
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* 2. Капсульные заголовки как в v2.5 */
+body.classic-theme .page-title-strip {
+  min-height: 52px !important;
+  padding: 8px 16px !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10) !important;
+}
+body.classic-theme .strip-badge {
+  display: none !important;
+}
+body.classic-theme .promo-title-strip,
+body.classic-theme .clone-title-strip,
+body.classic-theme .megafon-title-strip,
+body.classic-theme .about-title-strip {
+  background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #34d399 100%) !important;
+  border: 1.5px solid #a7f3d0 !important;
+}
+body.classic-theme .yota-title-strip {
+  background: linear-gradient(135deg, #171717 0%, #242424 55%, #00aaff 100%) !important;
+  border: 1.5px solid #8dd8ff !important;
+}
+
+body.classic-theme .theme-circle-btn {
+  background: #dbe4ef !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.14) !important;
+}
+body.dark-theme.classic-theme .theme-circle-btn {
+  background: #26364d !important;
+  border-color: #526782 !important;
+}
+
+/* 3. legacy поля ввода и блоки модификаторов */
+body.classic-theme input[type="number"],
+body.classic-theme input[type="text"],
+body.classic-theme textarea,
+body.classic-theme select {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+}
+body.dark-theme.classic-theme input[type="number"],
+body.dark-theme.classic-theme input[type="text"],
+body.dark-theme.classic-theme textarea,
+body.dark-theme.classic-theme select {
+  background: #0f1929 !important;
+  border-color: #40516a !important;
+}
+
+body.classic-theme .ms-toggle-box {
+  background: #f5f3ff !important;
+  border: 1.5px solid #ddd6fe !important;
+  border-radius: 12px !important;
+}
+body.dark-theme.classic-theme .ms-toggle-box {
+  background: #29213f !important;
+  border-color: #59458a !important;
+}
+
+body.classic-theme .inet-toggle-box {
+  background: #eff6ff !important;
+  border: 1.5px solid #bfdbfe !important;
+  border-radius: 12px !important;
+}
+body.dark-theme.classic-theme .inet-toggle-box {
+  background: #172b46 !important;
+  border-color: #345b8a !important;
+}
+
+body.classic-theme .autopay-toggle-box {
+  background: #fffbeb !important;
+  border: 1.5px solid #facc15 !important;
+  border-radius: 12px !important;
+}
+body.dark-theme.classic-theme .autopay-toggle-box {
+  background: #3a3018 !important;
+  border-color: #a16207 !important;
+}
+
+/* 4. Карточки тарифов legacy */
+body.classic-theme .tariff-btn,
+body.classic-theme .yota-plan-btn,
+body.classic-theme .home-combo-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+body.dark-theme.classic-theme .tariff-btn,
+body.dark-theme.classic-theme .yota-plan-btn,
+body.dark-theme.classic-theme .home-combo-card {
+  background: #1b293c !important;
+  border-color: #3a4b63 !important;
+}
+
+body.classic-theme .yota-plan-btn {
+  border-left: 5px solid #00aaff !important;
+}
+body.classic-theme #page-tariffs .tariff-btn:not(.ms-highlight).selected {
+  background: #ecfdf5 !important;
+  border-color: #059669 !important;
+  box-shadow: none !important;
+}
+body.dark-theme.classic-theme #page-tariffs .tariff-btn:not(.ms-highlight).selected {
+  background: #123b32 !important;
+  border-color: #10b981 !important;
+}
+
+body.classic-theme #tariffGrid button.tariff-btn.ms-highlight {
+  border: 2px solid #8b5cf6 !important;
+  box-shadow: none !important;
+}
+body.classic-theme #tariffGrid .tariff-btn.ms-highlight.selected {
+  background: #f5f3ff !important;
+  border-color: #7c3aed !important;
+}
+body.dark-theme.classic-theme #tariffGrid .tariff-btn.ms-highlight.selected {
+  background: #30264b !important;
+  border-color: #a78bfa !important;
+}
+
+body.classic-theme #page-yota .yota-plan-btn.selected {
+  background: #eaf7ff !important;
+  border-color: #009de8 !important;
+  box-shadow: none !important;
+}
+body.dark-theme.classic-theme #page-yota .yota-plan-btn.selected {
+  background: #12344b !important;
+  border-color: #38bdf8 !important;
+}
+
+body.classic-theme .banner-trigger-btn {
+  background: #0f172a !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+body.classic-theme .banner-trigger-btn.red-btn {
+  background: #dc2626 !important;
+}
+
+/* 5. Панель навигации без backdrop-filter и с классическими пилюлями */
+body.classic-theme .bottom-nav {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.13) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.dark-theme.classic-theme .bottom-nav {
+  background: rgba(21, 31, 48, 0.97) !important;
+  border-color: #34445b !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Скрываем стеклянную линзу в legacy и включаем пилюли */
+body.classic-theme .bottom-nav .nav-glass-lens {
+  display: none !important;
+}
+body.classic-theme .bottom-nav .nav-pill {
+  width: 42px !important;
+  height: 28px !important;
+  border-radius: 18px !important;
+  transition: background 0.2s ease, width 0.2s ease !important;
+}
+body.classic-theme .bottom-nav .nav-item.active .nav-pill {
+  width: min(100%, 88px) !important;
+}
+body.classic-theme .bottom-nav #nav-promo.active .nav-pill,
+body.classic-theme .bottom-nav #nav-clone.active .nav-pill,
+body.classic-theme .bottom-nav #nav-tariffs.active .nav-pill {
+  background: #e6f7ef !important;
+}
+body.dark-theme.classic-theme .bottom-nav #nav-promo.active .nav-pill,
+body.dark-theme.classic-theme .bottom-nav #nav-clone.active .nav-pill,
+body.dark-theme.classic-theme .bottom-nav #nav-tariffs.active .nav-pill {
+  background: #164b38 !important;
+}
+body.classic-theme .bottom-nav #nav-yota.active .nav-pill {
+  background: #e7f3fc !important;
+}
+body.dark-theme.classic-theme .bottom-nav #nav-yota.active .nav-pill {
+  background: #173c56 !important;
+}
+body.classic-theme .bottom-nav #nav-about.active .nav-pill {
+  background: #f3e8ff !important;
+}
+body.dark-theme.classic-theme .bottom-nav #nav-about.active .nav-pill {
+  background: #382b54 !important;
+}
+
+/* 6. Клиентский баннер legacy */
+body.classic-theme .banner-overlay {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.classic-theme .banner-overlay.green-banner-theme {
+  background: linear-gradient(145deg, #00b956 0%, #008a3e 55%, #5b21b6 100%) !important;
+}
+body.dark-theme.classic-theme .banner-overlay.green-banner-theme {
+  background: linear-gradient(145deg, #062d25 0%, #102d28 55%, #30204f 100%) !important;
+}
+body.classic-theme .banner-overlay.yota-banner-theme {
+  background: linear-gradient(145deg, #171717 0%, #242424 52%, #00aaff 100%) !important;
+}
+body.classic-theme .banner-card {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28) !important;
+}
+body.dark-theme.classic-theme .banner-card {
+  background: #151f30 !important;
+  color: #e5edf7 !important;
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
@@ -2988,6 +3264,9 @@ const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp 
 
 function getThemeHeaderColor() {
     const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
+    if (document.body.classList.contains('classic-theme')) {
+        return isDark ? '#0b1220' : '#f1f5f9';
+    }
     const isNewYear = document.body.classList.contains('new-year-theme');
     if (isNewYear) {
         return isDark ? '#030b17' : '#cbe8ff';
@@ -5257,5 +5536,46 @@ function buildNewYearDecorations() {
     const nyChk = document.getElementById('settingNewYearTheme');
     if (nyChk) nyChk.checked = nyEnabled;
     setNewYearThemeState(nyEnabled);
+})();
+/* ================= КЛАССИЧЕСКИЙ ДИЗАЙН v2.5 (ОПЦИОНАЛЬНО) ================= */
+const CLASSIC_THEME_KEY = 'tariffCalcClassicTheme';
+
+function setClassicThemeState(enabled) {
+    document.body.classList.toggle('classic-theme', enabled);
+
+    const nyChk = document.getElementById('settingNewYearTheme');
+    if (enabled) {
+        // В лёгком режиме отключаем тяжёлые новогодние эффекты и блокируем тумблер
+        setNewYearThemeState(false);
+        if (nyChk) {
+            nyChk.disabled = true;
+            nyChk.closest('label').style.opacity = '0.45';
+        }
+    } else {
+        if (nyChk) {
+            nyChk.disabled = false;
+            nyChk.closest('label').style.opacity = '1';
+            setNewYearThemeState(nyChk.checked);
+        }
+    }
+
+    if (window.Telegram?.WebApp?.setHeaderColor) {
+        window.Telegram.WebApp.setHeaderColor(getThemeHeaderColor());
+        window.Telegram.WebApp.setBackgroundColor(getThemeHeaderColor());
+    }
+}
+
+function onToggleClassicTheme(enabled) {
+    try { localStorage.setItem(CLASSIC_THEME_KEY, enabled ? '1' : '0'); } catch (e) {}
+    setClassicThemeState(enabled);
+}
+
+(function initClassicTheme() {
+    let isClassic = false; // По умолчанию выключено (активен новый дизайн)
+    try { isClassic = localStorage.getItem(CLASSIC_THEME_KEY) === '1'; } catch (e) {}
+
+    const chk = document.getElementById('settingClassicTheme');
+    if (chk) chk.checked = isClassic;
+    if (isClassic) setClassicThemeState(true);
 })();
 </script></html>
