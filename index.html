@@ -20,7 +20,6 @@
        <button type="button" class="theme-circle-btn promo-nav-toggle-btn" id="promoNavToggleBtn" aria-label="Скрыть панель навигации" title="Скрыть/показать меню" onclick="togglePromoNav()">
 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
 </button>
-       <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
      </div>
      <div class="card promo-hero-card">
@@ -148,7 +147,6 @@
       <div class="page-heading-with-theme">
        <h1 class="page-title-strip clone-title-strip"><span class="strip-badge badge-mf">K</span><span class="strip-title-text">Копирование Тарифа</span></h1>
        <button type="button" class="layout-toggle-btn" onclick="toggleLayoutMode()" aria-label="Переключить вид">⊞</button>
-       <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
      </div>
      <div class="card">
@@ -245,7 +243,6 @@
       <div class="page-heading-with-theme">
        <h2 class="page-title-strip megafon-title-strip"><span class="strip-badge badge-mf">M</span><span class="strip-title-text">Тарифы МегаФон</span></h2>
        <button type="button" class="layout-toggle-btn" onclick="toggleLayoutMode()" aria-label="Переключить вид">⊞</button>
-       <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
       <h3 style="margin:6px 0 10px;">Основная линейка</h3>
       <div class="tariff-grid" id="tariffGrid">
@@ -410,7 +407,6 @@
      <div class="card">
       <div class="page-heading-with-theme">
        <div class="page-title-strip yota-title-strip"><span class="strip-badge badge-yota">Y</span><span class="strip-title-text">Тарифы Yota</span></div>
-       <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
       </div>
       <h2 id="yotaHeading">Выберите Тариф</h2>
       <div class="yota-plan-grid">
@@ -478,9 +474,8 @@
     <div id="page-about" class="page about-page">
      <div class="card">
       <div class="page-heading-with-theme">
-       <h2 class="page-title-strip about-title-strip"><span class="strip-badge badge-about">i</span><span class="strip-title-text">О приложении</span></h2>
-       <button type="button" class="theme-circle-btn" aria-label="Включить ночную тему" aria-pressed="false" title="Переключить тему" onclick="toggleTheme()"><span class="theme-toggle-thumb" aria-hidden="true">☀</span></button>
-      </div>
+ <h2 class="page-title-strip about-title-strip"><span class="strip-badge badge-about">⚙</span><span class="strip-title-text">Настройки</span></h2>
+</div>
       <section class="about-content">
        <h3>О приложении</h3>
        <p>• Приложение является программным обеспечением с открытым исходным кодом.</p>
@@ -495,123 +490,130 @@
         <li><a href="https://www.yota.ru/" target="_blank" rel="noopener noreferrer">https://www.yota.ru/</a></li>
        </ul>
       </section>
-      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.4.2</div>
-      <div class="settings-card-box">
+      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.5.0</div>
+          <div class="settings-card-box">
        <div class="settings-box-title">Настройки</div>
+       <label class="settings-row" for="settingDarkTheme">
+        <div>
+         <div class="settings-row-title">Ночная тема</div>
+         <div class="settings-row-sub">Ручное переключение светлого и тёмного оформления</div>
+        </div>
+        <input type="checkbox" class="ios-switch" id="settingDarkTheme" onchange="toggleTheme()">
+       </label>
        <label class="settings-row" for="settingSyncTgTheme">
-<div>
-<div class="settings-row-title">Тема как в Telegram</div>
-<div class="settings-row-sub">Автоматически подстраивать светлую/ночную тему под мессенджер</div>
-</div>
-<input type="checkbox" id="settingSyncTgTheme" checked onchange="onToggleSyncTgTheme(this.checked)">
-</label>
+        <div>
+         <div class="settings-row-title">Тема как в Telegram</div>
+         <div class="settings-row-sub">Автоматически подстраивать светлую/ночную тему под мессенджер</div>
+        </div>
+        <input type="checkbox" class="ios-switch" id="settingSyncTgTheme" checked onchange="onToggleSyncTgTheme(this.checked)">
+       </label>
        <label class="settings-row" for="settingNewYearTheme">
-<div>
-<div class="settings-row-title">Новогодняя тема 🎄</div>
-<div class="settings-row-sub">Снежные шапки, гирлянды и фоновый снегопад</div>
-</div>
-<input type="checkbox" id="settingNewYearTheme" checked onchange="onToggleNewYearTheme(this.checked)">
-</label>
-               </label>
+        <div>
+         <div class="settings-row-title">Новогодняя тема 🎄</div>
+         <div class="settings-row-sub">Снежные шапки, гирлянды и фоновый снегопад</div>
+        </div>
+        <input type="checkbox" class="ios-switch" id="settingNewYearTheme" checked onchange="onToggleNewYearTheme(this.checked)">
+       </label>
        <label class="settings-row" for="settingClassicTheme">
         <div>
          <div class="settings-row-title">Legacy тема</div>
          <div class="settings-row-sub">Оформление версии 2.5</div>
         </div>
-        <input type="checkbox" id="settingClassicTheme" onchange="onToggleClassicTheme(this.checked)">
+        <input type="checkbox" class="ios-switch" id="settingClassicTheme" onchange="onToggleClassicTheme(this.checked)">
        </label>
       </div>
+     <details class="yota-changelog">
+      <summary>Список изменений</summary>
+       <div class="yota-changelog-content"> 
+       <div class="yota-changelog-version">Версия 3.5.0</div>
+       <p>• Вкладка О приложении переименована в Настройки</p>
+       <div class="yota-changelog-version">Версия 3.4.2</div>
+       <p>• Добавлены Тарифы Промо и Переходи на ноль</p>
+       <p>• Приложение теперь использует тему по умолчанию в зависимости от темы телеграмм</p>
+       <div class="yota-changelog-version">Версия 3.4.1</div>
+       <p>• Добалвены МегаКино и Ускорение</p>
+       <p>• Добавлен тариф Мобильный Домашний интернет</p>
+       <p>• Ленейка ДляДома перемещена вниз страницы ближе к расчетам </p>
+       <div class="yota-changelog-version">Версия 3.3.0</div>
+       <p>• На вкладке Клонирования МС и ДИ подняты под поле ввода цены </p>
+       <p>• Цена 400₽ теперь вписана по умолчанию </p>
+       <p>• Обновлены цены на ДИ</p>
+       <p>• Добавлены ТП ДляДома и ДляДома+</p>
+       <p>• Активирована скикда 35% на тп, Срок скидки на ДИ 3м -> 1м и теперь зануляет АП</p>
+       <div class="yota-changelog-version">Версия 3.2.0</div>
+       <p>• Добалены цвета акцента</p>
+       <p>• Вырезан старый дизайн для исключения двойной отрисовки</p>
+       <p>• Абонементы Йота теперь расположены в одной карточке</p>
+       <div class="yota-changelog-version">Версия 3.1.0</div>
+       <p>• Добавлены незначительные изменения логики</p>
+       <p>• Каждая страница теперь имеет независимую подложку, что исключает пустые места внизу страниц</p>
+       <div class="yota-changelog-version">Версия 3.0.4</div>
+       <p>• Обновлён дизайн заголовков вкладок и добавлен подзаголовок «Основная линейка».</p>
+       <div class="yota-changelog-version">Версия 3.0.3</div>
+       <p>•Добавлен тариф Yota Просто</p>
+       <div class="yota-changelog-version">Версия 3.0.2</div>
+       <p>• Добавлен тариф Премиум</p>
+       <div class="yota-changelog-version">Версия 3.0.1</div>
+       <p>• Повешена производительность CSS</p>
+       <div class="yota-changelog-version">Версия 3.0 Beta</div>
+       <p>• Полный визуальный редизайн Liquid Glass.</p>
+       <p>• Обновлены навигация, поверхности, кнопки, переключатели и анимации.</p>
+       <div class="yota-changelog-version">Версия 2.5.3</div>
+       <p>• Добавлена четвёртая вкладка «О приложении» с информацией об открытом исходном коде, источниках сведений и правообладателях.</p>
+       <div class="yota-changelog-version">Версия 2.5.2</div>
+       <p>• Обновлена версия приложения до 2.5.2.</p>
+       <p>• При переключении на тарифы для устройств скидка 20% с автоплатежом автоматически отключается, чекбокс и модификатор скрываются.</p>
+       <div class="yota-changelog-version">Версия 2.5.1</div>
+       <p>• Добавлен модификатор «Скидка 20% с автоплатежом» для тарифов Минимум, Максимум, Оптимальный, Безлимит Плюс, Семейный Плюс, Продвинутый и ВИП Плюс.</p>
+       <p>• При активации скидки абонементы скрываются как несовместимая акция; в МАП добавляется 1000 ₽ за условие автоплатежа и пополнения.</p>
+       <p>• В клиентском баннере отображается полная месячная цена тарифа зачёркнутой и цена со скидкой 20%; модификатор не снижает ежемесячные начисления за МегаСемью и домашний интернет.</p>
+       <div class="yota-changelog-version">Версия 2.5.0</div>
+       <p>•Изменения в логике навигации.</p>
+       <div class="yota-changelog-version">Версия 2.4.5</div>
+       <p>• В тарифах для устройств округляется только МАП; стоимость абонемента рассчитывается без округления, к ней добавляется 150 ₽ активации.</p>
+       <p>• Убрана строка «Состав» из карточек тарифов для устройств, так как не релевантна ввиду отсутствия модификаторов (МС,ДИ, скидка с автоплатежом)</p>
+       <div class="yota-changelog-version">Версия 2.4.4</div>
+       <p>• Плавная прокрутка после выбора любого тарифа МегаФона, включая основную линейку, позиционирует заголовок выбранного тарифа у верхнего края экрана.</p>
+       <div class="yota-changelog-version">Версия 2.4.3</div>
+       <p>• Добавлена кнопка клиентского баннера для тарифа 2 ГБ без абонемента; повторное нажатие снимает выбор тарифа для устройств.</p>
+       <div class="yota-changelog-version">Версия 2.4.2</div>
+       <p>• Исправлены незначительные ошибки оформления</p>
+       <div class="yota-changelog-version">Версия 2.4.1</div>
+       <p>• Добавлена отдельная линейка тарифов МегаФона для устройств: 2, 35, 60, 100 и 300 ГБ с отдельными правилами МАП и абонементов.</p>
+       <p>• Для тарифов 35, 60, 100 и 300 ГБ применяются абонементы со скидками 20% на 6 месяцев и 30% на 12 месяцев; тариф 300 ГБ доступен только с абонементом на 12 месяцев.</p>
+       <p>• Скорректирован расчёт МАП и абонемента: учтена половина месячной АП, уже включённая в МАП, а клиентский стартовый платёж рассчитывается с добавлением 150 ₽ активации.</p>
+       <p>• Дополнительные +30 ГБ для тарифов 60 и 100 ГБ и +50 ГБ для 300 ГБ показываются только при подключённом абонементе.</p>
+       <div class="yota-changelog-version">Версия 2.3</div>
+       <p>• Для МП5 установлен отдельный базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток). Первый участник «МегаСемьи» не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽. Цена тарифа и ежемесячная плата за участников не изменены.</p>
+       <p>• Исправлено количество SMS в тарифах МегаФона: 300 SMS в «Оптимальный», «Безлимит +», «ВИП +», «Максимум», «Продвинутый» и «Семейный +»; 100 SMS в МП5; 30 SMS в «Минимум» и «Минимум +».</p>
+       <p>• Поля минут, ГБ и переключатель «Безлимитно ГБ» перенесены на главный экран Клона — над полем цены для расчёта абонементов.</p>
+       <p>• Блоки «МегаСемья» и «Добавить домашний интернет» вынесены из спойлера и теперь всегда отображаются на экране.</p>
+       <p>• В спойлере «Дополнительные параметры» оставлены только исходная цена тарифа и поле ручного ввода скидки на клон.</p>
+       <p>• Фиксированная скидка 20% заменена на настраиваемый процент от 0 до 99%; пустое поле означает 0%.</p>
+       <p>• Убрана пустая подсказка о необходимости ввести исходную цену: результат клона не отображается до ввода цены.</p>
+       <div class="yota-changelog-version">Версия 2.2</div>
+       <p>• Восстановлено обязательное правило Клона: минимальная абонентская плата — 400 ₽/мес. Ручной ввод ниже минимума автоматически ограничивается; пустое поле не заполняется стартовой ценой.</p>
+       <p>• Кнопка закрытия клиентского баннера перенесена безопасную область чтобы не перекрываться интерфейсом Telegram и смартфона.</p>
+       <p>• Повторное нажатие на выбранный тариф МегаФона или Yota снимает выбор и возвращает экран в исходное состояние.</p>
+       <p>• Исправлено отображение ежемесячной цены абонементов Клона: для тарифа 400 ₽ цена составляет 360 ₽/мес за 3 месяца, 340 ₽/мес за 6 месяцев и 320 ₽/мес за 12 месяцев.</p>
+       <p>• Переключатель темы размещён рядом с заголовком страницы; заголовок адаптирован по ширине.</p>
+       <div class="yota-changelog-version">Версия 2.1.10</div>
+       <p>• Переключатель темы заменён на компактный переключатель</p>
+       <p>• Переключатель размещён над содержимым страницы: он больше не закреплён поверх экрана и не перекрывает элементы при прокрутке.</p>
+       <div class="yota-changelog-version">Версия 2.1.9</div>
+       <p>• Исправлена разовая стоимость SIM для «МегаСемьи»: +100 ₽ к МАП за каждую SIM-карту участника (включая бесплатные места в тарифах «Семейный +» и «ВИП +»).</p>
+       <p>• Добавлен выбор количества участников «МегаСемьи» — от 1 до 5.</p>
+       <p>• За каждого платного участника добавляется 150 ₽ к МАП за 15 дней и 300 ₽ к абонентской плате за 30 дней.</p>
+       <p>• Учтены бесплатные места: 1 участник в тарифе «Семейный +» и 2 участника в тарифе «ВИП +».</p>
+       <p>• Скидка абонемента применяется только к стоимости тарифа. АП платных участников добавляется отдельно, без скидки, за каждый месяц; расчётный итог и баннер используют одинаковую формулу.</p>
+       <p>• Разовая стоимость SIM и доплата за участников не участвуют в расчёте скидки и выгоды по абонементу.</p>
+       <p>Добавлен Ченчлог</p>
       </div>
-      <details class="yota-changelog">
-       <summary>Список изменений</summary>
-       <div class="yota-changelog-content">
-        <div class="yota-changelog-version">Версия 3.4.2</div>
-        <p>• Добавлены Тарифы Промо и Переходи на ноль</p>
-        <p>• Приложение теперь использует тему по умолчанию в зависимости от темы телеграмм</p>
-        <div class="yota-changelog-version">Версия 3.4.1</div>
-        <p>• Добалвены МегаКино и Ускорение</p>
-        <p>• Добавлен тариф Мобильный Домашний интернет</p>
-        <p>• Ленейка ДляДома перемещена вниз страницы ближе к расчетам </p>
-        <div class="yota-changelog-version">Версия 3.3.0</div>
-        <p>• На вкладке Клонирования МС и ДИ подняты под поле ввода цены </p>
-        <p>• Цена 400₽ теперь вписана по умолчанию </p>
-        <p>• Обновлены цены на ДИ</p>
-        <p>• Добавлены ТП ДляДома и ДляДома+</p>
-        <p>• Активирована скикда 35% на тп, Срок скидки на ДИ 3м -> 1м и теперь зануляет АП</p>
-        <div class="yota-changelog-version">Версия 3.2.0</div>
-        <p>• Добалены цвета акцента</p>
-        <p>• Вырезан старый дизайн для исключения двойной отрисовки</p>
-        <p>• Абонементы Йота теперь расположены в одной карточке</p>
-        <div class="yota-changelog-version">Версия 3.1.0</div>
-        <p>• Добавлены незначительные изменения логики</p>
-        <p>• Каждая страница теперь имеет независимую подложку, что исключает пустые места внизу страниц</p>
-        <div class="yota-changelog-version">Версия 3.0.4</div>
-        <p>• Обновлён дизайн заголовков вкладок и добавлен подзаголовок «Основная линейка».</p>
-        <div class="yota-changelog-version">Версия 3.0.3</div>
-        <p>•Добавлен тариф Yota Просто</p>
-        <div class="yota-changelog-version">Версия 3.0.2</div>
-        <p>• Добавлен тариф Премиум</p>
-        <div class="yota-changelog-version">Версия 3.0.1</div>
-        <p>• Повешена производительность CSS</p>
-        <div class="yota-changelog-version">Версия 3.0 Beta</div>
-        <p>• Полный визуальный редизайн Liquid Glass.</p>
-        <p>• Обновлены навигация, поверхности, кнопки, переключатели и анимации.</p>
-        <div class="yota-changelog-version">Версия 2.5.3</div>
-        <p>• Добавлена четвёртая вкладка «О приложении» с информацией об открытом исходном коде, источниках сведений и правообладателях.</p>
-        <div class="yota-changelog-version">Версия 2.5.2</div>
-        <p>• Обновлена версия приложения до 2.5.2.</p>
-        <p>• При переключении на тарифы для устройств скидка 20% с автоплатежом автоматически отключается, чекбокс и модификатор скрываются.</p>
-        <div class="yota-changelog-version">Версия 2.5.1</div>
-        <p>• Добавлен модификатор «Скидка 20% с автоплатежом» для тарифов Минимум, Максимум, Оптимальный, Безлимит Плюс, Семейный Плюс, Продвинутый и ВИП Плюс.</p>
-        <p>• При активации скидки абонементы скрываются как несовместимая акция; в МАП добавляется 1000 ₽ за условие автоплатежа и пополнения.</p>
-        <p>• В клиентском баннере отображается полная месячная цена тарифа зачёркнутой и цена со скидкой 20%; модификатор не снижает ежемесячные начисления за МегаСемью и домашний интернет.</p>
-        <div class="yota-changelog-version">Версия 2.5.0</div>
-        <p>•Изменения в логике навигации.</p>
-        <div class="yota-changelog-version">Версия 2.4.5</div>
-        <p>• В тарифах для устройств округляется только МАП; стоимость абонемента рассчитывается без округления, к ней добавляется 150 ₽ активации.</p>
-        <p>• Убрана строка «Состав» из карточек тарифов для устройств, так как не релевантна ввиду отсутствия модификаторов (МС,ДИ, скидка с автоплатежом)</p>
-        <div class="yota-changelog-version">Версия 2.4.4</div>
-        <p>• Плавная прокрутка после выбора любого тарифа МегаФона, включая основную линейку, позиционирует заголовок выбранного тарифа у верхнего края экрана.</p>
-        <div class="yota-changelog-version">Версия 2.4.3</div>
-        <p>• Добавлена кнопка клиентского баннера для тарифа 2 ГБ без абонемента; повторное нажатие снимает выбор тарифа для устройств.</p>
-        <div class="yota-changelog-version">Версия 2.4.2</div>
-        <p>• Исправлены незначительные ошибки оформления</p>
-        <div class="yota-changelog-version">Версия 2.4.1</div>
-        <p>• Добавлена отдельная линейка тарифов МегаФона для устройств: 2, 35, 60, 100 и 300 ГБ с отдельными правилами МАП и абонементов.</p>
-        <p>• Для тарифов 35, 60, 100 и 300 ГБ применяются абонементы со скидками 20% на 6 месяцев и 30% на 12 месяцев; тариф 300 ГБ доступен только с абонементом на 12 месяцев.</p>
-        <p>• Скорректирован расчёт МАП и абонемента: учтена половина месячной АП, уже включённая в МАП, а клиентский стартовый платёж рассчитывается с добавлением 150 ₽ активации.</p>
-        <p>• Дополнительные +30 ГБ для тарифов 60 и 100 ГБ и +50 ГБ для 300 ГБ показываются только при подключённом абонементе.</p>
-        <div class="yota-changelog-version">Версия 2.3</div>
-        <p>• Для МП5 установлен отдельный базовый МАП 600 ₽ (400 ₽ активация + 200 ₽ остаток). Первый участник «МегаСемьи» не добавляет +150 ₽ к МАП; каждый следующий добавляет +150 ₽. Цена тарифа и ежемесячная плата за участников не изменены.</p>
-        <p>• Исправлено количество SMS в тарифах МегаФона: 300 SMS в «Оптимальный», «Безлимит +», «ВИП +», «Максимум», «Продвинутый» и «Семейный +»; 100 SMS в МП5; 30 SMS в «Минимум» и «Минимум +».</p>
-        <p>• Поля минут, ГБ и переключатель «Безлимитно ГБ» перенесены на главный экран Клона — над полем цены для расчёта абонементов.</p>
-        <p>• Блоки «МегаСемья» и «Добавить домашний интернет» вынесены из спойлера и теперь всегда отображаются на экране.</p>
-        <p>• В спойлере «Дополнительные параметры» оставлены только исходная цена тарифа и поле ручного ввода скидки на клон.</p>
-        <p>• Фиксированная скидка 20% заменена на настраиваемый процент от 0 до 99%; пустое поле означает 0%.</p>
-        <p>• Убрана пустая подсказка о необходимости ввести исходную цену: результат клона не отображается до ввода цены.</p>
-        <div class="yota-changelog-version">Версия 2.2</div>
-        <p>• Восстановлено обязательное правило Клона: минимальная абонентская плата — 400 ₽/мес. Ручной ввод ниже минимума автоматически ограничивается; пустое поле не заполняется стартовой ценой.</p>
-        <p>• Кнопка закрытия клиентского баннера перенесена безопасную область чтобы не перекрываться интерфейсом Telegram и смартфона.</p>
-        <p>• Повторное нажатие на выбранный тариф МегаФона или Yota снимает выбор и возвращает экран в исходное состояние.</p>
-        <p>• Исправлено отображение ежемесячной цены абонементов Клона: для тарифа 400 ₽ цена составляет 360 ₽/мес за 3 месяца, 340 ₽/мес за 6 месяцев и 320 ₽/мес за 12 месяцев.</p>
-        <p>• Переключатель темы размещён рядом с заголовком страницы; заголовок адаптирован по ширине.</p>
-        <div class="yota-changelog-version">Версия 2.1.10</div>
-        <p>• Переключатель темы заменён на компактный переключатель</p>
-        <p>• Переключатель размещён над содержимым страницы: он больше не закреплён поверх экрана и не перекрывает элементы при прокрутке.</p>
-        <div class="yota-changelog-version">Версия 2.1.9</div>
-        <p>• Исправлена разовая стоимость SIM для «МегаСемьи»: +100 ₽ к МАП за каждую SIM-карту участника (включая бесплатные места в тарифах «Семейный +» и «ВИП +»).</p>
-        <p>• Добавлен выбор количества участников «МегаСемьи» — от 1 до 5.</p>
-        <p>• За каждого платного участника добавляется 150 ₽ к МАП за 15 дней и 300 ₽ к абонентской плате за 30 дней.</p>
-        <p>• Учтены бесплатные места: 1 участник в тарифе «Семейный +» и 2 участника в тарифе «ВИП +».</p>
-        <p>• Скидка абонемента применяется только к стоимости тарифа. АП платных участников добавляется отдельно, без скидки, за каждый месяц; расчётный итог и баннер используют одинаковую формулу.</p>
-        <p>• Разовая стоимость SIM и доплата за участников не участвуют в расчёте скидки и выгоды по абонементу.</p>
-        <p>Добавлен Ченчлог</p>
-       </div>
-      </details>
-     </div>
+     </details>
     </div>
    </div>
   </div>
+ </div>
  </div>
  <nav class="bottom-nav nav-theme-tariffs" aria-label="Основная навигация">
   <button type="button" class="nav-item" id="nav-promo" onclick="switchTab('promo')" aria-label="Реклама">
@@ -637,10 +639,11 @@
 </span>
 <span>Yota</span>
 </button>
-  <button type="button" class="nav-item" id="nav-about" onclick="switchTab('about')" aria-label="О программе">
-<span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3h2v2h-2zm0 4h2v6h-2z"/></svg></span>
-<span>О программе</span>
-</button>
+  <button type="button" class="nav-item" id="nav-about" onclick="switchTab('about')" aria-label="Настройки">
+<span class="nav-pill"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span>
+<span>Настройки</span>
+  </button>
+  
  </nav>
  <div id="clientBanner" class="banner-overlay">
   <div class="banner-card">
@@ -3186,16 +3189,143 @@ body.dark-theme.classic-theme .banner-card {
   background: #151f30 !important;
   color: #e5edf7 !important;
 }
+/* новая кнопка темы*/
+.settings-row .theme-circle-btn {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+}
+.settings-row .theme-circle-btn .theme-toggle-thumb {
+  font-size: 18px !important;
+}
+
+body.classic-theme .settings-row .theme-circle-btn {
+  position: relative !important;
+  width: 64px !important;
+  height: 36px !important;
+  flex: 0 0 64px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: #dbe4ef !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.14) !important;
+}
+body.dark-theme.classic-theme .settings-row .theme-circle-btn {
+  background: #26364d !important;
+  border-color: #526782 !important;
+}
+body.classic-theme .settings-row .theme-circle-btn .theme-toggle-thumb {
+  position: absolute !important;
+  top: 3px !important;
+  left: 3px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ffffff !important;
+  color: #d97706 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22) !important;
+  font-size: 17px !important;
+  transform: translateX(0) !important;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.28s ease, color 0.28s ease !important;
+}
+body.dark-theme.classic-theme .settings-row .theme-circle-btn .theme-toggle-thumb {
+  transform: translateX(28px) !important;
+  background: #101b2c !important;
+  color: #c4b5fd !important;
+}
+/* ================= ПЛАВНЫЕ ПОЛЗУНКИ (SWITCH) В НАСТРОЙКАХ ================= */
+input[type="checkbox"].ios-switch {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  position: relative !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  background: rgba(120, 120, 128, 0.24) !important;
+  border: 1px solid rgba(120, 120, 128, 0.25) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  cursor: pointer !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+body.dark-theme input[type="checkbox"].ios-switch {
+  background: rgba(120, 120, 128, 0.36) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Белый круглый бегунок внутри ползунка */
+input[type="checkbox"].ios-switch::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25) !important;
+  transform: translateX(0) !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1.25, 0.36, 1) !important;
+}
+
+/* Активное состояние ползунка */
+input[type="checkbox"].ios-switch:checked {
+  background-color: #0b9f72 !important;
+  border-color: #0b9f72 !important;
+}
+
+input[type="checkbox"].ios-switch:checked::after {
+  transform: translateX(20px) !important;
+}
+
+/* В Legacy-теме для первого тумблера («Ночная тема») возвращаем стиль солнца/луны из v2.5 */
+body.classic-theme input[type="checkbox"]#settingDarkTheme.ios-switch {
+  background: #dbe4ef !important;
+  border-color: #cbd5e1 !important;
+}
+body.dark-theme.classic-theme input[type="checkbox"]#settingDarkTheme.ios-switch {
+  background: #26364d !important;
+  border-color: #526782 !important;
+}
+body.classic-theme input[type="checkbox"]#settingDarkTheme.ios-switch::after {
+  content: "☀" !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  color: #d97706 !important;
+}
+body.dark-theme.classic-theme input[type="checkbox"]#settingDarkTheme.ios-switch::after {
+  content: "☾" !important;
+  background: #101b2c !important;
+  color: #c4b5fd !important;
+}
+/* подсветка включённых ползунков во всех темах */
+body input[type="checkbox"].ios-switch:checked,
+body.dark-theme input[type="checkbox"].ios-switch:checked,
+body.new-year-theme input[type="checkbox"].ios-switch:checked,
+body.dark-theme.new-year-theme input[type="checkbox"].ios-switch:checked {
+  background: #00b956 !important;
+  background-color: #00b956 !important;
+  border-color: #00d964 !important;
+  box-shadow: 0 0 10px rgba(0, 217, 100, 0.35) !important;
+}
+
+/* В ночной теме делаем выключенный ползунок чуть темнее, чтобы контраст с зелёным был максимальным */
+body.dark-theme input[type="checkbox"].ios-switch:not(:checked) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
-    document.querySelectorAll('.theme-circle-btn').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(isDark));
-        btn.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить ночную тему');
-    });
-    document.querySelectorAll('.theme-toggle-thumb').forEach(icon => {
-        icon.textContent = isDark ? '☾' : '☀';
-    });
+    const darkChk = document.getElementById('settingDarkTheme');
+    if (darkChk) darkChk.checked = isDark;
     try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     if (window.Telegram && window.Telegram.WebApp) {
         const color = typeof getThemeHeaderColor === 'function' ? getThemeHeaderColor() : (isDark ? '#000000' : '#f2f2f7');
@@ -5535,8 +5665,13 @@ function buildNewYearDecorations() {
 
     const nyChk = document.getElementById('settingNewYearTheme');
     if (nyChk) nyChk.checked = nyEnabled;
-    setNewYearThemeState(nyEnabled);
+
+    let isClassicSaved = false;
+    try { isClassicSaved = localStorage.getItem('tariffCalcClassicTheme') === '1'; } catch (e) {}
+
+    setNewYearThemeState(isClassicSaved ? false : nyEnabled);
 })();
+
 /* ================= КЛАССИЧЕСКИЙ ДИЗАЙН v2.5 (ОПЦИОНАЛЬНО) ================= */
 const CLASSIC_THEME_KEY = 'tariffCalcClassicTheme';
 
@@ -5577,5 +5712,4 @@ function onToggleClassicTheme(enabled) {
     const chk = document.getElementById('settingClassicTheme');
     if (chk) chk.checked = isClassic;
     if (isClassic) setClassicThemeState(true);
-})();
-</script></html>
+})();</script></html>
