@@ -3537,61 +3537,141 @@ body.dark-theme.classic-theme .home-combo-badge {
     border-radius: 16px !important;
   }
 }
-/* Режим показа клиенту на вкладке «Акция!» */
+/* ================= РЕЖИМ ПОКАЗА КЛИЕНТУ НА ВКЛАДКЕ «АКЦИЯ!» ================= */
 #page-promo.promo-client-mode #promoVariantSpoiler {
   display: none !important;
 }
 
 #slide-promo,
 #page-promo,
-#page-promo .promo-hero-card {
-  transition: padding 0.25s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+#page-promo .promo-hero-card,
+#page-promo .promo-lang-card {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-/* Убираем резерв места под навигацию при скрытии */
+/* Убираем резерв места под боковую и нижнюю навигацию */
 #slide-promo:has(#page-promo.promo-client-mode) {
   padding-right: max(16px, calc(var(--tg-safe-area-inset-right, env(safe-area-inset-right, 0px)) + 16px)) !important;
-  padding-bottom: max(16px, calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 16px)) !important;
+  padding-bottom: max(14px, calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 14px)) !important;
 }
 
-/* В ландшафте карточка растягивается строго на 100% ширины без дыры справа */
-@media screen and (orientation: landscape) and (min-width: 600px) {
+/* 1. В ландшафте на планшете (≥ 820px) размещаем главный оффер и языки рядом в 2 колонки, чтобы всё влезало в 1 экран без скролла */
+@media screen and (orientation: landscape) and (min-width: 820px) {
   #page-promo.promo-client-mode {
     max-width: none !important;
     width: 100% !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 12px 14px !important;
+    align-items: stretch !important;
+  }
+
+  #page-promo.promo-client-mode > .transfer-page-header {
+    grid-column: 1 / -1 !important;
+    margin-bottom: 0 !important;
+    padding: 8px 14px !important;
+  }
+
+  #page-promo.promo-client-mode > .promo-hero-card {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: clamp(14px, 2.2vh, 22px) clamp(16px, 2vw, 24px) !important;
+  }
+
+  #page-promo.promo-client-mode > .promo-lang-card {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: clamp(14px, 2.2vh, 22px) clamp(14px, 1.8vw, 20px) !important;
+  }
+
+  /* Если выбран «Резидент» (языки скрыты), главная карточка занимает обе колонки */
+  #page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) > .promo-hero-card {
+    grid-column: 1 / -1 !important;
+    padding: clamp(22px, 3.5vh, 36px) clamp(24px, 4vw, 48px) !important;
+  }
+
+  /* Компактная подгонка размеров элементов внутри 2 колонок, чтобы 100% помещалось по высоте */
+  #page-promo.promo-client-mode .promo-pill-badge {
+    align-self: center !important;
+    margin-bottom: 6px !important;
+  }
+  #page-promo.promo-client-mode .promo-main-heading {
+    font-size: clamp(20px, 2.4vw, 28px) !important;
+    margin-bottom: 10px !important;
+  }
+  #page-promo.promo-client-mode .promo-big-price {
+    padding: clamp(12px, 2vh, 18px) 14px !important;
+    margin-bottom: 10px !important;
+  }
+  #page-promo.promo-client-mode .promo-price-val {
+    font-size: clamp(26px, 3.2vw, 38px) !important;
+  }
+  #page-promo.promo-client-mode .promo-features-grid {
+    margin-bottom: 10px !important;
+  }
+  #page-promo.promo-client-mode .promo-feat-box {
+    padding: 10px 8px !important;
+  }
+  #page-promo.promo-client-mode .promo-extra-list {
+    gap: 7px !important;
+  }
+  #page-promo.promo-client-mode .promo-extra-row {
+    padding: 9px 12px !important;
+  }
+
+  /* Карточка языков справа: 1 колонка из 4 компактных плашек во всю высоту */
+  #page-promo.promo-client-mode .promo-lang-title {
+    margin-bottom: 8px !important;
+    font-size: 15px !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-box {
+    padding: 8px 11px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-head {
+    margin-bottom: 3px !important;
+    font-size: 12.5px !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-box ul {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+  #page-promo.promo-client-mode .promo-lang-box li {
+    margin-bottom: 1px !important;
   }
 }
 
-/* В режиме «Резидент» (когда блок «Другие языки» скрыт) растягиваем карточку и по высоте на весь экран */
-#page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) {
-  min-height: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
-
-#page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) .promo-hero-card {
-  flex: 1 1 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  margin-bottom: 0 !important;
-  padding: clamp(22px, 3.5vh, 36px) clamp(20px, 3.5vw, 38px) !important;
-}
-
-#page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) .promo-main-heading {
-  font-size: clamp(26px, 3.6vw, 40px) !important;
-}
-
-#page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) .promo-price-val {
-  font-size: clamp(34px, 5vw, 56px) !important;
-}
-
-#page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) .promo-feat-title {
-  font-size: clamp(18px, 2.3vw, 26px) !important;
-}
-
-#page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) .promo-extra-row strong {
-  font-size: clamp(15px, 1.9vw, 21px) !important;
+/* 2. Портретный режим или экраны < 820px в режиме показа */
+@media screen and (orientation: portrait), screen and (max-width: 819px) {
+  #page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) {
+    min-height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) .promo-hero-card {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    margin-bottom: 0 !important;
+  }
 }
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
