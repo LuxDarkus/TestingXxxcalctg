@@ -5878,13 +5878,9 @@ function setPromoVariant(variant, customX = null) {
             onSelect(values[nearestIdx], rawX);
         });
 
-        function endDrag(e) {
+                function endDrag(e) {
             if (!tracking || e.pointerId !== pid) return;
-            if (!dragging) {
-                const r = seg.getBoundingClientRect();
-                const clickedIdx = (e.clientX - r.left) > (r.width / 2) ? 1 : 0;
-                onSelect(values[clickedIdx], null);
-            } else {
+            if (dragging) {
                 seg.classList.remove('is-dragging');
                 onSelect(getActive(), null);
             }
