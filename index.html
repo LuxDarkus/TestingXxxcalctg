@@ -12,32 +12,33 @@
 <body>
  <div class="workspace-viewport" id="workspaceViewport">
   <div class="workspace-track" id="workspaceTrack">
+   <!-- ======Акция===== -->
    <div class="workspace-slide" id="slide-promo">
     <div id="page-promo" class="page promo-page">
      <div class="card transfer-page-header">
       <div class="page-heading-with-theme">
        <h1 class="page-title-strip promo-title-strip"><span class="strip-badge badge-mf">★</span><span class="strip-title-text">Акция!</span></h1>
-       <button type="button" class="theme-circle-btn promo-nav-toggle-btn" id="promoNavToggleBtn" aria-label="Скрыть панель навигации" title="Скрыть/показать меню" onclick="togglePromoNav()">
-<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+       <button type="button" class="theme-circle-btn promo-nav-toggle-btn" id="promoNavToggleBtn" aria-label="Режим показа клиенту" title="Скрыть/показать лишние элементы" onclick="togglePromoNav()">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 </button>
       </div>
      </div>
      <div class="card promo-hero-card">
-      <div class="promo-pill-badge">Специальное предложение </div>
+      <div class="promo-pill-badge">Специальное предложение </div>
       <h2 class="promo-main-heading">Переходи в МегаФон<br>со своим номером!</h2>
-      <div class="promo-big-price">
+      <div class="promo-big-price" id="promoBigPriceBox">
        <div class="promo-price-val">90 ДНЕЙ ЗА 0 ₽</div>
        <div class="promo-price-sub">🎁 Скидка 100% на первые 3 месяца</div>
       </div>
       <div class="promo-features-grid">
        <div class="promo-feat-box">
-        <div class="promo-feat-icon">
+        <div class="promo-feat-icon" id="promoGbIcon">
          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
 </svg>
         </div>
-        <div class="promo-feat-title">Безлимитный</div>
-        <div class="promo-feat-sub">интернет</div>
+        <div class="promo-feat-title" id="promoGbTitle">Безлимитный</div>
+        <div class="promo-feat-sub" id="promoGbSub">интернет</div>
        </div>
        <div class="promo-feat-box">
         <div class="promo-feat-icon">
@@ -60,11 +61,11 @@
 </svg>
 </span>
         <div>
-         <strong>Ещё 2 номера бесплатно</strong>
-         <span>Делитесь минутами и интернетом с близкими</span>
+         <strong id="promoFamilyTitle">Ещё 2 номера бесплатно</strong>
+         <span id="promoFamilySub">Делитесь минутами и интернетом с близкими</span>
         </div>
        </div>
-       <div class="promo-extra-row">
+       <div class="promo-extra-row" id="promoCisRow">
         <span class="promo-extra-ico">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
@@ -75,7 +76,7 @@
          <span>Связь при 0 ₽ (Мессенджеры, Рабочие приложения, Амина)</span>
         </div>
        </div>
-       <div class="promo-extra-row">
+       <div class="promo-extra-row" id="promoTransferRow">
         <span class="promo-extra-ico">
 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <polyline points="17 1 21 5 17 9"/>
@@ -91,7 +92,7 @@
        </div>
       </div>
      </div>
-     <div class="card promo-lang-card">
+     <div class="card promo-lang-card" id="promoLangCard">
       <h3 class="promo-lang-title">Другие языки</h3>
       <div class="promo-lang-grid" id="promoLangGrid">
        <div class="promo-lang-box">
@@ -131,6 +132,11 @@
      <details class="yota-changelog promo-variant-spoiler" id="promoVariantSpoiler">
       <summary>Варианты</summary>
       <div class="promo-spoiler-body">
+       <div class="lg-seg lg-seg-2 lg-seg-green promo-variant-seg" id="promoAudienceSeg" style="margin-bottom: 10px !important;">
+        <span class="lg-seg-lens" id="promoAudienceLens" aria-hidden="true"></span>
+        <button type="button" class="lg-seg-item active" id="promoAudNonRes" onclick="setPromoAudience('nonresident')"><span>Нерезидент</span><small>90 дней за 0 ₽</small></button>
+        <button type="button" class="lg-seg-item" id="promoAudRes" onclick="setPromoAudience('resident')"><span>Резидент</span><small>Гражданам РФ</small></button>
+       </div>
        <div class="lg-seg lg-seg-2 lg-seg-green promo-variant-seg" id="promoVariantSeg">
         <span class="lg-seg-lens" id="promoVariantLens" aria-hidden="true"></span>
         <button type="button" class="lg-seg-item active" id="promoVar2000" onclick="setPromoVariant(2000)"><span>Персональный</span><small>1 сим-карта</small></button>
@@ -3531,7 +3537,10 @@ body.dark-theme.classic-theme .home-combo-badge {
     border-radius: 16px !important;
   }
 }
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+/* Режим показа клиенту на вкладке «Акция!» */
+#page-promo.promo-client-mode #promoVariantSpoiler {
+  display: none !important;
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     const darkChk = document.getElementById('settingDarkTheme');
@@ -5569,64 +5578,125 @@ window.addEventListener('resize', () => {
     else details.removeAttribute('open');
 }, { passive: true });
 let activePromoVariant = 2000;
+let activePromoAudience = 'nonresident';
+
+const PROMO_INFINITY_SVG = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>`;
+const PROMO_GB_SVG = `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`;
+
 const PROMO_VARIANTS = {
     2000: {
         minutes: '2000 минут',
         showFamily: false,
         langs: [
-            {
-                code: 'RU',
-                head: 'Безлимитный интернет + 2000 мин',
-                items: ['90 дней за 0 ₽ (скидка 100%)', 'Связь при 0 ₽ (50 мин, мессенджеры и сервисы)', 'Переводы 0,8% — Таджикистан и Кыргызстан']
-            },
-            {
-                code: 'UZ',
-                head: 'Cheksiz internet + 2000 daq',
-                items: ['90 kun bepul (100% chegirma)', '0 da aloqa (50 daq, messenjerlar va xizmatlar)', "Toj./Qirg'ga 0,8% o'tkazmalar"]
-            },
-            {
-                code: 'TJ',
-                head: 'Интернети бемаҳдуд + 2000 дақ',
-                items: ['90 рӯз ройгон (100% тахфиф)', 'Алоқа дар 0 (50 дақ, мессенҷерҳо ва хизматрасониҳо)', 'Интиқол ба Тоҷ./Қирғ. 0,8%']
-            },
-            {
-                code: 'KG',
-                head: 'Чексиз интернет + 2000 мүн',
-                items: ['90 күн бекер (100% арзандатуу)', 'Байланыш 0 (50 мүн, мессенжерлер жана сервистер)', 'Таж./Кырг. 0,8% которуу']
-            }
+            { code: 'RU', head: 'Безлимитный интернет + 2000 мин', items: ['90 дней за 0 ₽ (скидка 100%)', 'Связь при 0 ₽ (50 мин, мессенджеры и сервисы)', 'Переводы 0,55% — Таджикистан и Кыргызстан'] },
+            { code: 'UZ', head: 'Cheksiz internet + 2000 daq', items: ['90 kun bepul (100% chegirma)', '0 da aloqa (50 daq, messenjerlar va xizmatlar)', "Toj./Qirg'ga 0,55% o'tkazmalar"] },
+            { code: 'TJ', head: 'Интернети бемаҳдуд + 2000 дақ', items: ['90 рӯз ройгон (100% тахфиф)', 'Алоқа дар 0 (50 дақ, мессенҷерҳо ва хизматрасониҳо)', 'Интиқол ба Тоҷ./Қирғ. 0,55%'] },
+            { code: 'KG', head: 'Чексиз интернет + 2000 мүн', items: ['90 күн бекер (100% арзандатуу)', 'Байланыш 0 (50 мүн, мессенжерлер жана сервистер)', 'Таж./Кырг. 0,55 % которуу'] }
         ]
     },
     4000: {
         minutes: '4000 минут',
         showFamily: true,
         langs: [
-            {
-                code: 'RU',
-                head: 'Безлимитный интернет + 4000 мин',
-                items: ['90 дней за 0 ₽ (скидка 100%)', 'Ещё 2 номера бесплатно в группе', 'Связь при 0 ₽ • Переводы 0,8% (Тадж./Кырг.)']
-            },
-            {
-                code: 'UZ',
-                head: 'Cheksiz internet + 4000 daq',
-                items: ['90 kun bepul (100% chegirma)', 'Yana 2 ta raqam bepul', "0 da aloqa • Toj./Qirg'ga 0,8% o'tkazmalar"]
-            },
-            {
-                code: 'TJ',
-                head: 'Интернети бемаҳдуд + 4000 дақ',
-                items: ['90 рӯз ройгон (100% тахфиф)', 'Боз 2 рақами дигар ройгон', 'Алоқа дар 0 • Интиқол ба Тоҷ./Қирғ. 0,8%']
-            },
-            {
-                code: 'KG',
-                head: 'Чексиз интернет + 4000 мүн',
-                items: ['90 күн бекер (100% арзандатуу)', 'Дагы 2 номер бекер', 'Байланыш 0 • Таж./Кырг. 0,8% которуу']
-            }
+            { code: 'RU', head: 'Безлимитный интернет + 4000 мин', items: ['90 дней за 0 ₽ (скидка 100%)', 'Ещё 2 номера бесплатно в группе', 'Связь при 0 ₽ • Переводы 0,55% (Тадж./Кырг.)'] },
+            { code: 'UZ', head: 'Cheksiz internet + 4000 daq', items: ['90 kun bepul (100% chegirma)', 'Yana 2 ta raqam bepul', "0 da aloqa • Toj./Qirg'ga 0,55% o'tkazmalar"] },
+            { code: 'TJ', head: 'Интернети бемаҳдуд + 4000 дақ', items: ['90 рӯз ройгон (100% тахфиф)', 'Боз 2 рақами дигар ройгон', 'Алоқа дар 0 • Интиқол ба Тоҷ./Қирғ. 0,55%'] },
+            { code: 'KG', head: 'Чексиз интернет + 4000 мүн', items: ['90 күн бекер (100% арзандатуу)', 'Дагы 2 номер бекер', 'Байланыш 0 • Таж./Кырг. 0,55 % которуу'] }
         ]
     }
 };
 
+function renderPromoScreen() {
+    const isResident = activePromoAudience === 'resident';
+    const data = PROMO_VARIANTS[activePromoVariant];
+
+    // 1. Скрываем выбор «Персональный / ВИП +» для Резидента (у него только Персональный 400 ₽)
+    const variantSeg = document.getElementById('promoVariantSeg');
+    if (variantSeg) {
+        variantSeg.style.display = isResident ? 'none' : 'grid';
+    }
+
+    // 2. Зелёная плашка с ценой: для Резидента — «400 ₽ / мес», для Нерезидента — «90 ДНЕЙ ЗА 0 ₽»
+    const bigPriceBox = document.getElementById('promoBigPriceBox');
+    if (bigPriceBox) {
+        bigPriceBox.style.display = 'block';
+        const priceVal = bigPriceBox.querySelector('.promo-price-val');
+        const priceSub = bigPriceBox.querySelector('.promo-price-sub');
+        if (isResident) {
+            if (priceVal) priceVal.textContent = '400 ₽ / мес';
+            if (priceSub) priceSub.textContent = '✨ Персональный тариф при переносе номера';
+        } else {
+            if (priceVal) priceVal.textContent = '90 ДНЕЙ ЗА 0 ₽';
+            if (priceSub) priceSub.textContent = '🎁 Скидка 100% на первые 3 месяца';
+        }
+    }
+
+    // 3. Пакеты интернета и минут (для Резидента всегда 2000 мин и Безлимит)
+    const gbIcon = document.getElementById('promoGbIcon');
+    const gbTitle = document.getElementById('promoGbTitle');
+    const gbSub = document.getElementById('promoGbSub');
+    const minEl = document.getElementById('promoMinTitle');
+
+    if (gbIcon) gbIcon.innerHTML = PROMO_INFINITY_SVG;
+    if (gbTitle) gbTitle.textContent = 'Безлимитный';
+    if (gbSub) gbSub.textContent = 'интернет';
+    if (minEl) minEl.textContent = isResident ? '2000 минут' : data.minutes;
+
+    // 4. Строка МегаСемьи
+    const famRow = document.getElementById('promoFamilyRow');
+    const famTitle = document.getElementById('promoFamilyTitle');
+    const famSub = document.getElementById('promoFamilySub');
+    if (famRow) {
+        if (isResident) {
+            famRow.style.display = 'flex';
+            if (famTitle) famTitle.textContent = 'МегаСемья (+300 ₽/мес)';
+            if (famSub) famSub.textContent = 'Пакет для участников: 2000 мин и 40 ГБ';
+        } else {
+            famRow.style.display = data.showFamily ? 'flex' : 'none';
+            if (famTitle) famTitle.textContent = 'Ещё 2 номера бесплатно';
+            if (famSub) famSub.textContent = 'Делитесь минутами и интернетом с близкими';
+        }
+    }
+
+    // 5. Скрываем 50 минут в СНГ, переводы и блок «Другие языки» для Резидента
+    const cisRow = document.getElementById('promoCisRow');
+    const transferRow = document.getElementById('promoTransferRow');
+    const langCard = document.getElementById('promoLangCard');
+    if (cisRow) cisRow.style.display = isResident ? 'none' : 'flex';
+    if (transferRow) transferRow.style.display = isResident ? 'none' : 'flex';
+    if (langCard) langCard.style.display = isResident ? 'none' : 'block';
+
+    // 6. Обновляем языки для Нерезидента
+    const langGrid = document.getElementById('promoLangGrid');
+    if (langGrid && !isResident) {
+        langGrid.innerHTML = data.langs.map(l => `
+            <div class="promo-lang-box">
+                <div class="promo-lang-head"><span>${l.code}</span> ${l.head}</div>
+                <ul>${l.items.map(item => `<li>${item}</li>`).join('')}</ul>
+            </div>
+        `).join('');
+    }
+}
+
+
+function setPromoAudience(aud, customX = null) {
+    activePromoAudience = aud === 'resident' ? 'resident' : 'nonresident';
+    const isRes = activePromoAudience === 'resident';
+
+    document.getElementById('promoAudNonRes')?.classList.toggle('active', !isRes);
+    document.getElementById('promoAudRes')?.classList.toggle('active', isRes);
+
+    const lens = document.getElementById('promoAudienceLens');
+    if (lens) {
+        lens.style.transform = customX !== null
+            ? `translate3d(${customX}px, 0, 0) scale(1.05, 1.13)`
+            : `translate3d(${isRes ? 100 : 0}%, 0, 0) scale(1)`;
+    }
+    renderPromoScreen();
+}
+
 function setPromoVariant(variant, customX = null) {
     activePromoVariant = Number(variant) === 4000 ? 4000 : 2000;
-    const data = PROMO_VARIANTS[activePromoVariant];
     const is4000 = activePromoVariant === 4000;
 
     document.getElementById('promoVar2000')?.classList.toggle('active', !is4000);
@@ -5638,87 +5708,89 @@ function setPromoVariant(variant, customX = null) {
             ? `translate3d(${customX}px, 0, 0) scale(1.05, 1.13)`
             : `translate3d(${is4000 ? 100 : 0}%, 0, 0) scale(1)`;
     }
-
-    const minEl = document.getElementById('promoMinTitle');
-    if (minEl) minEl.textContent = data.minutes;
-
-    const famRow = document.getElementById('promoFamilyRow');
-    if (famRow) famRow.style.display = data.showFamily ? 'flex' : 'none';
-
-    const langGrid = document.getElementById('promoLangGrid');
-    if (langGrid) {
-        langGrid.innerHTML = data.langs.map(l => `
-            <div class="promo-lang-box">
-                <div class="promo-lang-head"><span>${l.code}</span> ${l.head}</div>
-                <ul>${l.items.map(item => `<li>${item}</li>`).join('')}</ul>
-            </div>
-        `).join('');
-    }
+    renderPromoScreen();
 }
 
-(function initPromoVariantDrag() {
-    const seg = document.getElementById('promoVariantSeg');
-    const lens = document.getElementById('promoVariantLens');
-    if (!seg || !lens) return;
-    const values = [2000, 4000];
-    let tracking = false, dragging = false, pid = null, startX = 0;
+(function initPromoSwitchesDrag() {
+    function bindTwoWayDrag(segId, values, getActive, onSelect) {
+        const seg = document.getElementById(segId);
+        if (!seg) return;
+        let tracking = false, dragging = false, pid = null, startX = 0;
 
-    seg.addEventListener('pointerdown', e => {
-        if (e.button !== undefined && e.button !== 0) return;
-        tracking = true;
-        dragging = false;
-        pid = e.pointerId;
-        startX = e.clientX;
-    });
+        seg.addEventListener('pointerdown', e => {
+            if (e.button !== undefined && e.button !== 0) return;
+            tracking = true; dragging = false; pid = e.pointerId; startX = e.clientX;
+        });
 
-    seg.addEventListener('pointermove', e => {
-        if (!tracking || e.pointerId !== pid) return;
-        if (!dragging) {
-            if (Math.abs(e.clientX - startX) < 5) return;
-            dragging = true;
-            seg.setPointerCapture?.(pid);
-            seg.classList.add('is-dragging');
-            try { if (navigator.vibrate) navigator.vibrate(7); } catch (_) {}
-        }
-        const r = seg.getBoundingClientRect();
-        const innerW = r.width - 8;
-        const lensW = innerW / 2;
-        const rawX = Math.max(0, Math.min(innerW - lensW, e.clientX - r.left - 4 - lensW / 2));
-        const nearestIdx = Math.min(1, Math.max(0, Math.round(rawX / lensW)));
-        if (values[nearestIdx] !== activePromoVariant) {
-            try { if (navigator.vibrate) navigator.vibrate(6); } catch (_) {}
-        }
-        setPromoVariant(values[nearestIdx], rawX);
-    });
-
-    function endDrag(e) {
-        if (!tracking || e.pointerId !== pid) return;
-        if (!dragging) {
+        seg.addEventListener('pointermove', e => {
+            if (!tracking || e.pointerId !== pid) return;
+            if (!dragging) {
+                if (Math.abs(e.clientX - startX) < 5) return;
+                dragging = true;
+                seg.setPointerCapture?.(pid);
+                seg.classList.add('is-dragging');
+                try { if (navigator.vibrate) navigator.vibrate(7); } catch (_) {}
+            }
             const r = seg.getBoundingClientRect();
-            const clickedIdx = (e.clientX - r.left) > (r.width / 2) ? 1 : 0;
-            setPromoVariant(values[clickedIdx], null);
-        } else {
-            seg.classList.remove('is-dragging');
-            setPromoVariant(activePromoVariant, null);
+            const innerW = r.width - 8;
+            const lensW = innerW / 2;
+            const rawX = Math.max(0, Math.min(innerW - lensW, e.clientX - r.left - 4 - lensW / 2));
+            const nearestIdx = Math.min(1, Math.max(0, Math.round(rawX / lensW)));
+            if (values[nearestIdx] !== getActive()) {
+                try { if (navigator.vibrate) navigator.vibrate(6); } catch (_) {}
+            }
+            onSelect(values[nearestIdx], rawX);
+        });
+
+        function endDrag(e) {
+            if (!tracking || e.pointerId !== pid) return;
+            if (!dragging) {
+                const r = seg.getBoundingClientRect();
+                const clickedIdx = (e.clientX - r.left) > (r.width / 2) ? 1 : 0;
+                onSelect(values[clickedIdx], null);
+            } else {
+                seg.classList.remove('is-dragging');
+                onSelect(getActive(), null);
+            }
+            tracking = false; dragging = false; pid = null;
         }
-        tracking = false;
-        dragging = false;
-        pid = null;
+
+        seg.addEventListener('pointerup', endDrag);
+        seg.addEventListener('pointercancel', endDrag);
     }
 
-    seg.addEventListener('pointerup', endDrag);
-    seg.addEventListener('pointercancel', endDrag);
+    bindTwoWayDrag('promoAudienceSeg', ['nonresident', 'resident'], () => activePromoAudience, setPromoAudience);
+    bindTwoWayDrag('promoVariantSeg', [2000, 4000], () => activePromoVariant, setPromoVariant);
 })();
 
+
 /* Ручное скрытие/показ панели навигации на вкладке «Реклама» (кнопкой в шапке или свайпом вверх по панели) */
+let isPromoClientMode = false;
+const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_CLOSED_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
 function togglePromoNav(forceHide = null) {
     const nav = document.querySelector('.bottom-nav');
     const btn = document.getElementById('promoNavToggleBtn');
-    if (!nav) return;
-    const nextHide = forceHide !== null ? forceHide : !nav.classList.contains('nav-hidden');
-    nav.classList.remove('is-dragging');
-    nav.classList.toggle('nav-hidden', nextHide);
-    if (btn) btn.classList.toggle('is-hidden-state', nextHide);
+    const promoPage = document.getElementById('page-promo');
+    const variants = document.getElementById('promoVariantSpoiler');
+
+    isPromoClientMode = forceHide !== null ? Boolean(forceHide) : !isPromoClientMode;
+
+    if (nav) {
+        nav.classList.remove('is-dragging');
+        nav.classList.toggle('nav-hidden', isPromoClientMode);
+    }
+    if (promoPage) {
+        promoPage.classList.toggle('promo-client-mode', isPromoClientMode);
+    }
+    if (variants && isPromoClientMode) {
+        variants.removeAttribute('open');
+    }
+    if (btn) {
+        btn.classList.toggle('is-hidden-state', isPromoClientMode);
+        btn.innerHTML = isPromoClientMode ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+    }
     try { if (navigator.vibrate) navigator.vibrate(10); } catch (_) {}
 }
 
