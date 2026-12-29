@@ -3322,6 +3322,110 @@ body.dark-theme input[type="checkbox"].ios-switch:not(:checked) {
   background: rgba(255, 255, 255, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
 }
+/* ================= КЛАССИЧЕСКИЕ ПЕРЕКЛЮЧАТЕЛИ (КАК В v2.5) ДЛЯ LEGACY-ТЕМЫ ================= */
+
+/* 1. Скрываем стеклянные линзы в Legacy-теме */
+body.classic-theme .lg-seg-lens,
+body.classic-theme .yota-term-lens {
+  display: none !important;
+}
+
+/* 2. Контейнер переключателей: обычная сетка кнопок без капсульной подложки */
+body.classic-theme .lg-seg,
+body.classic-theme .yota-term-seg {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 8px !important;
+  border-radius: 0 !important;
+}
+
+/* 3. Базовый вид кнопок (как .spd-btn из v2.5) */
+body.classic-theme .lg-seg button.lg-seg-item,
+body.classic-theme #yotaTermSeg button.yota-term-item {
+  border-radius: 8px !important;
+  padding: 8px 6px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  transform: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+/* legacy переключатели (МегаФон, Домашний интернет, Клон, Акция) */
+body.classic-theme .lg-seg-green button.lg-seg-item {
+  background: #ffffff !important;
+  border: 1.5px solid #a7f3d0 !important;
+  color: #047857 !important;
+}
+body.dark-theme.classic-theme .lg-seg-green button.lg-seg-item {
+  background: #17263a !important;
+  border-color: #23745e !important;
+  color: #a7f3d0 !important;
+}
+body.classic-theme .lg-seg-green button.lg-seg-item.active,
+body.dark-theme.classic-theme .lg-seg-green button.lg-seg-item.active {
+  background: #059669 !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+}
+
+/* legacy yota 3/6/12 */
+body.classic-theme #yotaTermSeg button.yota-term-item {
+  background: #ffffff !important;
+  border: 1.5px solid #bae6fd !important;
+  color: #0369a1 !important;
+}
+body.dark-theme.classic-theme #yotaTermSeg button.yota-term-item {
+  background: #17263a !important;
+  border-color: #354c68 !important;
+  color: #93c5fd !important;
+}
+body.classic-theme #yotaTermSeg button.yota-term-item.active,
+body.dark-theme.classic-theme #yotaTermSeg button.yota-term-item.active {
+  background: #009de8 !important;
+  border-color: #009de8 !important;
+  color: #ffffff !important;
+}
+
+/* 4. legacy длядома v2.5 */
+body.classic-theme #homeInetTariffGrid .home-combo-card {
+  background: #ffffff !important;
+  border: 1.5px solid #e2e8f0 !important;
+  box-shadow: none !important;
+}
+body.dark-theme.classic-theme #homeInetTariffGrid .home-combo-card {
+  background: #1b293c !important;
+  border-color: #3a4b63 !important;
+}
+body.classic-theme #homeInetTariffGrid .home-combo-card.selected {
+  background: #ecfdf5 !important;
+  border-color: #059669 !important;
+}
+body.dark-theme.classic-theme #homeInetTariffGrid .home-combo-card.selected {
+  background: #123b32 !important;
+  border-color: #10b981 !important;
+}
+body.classic-theme .home-combo-icon {
+  background: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+  color: #059669 !important;
+}
+body.dark-theme.classic-theme .home-combo-icon {
+  background: #164b38 !important;
+  border-color: #23745e !important;
+  color: #34d399 !important;
+}
+body.classic-theme .home-combo-badge {
+  background: #dcfce7 !important;
+  border-color: #86efac !important;
+  color: #15803d !important;
+}
+body.dark-theme.classic-theme .home-combo-badge {
+  background: #164b38 !important;
+  border-color: #23745e !important;
+  color: #a7f3d0 !important;
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
