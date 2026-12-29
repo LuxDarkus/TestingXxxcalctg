@@ -3584,7 +3584,7 @@ body.dark-theme.classic-theme .home-combo-badge {
     padding: clamp(14px, 2.2vh, 22px) clamp(16px, 2vw, 24px) !important;
   }
 
-  #page-promo.promo-client-mode > .promo-lang-card {
+  #page-promo.promo-client-mode > .promo-lang-card:not([style*="display: none"]) {
     grid-column: 2 !important;
     grid-row: 2 !important;
     margin-bottom: 0 !important;
@@ -3594,13 +3594,16 @@ body.dark-theme.classic-theme .home-combo-badge {
     padding: clamp(14px, 2.2vh, 22px) clamp(14px, 1.8vw, 20px) !important;
   }
 
-  /* Если выбран «Резидент» (языки скрыты), главная карточка занимает обе колонки */
+  /* Если выбран «Резидент» (языки скрыты), прячем колонку языков и растягиваем главную карточку на весь экран */
+  #page-promo.promo-client-mode > .promo-lang-card[style*="display: none"] {
+    display: none !important;
+  }
   #page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) > .promo-hero-card {
     grid-column: 1 / -1 !important;
     padding: clamp(22px, 3.5vh, 36px) clamp(24px, 4vw, 48px) !important;
   }
 
-  /* Компактная подгонка размеров элементов внутри 2 колонок, чтобы 100% помещалось по высоте */
+  /* Компактная подгонка размеров элементов внутри 2 колонок */
   #page-promo.promo-client-mode .promo-pill-badge {
     align-self: center !important;
     margin-bottom: 6px !important;
@@ -3629,7 +3632,7 @@ body.dark-theme.classic-theme .home-combo-badge {
     padding: 9px 12px !important;
   }
 
-  /* Карточка языков справа: 1 колонка из 4 компактных плашек во всю высоту */
+  /* Карточка языков справа: 1 колонка из 4 плашек во всю высоту */
   #page-promo.promo-client-mode .promo-lang-title {
     margin-bottom: 8px !important;
     font-size: 15px !important;
