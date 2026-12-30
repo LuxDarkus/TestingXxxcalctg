@@ -229,10 +229,12 @@
         </div>
        </div>
       </div>
+           </div>
+     <div class="card clone-results-card">
       <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
       <div id="cloneOutput" class="result clone-res" style="display:none;"></div>
      </div>
-     <div class="card">
+     <div class="card clone-extra-card">
       <button type="button" class="megafon-header-strip clone-accordion" id="cloneAccordionBtn" aria-expanded="false" aria-controls="cloneOptionalPanel" onclick="toggleCloneOptional()">
 Дополнительные параметры<span id="cloneAccordionArrow" aria-hidden="true">＋</span>
 </button>
@@ -1986,22 +1988,25 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     pointer-events: auto;
   }
 
-  /* 3. Вкладка «Клонирование»: 2 колонки (Слева ввод цены/пакетов, Справа опции МС/ДИ) */
+  /* 3. Вкладка «Клонирование»: Слева (Конфигуратор + Доп. параметры), Справа (Расчёт абонементов) */
   #page-clone {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
-    grid-template-rows: auto minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
     gap: 10px 12px !important;
     height: 100% !important;
     align-items: stretch !important;
   }
   #page-clone > .transfer-page-header {
     grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
     margin-bottom: 0 !important;
     padding: 9px 14px !important;
   }
-  #page-clone > .card:nth-child(2),
-  #page-clone > .card:nth-child(3) {
+  /* Конфигуратор — левый верхний блок со скроллом */
+  #page-clone > .card:nth-child(2) {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
     height: 100% !important;
     max-height: 100% !important;
     margin-bottom: 0 !important;
@@ -2009,7 +2014,26 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     overscroll-behavior: contain !important;
     padding: 14px !important;
   }
-
+  /* Дополнительные параметры — левый нижний блок */
+  #page-clone > .clone-extra-card {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    margin-bottom: 0 !important;
+    padding: 12px 14px !important;
+    max-height: 45vh !important;
+    overflow-y: auto !important;
+  }
+  /* Расчёт абонементов и кнопки баннеров — вся правая колонка */
+  #page-clone > .clone-results-card {
+    grid-column: 2 !important;
+    grid-row: 2 / 4 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    margin-bottom: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    padding: 14px !important;
+  }
   /* 4. Вкладка «О приложении»: 2 колонки (Слева описание и ссылки, Справа список изменений) */
   #page-about {
     height: 100% !important;
@@ -3744,7 +3768,8 @@ function onToggleSyncTgTheme(enabled) {
     }
 })();
 
-const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+const rawTg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+const tg = (rawTg && rawTg.platform && rawTg.platform !== 'unknown') ? rawTg : null;
 
 function getThemeHeaderColor() {
     const isDark = document.body.classList.contains('dark-theme') || document.body.classList.contains('dark');
@@ -3762,7 +3787,9 @@ function updateSafeArea() {
     if (!tg) return;
     const bottom = tg.safeAreaInset?.bottom || 0;
     const h = tg.viewportStableHeight || window.innerHeight;
-    document.documentElement.style.setProperty('--app-height', h + 'px');
+    if (h > 0) {
+        document.documentElement.style.setProperty('--app-height', h + 'px');
+    }
     document.documentElement.style.setProperty('--tg-safe-area-inset-top', (tg.safeAreaInset?.top || 0) + 'px');
     document.documentElement.style.setProperty('--tg-content-safe-area-inset-top', (tg.contentSafeAreaInset?.top || 0) + 'px');
     document.documentElement.style.setProperty('--tg-safe-area-inset-bottom', bottom + 'px');
