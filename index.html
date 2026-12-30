@@ -3675,8 +3675,7 @@ body.dark-theme.classic-theme .home-combo-badge {
     justify-content: space-between !important;
     margin-bottom: 0 !important;
   }
-}
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     const darkChk = document.getElementById('settingDarkTheme');
@@ -3986,9 +3985,9 @@ if (workspaceViewport && workspaceTrack) {
         const now = performance.now(); vx = (t.clientX - lx) / Math.max(1, now - lt);
         lx = t.clientX; lt = now;
     }, { passive: false });
-    function settle() {
+        function settle() {
         if (!tracking) return; tracking = false;
-        if (!horizontal) { renderWorkspace(true); return; }
+        if (!horizontal) { return; }
         const dx = lx - sx;
         const commit = Math.abs(dx) >= cachedViewportWidth * .20 || (Math.abs(vx) >= .38 && Math.abs(dx) >= 24);
         workspaceScrollY[activeWorkspace] = window.scrollY || document.documentElement.scrollTop || 0;
@@ -6127,5 +6126,4 @@ function onToggleClassicTheme(enabled) {
     const chk = document.getElementById('settingClassicTheme');
     if (chk) chk.checked = isClassic;
     if (isClassic) setClassicThemeState(true);
-})();
-</script></html>
+})();</script></html>
