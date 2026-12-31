@@ -229,7 +229,7 @@
         </div>
        </div>
       </div>
-           </div>
+     </div>
      <div class="card clone-results-card">
       <div id="outputClone" class="result">Введите цену для расчета абонементов</div>
       <div id="cloneOutput" class="result clone-res" style="display:none;"></div>
@@ -489,7 +489,7 @@
         <div class="settings-box-title">Настройки</div>
         <label class="settings-row" for="settingDarkTheme">
 <div>
-<div class="settings-row-title">Ночная тема</div>
+<div class="settings-row-title">Темная тема</div>
 <div class="settings-row-sub">Ручное переключение светлого и тёмного оформления</div>
 </div>
 <input type="checkbox" class="ios-switch" id="settingDarkTheme" onchange="toggleTheme()">
@@ -511,10 +511,22 @@
         <label class="settings-row" for="settingClassicTheme">
 <div>
 <div class="settings-row-title">Legacy тема</div>
-<div class="settings-row-sub">Оформление из v2.x для слабых устройств</div>
+<div class="settings-row-sub">Старое оформление для слабых устройств</div>
 </div>
 <input type="checkbox" class="ios-switch" id="settingClassicTheme" onchange="onToggleClassicTheme(this.checked)">
 </label>
+                <div class="settings-row settings-row-col">
+        <div>
+         <div class="settings-row-title">Стартовый экран</div>
+         <div class="settings-row-sub">Какая вкладка открывается при запуске приложения</div>
+        </div>
+        <select id="settingStartTab" class="settings-select" onchange="onChangeStartTab(this.value)">
+         <option value="promo">Акция!</option>
+         <option value="clone">Клонирование</option>
+         <option value="tariffs">MegaFon</option>
+         <option value="yota">Yota</option>
+        </select>
+                </div>
        </div>
        <h3>О приложении</h3>
        <p>• Приложение является программным обеспечением с открытым исходным кодом.</p>
@@ -529,10 +541,14 @@
         <li><a href="https://www.yota.ru/" target="_blank" rel="noopener noreferrer">https://www.yota.ru/</a></li>
        </ul>
       </section>
-      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.5.0</div>
+      <div class="app-version-footer" style="padding: 12px 0 4px;">Версия 3.5.1</div>
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
+         <dvi class="yota-changelog-version">Версия 3.5.1</dvi>
+         <p>• Исправлена ошибка обработчика touchend на ios, вынуждающая кликать дважды для выбора</p>
+         <p>• На вкладке Клонирования расчет абонементов перенесен в правый блок (режим планшета)</p>
+         <p>• В настройки добавлена возможность изменить экран по умолчанию при запуске приложения </p>
         <div class="yota-changelog-version">Версия 3.5.0</div>
         <p>• Вкладка О приложении переименована в Настройки</p>
         <div class="yota-changelog-version">Версия 3.4.2</div>
@@ -3699,7 +3715,24 @@ body.dark-theme.classic-theme .home-combo-badge {
     justify-content: space-between !important;
     margin-bottom: 0 !important;
   }
-}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}
+/* Выбор стартового экрана в настройках */
+.settings-row-col {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  cursor: default !important;
+}
+.settings-select {
+  min-height: 42px !important;
+  padding: 9px 12px !important;
+  margin-bottom: 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  cursor: pointer;
+}
+</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     const darkChk = document.getElementById('settingDarkTheme');
@@ -3929,12 +3962,22 @@ function enforceLimit(inp, maxVal, msg) {
    'about'   — О программе
    ========================================================================== */
 const DEFAULT_START_TAB = 'promo';
+const START_TAB_STORAGE_KEY = 'tariffCalcStartTab';
+const ALLOWED_START_TABS = ['promo', 'clone', 'tariffs', 'yota'];
+
+function getSavedStartTab() {
+    try {
+        const saved = localStorage.getItem(START_TAB_STORAGE_KEY);
+        if (saved && ALLOWED_START_TABS.includes(saved)) return saved;
+    } catch (e) {}
+    return ALLOWED_START_TABS.includes(DEFAULT_START_TAB) ? DEFAULT_START_TAB : 'promo';
+}
 
 const WORKSPACE_TABS = ['promo', 'clone', 'tariffs', 'yota', 'about'];
 const workspaceViewport = document.getElementById('workspaceViewport');
 const workspaceTrack = document.getElementById('workspaceTrack');
 const workspaceSlides = Array.from(document.querySelectorAll('.workspace-slide'));
-let activeWorkspace = WORKSPACE_TABS.includes(DEFAULT_START_TAB) ? DEFAULT_START_TAB : 'tariffs';
+let activeWorkspace = getSavedStartTab();
 document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + activeWorkspace));
 document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.id === 'nav-' + activeWorkspace));
 let activeWorkspaceIndex = Math.max(0, WORKSPACE_TABS.indexOf(activeWorkspace));
