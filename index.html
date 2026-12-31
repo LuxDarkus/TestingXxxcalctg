@@ -732,7 +732,7 @@ body.dark-theme {
   color-scheme: dark;
 }
 
-/* 1. Фиксация окна Telegram + независимый 60/120 FPS скролл вкладок */
+/* Фиксация окна Telegram */
 html, body {
   position: fixed !important;
   inset: 0 !important;
@@ -791,7 +791,7 @@ html, body {
   touch-action: pan-y;
 }
 
-/* 2. Карточки-подложки с оригинальными бликами и неоновым контуром вкладок */
+/* Карточки-подложки*/
 .card {
   position: relative;
   background: var(--lg-surface) !important;
@@ -855,7 +855,7 @@ h3 {
   color: var(--lg-text) !important;
 }
 
-/* 3. Капсульные заголовки со стеклянным верхним бликом и неоном */
+/* Капсульные заголовки */
 .page-heading-with-theme {
   display: flex !important;
   align-items: center !important;
@@ -884,7 +884,7 @@ body.dark-theme .page-title-strip { color: #f5f5f7 !important; }
 
 .strip-title-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Изумрудный заголовок Клона */
+/* заголовок Клона */
 .clone-title-strip {
   border: 1.5px solid rgba(16, 185, 129, 0.82) !important;
   background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.45) 0%, rgba(16, 185, 129, 0.14) 65%, rgba(245, 245, 248, 0.92) 100%) !important;
@@ -896,7 +896,7 @@ body.dark-theme .clone-title-strip {
   box-shadow: 0 6px 18px rgba(52, 211, 153, 0.34), inset 0 1.5px 2px rgba(255, 255, 255, 0.55), inset 0 -1.5px 2px rgba(52, 211, 153, 0.3) !important;
 }
 
-/* Зелёный заголовок МегаФона */
+/* Зелёный  МегаФона */
 .megafon-title-strip {
   border: 1.5px solid rgba(0, 185, 86, 0.78) !important;
   background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.45) 0%, rgba(0, 185, 86, 0.14) 65%, rgba(245, 245, 248, 0.92) 100%) !important;
@@ -908,7 +908,7 @@ body.dark-theme .megafon-title-strip {
   box-shadow: 0 6px 18px rgba(0, 217, 100, 0.32), inset 0 1.5px 2px rgba(255, 255, 255, 0.55), inset 0 -1.5px 2px rgba(0, 217, 100, 0.28) !important;
 }
 
-/* Синий заголовок Yota */
+/* заголовок Yota */
 .yota-title-strip {
   border: 1.5px solid rgba(0, 170, 255, 0.78) !important;
   background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.45) 0%, rgba(0, 170, 255, 0.14) 65%, rgba(245, 245, 248, 0.92) 100%) !important;
@@ -920,7 +920,7 @@ body.dark-theme .yota-title-strip {
   box-shadow: 0 6px 18px rgba(0, 170, 255, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.55), inset 0 -1.5px 2px rgba(56, 189, 248, 0.3) !important;
 }
 
-/* Фиолетовый заголовок О приложении */
+/* заголовок Настроек */
 .about-title-strip {
   border: 1.5px solid rgba(139, 92, 246, 0.78) !important;
   background: radial-gradient(80% 45% at 50% 10%, rgba(255, 255, 255, 0.45) 0%, rgba(139, 92, 246, 0.14) 65%, rgba(245, 245, 248, 0.92) 100%) !important;
@@ -961,7 +961,7 @@ body.dark-theme .theme-circle-btn {
 }
 body.dark-theme .theme-circle-btn .theme-toggle-thumb { color: #f5f5f7 !important; }
 
-/* 4. Поля ввода, чекбоксы (с исправленным SVG) и блоки калькулятора */
+/* Поля ввода, чекбоксы калькулятора*/
 input[type="number"], input[type="text"], textarea, select {
   width: 100%; min-height: 48px;
   background: var(--lg-surface-2) !important;
@@ -1123,7 +1123,7 @@ body.dark-theme .price { color: var(--lg-green) !important; }
 .banner-trigger-btn:active { transform: scale(0.975); }
 .banner-trigger-btn.red-btn { background: linear-gradient(135deg, #ef4444, #dc2626) !important; box-shadow: 0 5px 14px rgba(220, 38, 38, 0.22); }
 
-/* 5. Сетка и карточки тарифов (с пружинным откликом, свечением МегаСемьи и чистой цветной заливкой) */
+/* Сетка и карточки тарифов */
 .tariff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 .yota-plan-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 
@@ -1154,7 +1154,7 @@ body.dark-theme .price { color: var(--lg-green) !important; }
 .yota-plan-name { font-size: 16px !important; font-weight: 800 !important; }
 .yota-plan-price { color: var(--lg-blue) !important; font-size: 18px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-/* Обычный тариф МегаФон при выборе — деликатная зелёная заливка */
+/* Обычный тариф МегаФон при выборе */
 #page-tariffs .tariff-btn:not(.ms-highlight).selected {
   background: rgba(0, 185, 86, 0.13) !important;
   border: 1.5px solid rgba(0, 185, 86, 0.72) !important;
@@ -1166,7 +1166,7 @@ body.dark-theme #page-tariffs button.tariff-btn:not(.ms-highlight).selected {
   box-shadow: 0 6px 18px rgba(0, 217, 100, 0.24) !important;
 }
 
-/* Фиолетовые тарифы (МегаСемья) — неоновое свечение и плотная фиолетовая заливка при выборе */
+/* Фиолетовые тарифы (МегаСемья) */
 #tariffGrid button.tariff-btn.ms-highlight,
 body.dark-theme #tariffGrid button.tariff-btn.ms-highlight {
   border: 1.5px solid rgba(139, 92, 246, 0.78) !important;
@@ -1192,7 +1192,7 @@ body.dark-theme #tariffGrid button.tariff-btn.ms-highlight.selected {
   padding: 3px 8px !important; border-radius: 999px !important; margin-top: 6px; width: fit-content;
 }
 
-/* Тариф Yota («Просто») при выборе — полупрозрачная голубая заливка */
+/* Тариф Yota («Просто») при выборе */
 #page-yota .yota-plan-btn.selected {
   background: rgba(0, 170, 255, 0.14) !important;
   border: 1.5px solid rgba(0, 170, 255, 0.78) !important;
@@ -1204,7 +1204,7 @@ body.dark-theme #page-yota button.yota-plan-btn.selected {
   box-shadow: 0 6px 18px rgba(0, 170, 255, 0.26) !important;
 }
 
-/* Заблокированный тариф с красной обводкой и замочком */
+/* Заблокированный тариф */
 .tariff-btn.tariff-locked, .yota-plan-btn.tariff-locked {
   pointer-events: none !important; opacity: 0.72 !important;
   border: 1.5px solid rgba(239, 68, 68, 0.72) !important;
@@ -1216,7 +1216,7 @@ body.dark-theme #page-yota button.yota-plan-btn.selected {
   display: flex; align-items: center; justify-content: center; font-size: 12px;
 }
 
-/* 6. Сегментные переключатели Liquid Glass с пружинящими линзами (Yota 3/6/12 мес. + Скорость ДИ + Роутеры) */
+/* Сегментные переключатели с пружинящими линзами (Yota 3/6/12 мес. + Скорость ДИ + Роутеры) */
 .yota-term-seg, .lg-seg {
   position: relative !important;
   display: grid !important;
@@ -1291,7 +1291,7 @@ body.dark-theme #yotaTermSeg button.yota-term-item.active { color: #38bdf8 !impo
 .lg-seg-green button.lg-seg-item.active { color: #059669 !important; font-weight: 700 !important; transform: scale(1.04) !important; }
 body.dark-theme .lg-seg-green button.lg-seg-item.active { color: #00d964 !important; }
 
-/* 7. Вкладка «О приложении» */
+/*  Вкладка «О приложении» */
 .about-content { font-size: 14px; line-height: 1.65; }
 .about-content p, .about-content li { color: var(--lg-muted) !important; }
 .about-sources { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 10px; }
@@ -1311,7 +1311,7 @@ body.dark-theme .lg-seg-green button.lg-seg-item.active { color: #00d964 !import
 .yota-changelog-content { padding: 0 15px 15px; font-size: 12px; line-height: 1.55; color: var(--lg-muted) !important; }
 .yota-changelog-version { color: var(--lg-text) !important; font-weight: 800; margin: 8px 0 4px; }
 
-/* 8. Нижняя панель навигации с неоновой рамкой, хроматической линзой и пружинной анимацией */
+/* 8. Нижняя панель навигации  */
 .bottom-nav {
   position: fixed !important;
   left: 18px !important; right: 18px !important;
@@ -1378,7 +1378,7 @@ body.dark-theme .bottom-nav.nav-theme-about {
 }
 .bottom-nav .nav-icon { width: 21px !important; height: 21px !important; fill: currentColor !important; }
 
-/* Неоновый цвет только у активной иконки и текста */
+/*  цвет  актиыной страницы*/
 .bottom-nav .nav-item.active { font-weight: 700 !important; }
 .bottom-nav #nav-clone.active { color: #059669 !important; text-shadow: 0 0 10px rgba(16, 185, 129, 0.38); }
 body.dark-theme .bottom-nav #nav-clone.active { color: #34d399 !important; text-shadow: 0 0 12px rgba(52, 211, 153, 0.65); }
@@ -1389,7 +1389,7 @@ body.dark-theme .bottom-nav #nav-yota.active { color: #38bdf8 !important; text-s
 .bottom-nav #nav-about.active { color: #7c3aed !important; text-shadow: 0 0 10px rgba(139, 92, 246, 0.40); }
 body.dark-theme .bottom-nav #nav-about.active { color: #a78bfa !important; text-shadow: 0 0 12px rgba(167, 139, 250, 0.70); }
 
-/* Прозрачная линза навигации с хроматическим бликом при перетаскивании */
+/* Прозрачная линза навигации */
 .bottom-nav .nav-glass-lens {
   display: block !important; position: absolute !important; z-index: 4 !important;
   top: 4px !important; height: calc(100% - 8px) !important;
@@ -1556,7 +1556,7 @@ body.dark-theme .chk-label {
   color: #d5deeb !important;
 }
 
-/*  Глубокий чёрный фон полей ввода и выпадающих списков в ночной теме */
+/*  чёрный фон полей ввода и выпадающих списков в ночной теме */
 body.dark-theme input[type="number"],
 body.dark-theme input[type="text"],
 body.dark-theme textarea,
@@ -1567,7 +1567,6 @@ body.dark-theme select {
   color: #f5f5f7 !important;
 }
 
-/* Контрастные графитовые карточки тарифов поверх подложки */
 body.dark-theme .tariff-btn,
 body.dark-theme .yota-plan-btn {
   background: #1b1b1f !important;
@@ -1575,7 +1574,7 @@ body.dark-theme .yota-plan-btn {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 
-/*  Тёмно-изумрудная плашка выгоды клиента на модальном баннере в ночной теме */
+/*  плашка выгоды клиента на модальном баннере в ночной теме */
 body.dark-theme .b-save-box {
   background: #18251e !important;
   border-color: #315c43 !important;
@@ -1587,7 +1586,7 @@ body.dark-theme .yota-banner-theme .b-save-box {
   color: #d9f1ff !important;
 }
 
-/* 6. Стеклянный объём линзы навигации в состоянии покоя (как в оригинале) */
+/*линза навигации в состоянии покоя*/
 body.dark-theme .bottom-nav .nav-glass-lens {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03)) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
@@ -1782,12 +1781,12 @@ body.dark-theme .tariff-btn.tariff-hot::before,
 body.dark-theme .yota-plan-btn.tariff-hot::before {
   filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.85));
 }
-/* Базовое скрытие кнопки-корешка в портрете (исправляет артефакт наверху экрана) */
+
 .landscape-expand-tariffs-btn {
   display: none !important;
 }
 
-/* Кнопка переключения режима (Компактный / Широкий) */
+
 /* Кнопка переключения режима (показывается только на широких экранах ПК от 768px в портрете) */
 .layout-toggle-btn {
   display: none !important;
@@ -1805,7 +1804,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
 }
 
 /* ==========================================================================
-   ЛАНДШАФТНЫЙ РЕЖИМ (изолирован строго внутри @media, портрет не затрагивается)
+   ЛАНДШАФТНЫЙ РЕЖИМ 
    ========================================================================== */
 @media screen and (orientation: landscape) and (min-width: 600px) {
   .workspace-slide {
@@ -1821,7 +1820,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     margin: 0 !important;
   }
 
-  /* 1. Боковой док справа и чистое стекло линзы*/
+  /* 1. Боковой док справа*/
     .bottom-nav {
     inset: max(54px, calc(var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px) + 10px)) max(10px, env(safe-area-inset-right, 0px)) max(10px, calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 10px)) auto !important;
     left: unset !important;
@@ -1861,7 +1860,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     height: 19px !important;
   }
 
-  /* Жёстко отключаем проекцию лупы в ландшафте даже при зажатии пальцем */
+  /* отключение проекции лупы в ландшафте */
   .bottom-nav .nav-lens-magnifier,
   .bottom-nav.is-dragging .nav-lens-magnifier {
     display: none !important;
@@ -1891,7 +1890,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     background: radial-gradient(80% 50% at 50% 10%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
   }
 
-  /* 2. Вкладка «МегаФон»: 2 колонки с плавным сворачиванием левой панели */
+  /* Вкладка «МегаФон»: ландшафт */
   #page-tariffs {
     display: flex !important;
     flex-direction: row !important;
@@ -1909,7 +1908,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Левая карточка с плавной анимацией ширины */
+  /* Левая карточка */
     
   #page-tariffs > .card:first-child {
     flex: 0 0 228px !important;
@@ -1942,14 +1941,14 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     font-size: 16px !important;
   }
 
-  /* Правая карточка расчётов занимает всё оставшееся место */
+  /* Правая карточка*/
   #page-tariffs > .card:last-child {
     flex: 1 1 auto !important;
     min-width: 0 !important;
     padding: 15px !important;
   }
 
-  /* Вертикальный список тарифов */
+  /* Список тарифов */
   #page-tariffs #tariffGrid,
   #page-tariffs #deviceTariffGrid {
     grid-template-columns: 1fr !important;
@@ -1961,7 +1960,6 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     border-radius: 16px !important;
   }
 
-    /* Кнопка-корешок для разворачивания списка */
   .landscape-expand-tariffs-btn {
     display: flex !important;
     position: absolute;
@@ -2004,7 +2002,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     pointer-events: auto;
   }
 
-  /* 3. Вкладка «Клонирование»: Слева (Конфигуратор + Доп. параметры), Справа (Расчёт абонементов) */
+  /* Вкладка «Клонирование»: Слева и справа*/
   #page-clone {
     display: grid !important;
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr) !important;
@@ -2019,7 +2017,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     margin-bottom: 0 !important;
     padding: 9px 14px !important;
   }
-  /* Конфигуратор — левый верхний блок со скроллом */
+  /* Конфигуратор слева 2 */
   #page-clone > .card:nth-child(2) {
     grid-column: 1 !important;
     grid-row: 2 !important;
@@ -2030,7 +2028,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     overscroll-behavior: contain !important;
     padding: 14px !important;
   }
-  /* Дополнительные параметры — левый нижний блок */
+  /* Дополнительные параметры — слева внизу*/
   #page-clone > .clone-extra-card {
     grid-column: 1 !important;
     grid-row: 3 !important;
@@ -2050,7 +2048,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     overscroll-behavior: contain !important;
     padding: 14px !important;
   }
-  /* 4. Вкладка «О приложении»: 2 колонки (Слева описание и ссылки, Справа список изменений) */
+  /* Веладка «О приложении»: 2 колонки  */
   #page-about {
     height: 100% !important;
   }
@@ -2097,7 +2095,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     padding: 4px 0 0 !important;
   }
 
-    /* 5. Вкладка «Yota»: во всю ширину экрана (на ПК — сетка карточек в ряд) */
+    /* Вкладка «Yota» (на планше — сетка карточек в ряд) */
   #page-yota {
     max-width: none !important;
     width: 100% !important;
@@ -2174,7 +2172,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     }
   }
 
-  /* 6. Адаптация клиентского баннера под низкую высоту в ландшафте */
+  /* адаптация клиентского баннера под низкую высоту в ландшафте */
   .banner-overlay {
     padding: 10px 16px !important;
   }
@@ -2240,7 +2238,7 @@ body.dark-theme .yota-plan-btn.tariff-hot::before {
     border-radius: 11px !important;
   }
 }
-/* Домашняя линейка: единая широкая карточка и аккуратные опции */
+/* Домашняя линейка: единая широкая карточка*/
 #homeInetTariffGrid .home-combo-card {
   grid-column:1 / -1 !important; display:block !important; width:100%; min-height:0;
   padding:16px !important; border-radius:22px !important; cursor:default !important;
@@ -2339,7 +2337,7 @@ body:not(.dark-theme) #tariffInetPanel.home-only-options > .chk-label#homePromo1
 #page-tariffs:has(#homeTariff500.active) #tariffInetPanel.home-only-options > .chk-label:has(#tariffAcceleration)::after {
   content: "Включено бесплатно (0 ₽/мес) на скорости 500 Мбит/с";
 }
-/* Единая зелёная гамма МегаФона для блока опций «ДляДома» и «ДляДома+» */
+/*  зелёная задивка МегаФона для блока опций «ДляДома» и «ДляДома+» */
 #tariffInetBox:has(#tariffInetPanel.home-only-options) {
   background: rgba(0, 185, 86, 0.07) !important;
   border-color: rgba(0, 185, 86, 0.28) !important;
@@ -2362,7 +2360,7 @@ body.dark-theme #tariffInetPanel.home-only-options > .chk-label {
   border-color: rgba(255, 255, 255, 0.09) !important;
 }
 /* ==========================================================================
-   ВКЛАДКА «РЕКЛАМА» (5-я страница слева)
+   ВКЛАДКА «РЕКЛАМА», теперь уже настройки, но в коде менять впадлу 
    ========================================================================== */
 #page-promo .card {
   border-color: rgba(0, 185, 86, 0.34) !important;
@@ -2549,7 +2547,7 @@ body.dark-theme .promo-variant-spoiler {
 .promo-spoiler-body {
   padding: 2px 14px 14px;
 }
-/* Адаптация карточки «Домашний интернет» в ландшафте */
+/*  Карточки «Домашний интернет» в ландшафте */
 @media screen and (orientation: landscape) and (min-width: 600px) {
   #page-tariffs > .card:first-child {
     flex-basis: 256px !important;
@@ -2592,7 +2590,7 @@ body.dark-theme .promo-variant-spoiler {
   background: rgba(0, 185, 86, 0.14) !important;
 }
 
-/* ================= НОВОГОДНЯЯ ТЕМА  ================= */
+/* ================= НОВОГОДНЯЯ ТЕМА  2к27  ================= */
 body.new-year-theme {
   --ny-ice-border: rgba(56, 189, 248, 0.65);
   --ny-ice-glow: rgba(14, 165, 233, 0.22);
@@ -2609,7 +2607,7 @@ body.dark-theme.new-year-theme {
   --ny-card-tariff: #101c30;
 }
 
-/* 1. Морозный фон и слой снегопада  */
+/*  фон и слой снегопада  */
 body.new-year-theme {
   background: linear-gradient(180deg, #cbe8ff 0%, #e6f4ff 40%, #f2f2f7 100%) !important;
 }
@@ -2629,7 +2627,7 @@ body.dark-theme.new-year-theme {
   contain: strict !important;
 }
 
-/* 2. Замёрзшие карточки */
+/*  карточки */
 body.new-year-theme .card,
 body.new-year-theme .promo-hero-card,
 body.new-year-theme .yota-changelog,
@@ -2642,7 +2640,7 @@ body.new-year-theme .promo-variant-spoiler {
   box-shadow: 0 6px 18px var(--ny-ice-glow) !important;
 }
 
-/* Морозный иней по уголкам */
+/*иней по уголкам */
 body.new-year-theme .card::after {
   content: "" !important;
   position: absolute !important;
@@ -2707,7 +2705,7 @@ body.new-year-theme .yota-plan-grid {
   padding-top: 10px !important;
 }
 
-/* Молния поверх снежной шапки  */
+/* Молния дубль поверх снежной шапки  */
 body.new-year-theme .tariff-btn.tariff-hot::before,
 body.new-year-theme .yota-plan-btn.tariff-hot::before {
   content: "⚡" !important;
@@ -2726,7 +2724,7 @@ body.new-year-theme .yota-plan-btn.tariff-hot::after {
   content: none !important;
 }
 
-/* 4. Объёмные SVG-шапки снега */
+/*  SVG-шапки снега */
 .ny-snow-cap-svg {
   position: absolute;
   top: -7px;
@@ -2747,7 +2745,7 @@ body.new-year-theme .yota-plan-btn.tariff-hot::after {
   z-index: 4;
 }
 
-/* 5. Шапочка Санты на кружках (★, K, M, Y, i) */
+/* Шапочка Санты  */
 body.new-year-theme .strip-badge {
   position: relative !important;
   overflow: visible !important;
@@ -2768,7 +2766,7 @@ body.new-year-theme .strip-badge::after {
   z-index: 12 !important;
 }
 
-/* 6. Заголовок с гирляндой */
+/* гирлянда заголовка */
 body.new-year-theme .page-title-strip {
   position: relative !important;
   overflow: visible !important;
@@ -2816,7 +2814,7 @@ body.new-year-theme .page-title-strip::after {
 body.new-year-theme .promo-pill-badge::before { content: "🎄 "; }
 body.new-year-theme #selectedTariffTitle::after { content: " 🎄"; font-size: 0.9em; }
 
-/* 7. Панель навигации */
+/*Панель навигации */
 body.new-year-theme .bottom-nav { background: rgba(240, 249, 255, 0.92) !important; }
 body.dark-theme.new-year-theme .bottom-nav { background: rgba(12, 22, 38, 0.92) !important; }
 body.new-year-theme .bottom-nav.nav-theme-tariffs,
@@ -2854,7 +2852,7 @@ body.dark-theme.new-year-theme .bottom-nav.nav-theme-about {
   box-shadow: 0 8px 24px rgba(139, 92, 246, 0.30) !important;
 }
 
-/* 8. Лёгкий GPU-снегопад (без text-shadow) */
+/* снегопад*/
 .ny-flake {
   position: absolute;
   top: -24px;
@@ -2920,7 +2918,7 @@ body:not(.dark-theme).new-year-theme #page-about .card {
 body.new-year-theme #page-about .card::after {
   display: none !important;
 }
-/* ================= БЛОК НАСТРОЕК НА ВКЛАДКЕ «О ПРИЛОЖЕНИИ» ================= */
+/* ----------Блок настроек---------*/
 .settings-card-box {
   margin-top: 10px;
   margin-bottom: 10px;
@@ -2967,7 +2965,7 @@ body.new-year-theme .settings-card-box {
   background: var(--ny-frost-inner) !important;
   border-color: var(--ny-ice-border) !important;
 }
-/* ================= legacy тема (v2.5) ================= */
+/* ================= legacy тема ================= */
 body.classic-theme {
   --lg-page: #f1f5f9;
   --lg-surface: #ffffff;
@@ -2996,7 +2994,7 @@ body.dark-theme.classic-theme {
   color: #e5edf7 !important;
 }
 
-/* 1. legacy карточки-подложки  */
+/* карточки-подложки  */
 body.classic-theme .card,
 body.classic-theme .promo-hero-card,
 body.classic-theme .yota-changelog,
@@ -3017,7 +3015,7 @@ body.dark-theme.classic-theme .settings-card-box {
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.28) !important;
 }
 
-/* 2. Капсульные заголовки как в v2.5 */
+/*Капсульные заголовки как в v2.5 */
 body.classic-theme .page-title-strip {
   min-height: 52px !important;
   padding: 8px 16px !important;
@@ -3051,7 +3049,7 @@ body.dark-theme.classic-theme .theme-circle-btn {
   border-color: #526782 !important;
 }
 
-/* 3. legacy поля ввода и блоки модификаторов */
+/*  поля ввода и блоки модификаторов */
 body.classic-theme input[type="number"],
 body.classic-theme input[type="text"],
 body.classic-theme textarea,
@@ -3098,7 +3096,7 @@ body.dark-theme.classic-theme .autopay-toggle-box {
   border-color: #a16207 !important;
 }
 
-/* 4. Карточки тарифов legacy */
+/*Карточки тарифов*/
 body.classic-theme .tariff-btn,
 body.classic-theme .yota-plan-btn,
 body.classic-theme .home-combo-card {
@@ -3160,7 +3158,7 @@ body.classic-theme .banner-trigger-btn.red-btn {
   background: #dc2626 !important;
 }
 
-/* 5. Панель навигации без backdrop-filter и с классическими пилюлями */
+/* анель навигации без backdrop-filter */
 body.classic-theme .bottom-nav {
   background: rgba(255, 255, 255, 0.97) !important;
   border: 1px solid rgba(226, 232, 240, 0.9) !important;
@@ -3210,7 +3208,7 @@ body.dark-theme.classic-theme .bottom-nav #nav-about.active .nav-pill {
   background: #382b54 !important;
 }
 
-/* 6. Клиентский баннер legacy */
+/* 6. Клиентский баннер */
 body.classic-theme .banner-overlay {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -3281,7 +3279,7 @@ body.dark-theme.classic-theme .settings-row .theme-circle-btn .theme-toggle-thum
   background: #101b2c !important;
   color: #c4b5fd !important;
 }
-/* ================= ПЛАВНЫЕ ПОЛЗУНКИ (SWITCH) В НАСТРОЙКАХ ================= */
+/* ==ползунки в настройках== */
 input[type="checkbox"].ios-switch {
   -webkit-appearance: none !important;
   appearance: none !important;
@@ -3302,7 +3300,7 @@ body.dark-theme input[type="checkbox"].ios-switch {
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
-/* Белый круглый бегунок внутри ползунка */
+/* Белый  бегунок */
 input[type="checkbox"].ios-switch::after {
   content: "" !important;
   position: absolute !important;
@@ -3328,7 +3326,7 @@ input[type="checkbox"].ios-switch:checked::after {
   transform: translateX(20px) !important;
 }
 
-/* В Legacy-теме для первого тумблера («Ночная тема») возвращаем стиль солнца/луны из v2.5 */
+/* В Legacy-теме для первого тумблера («Ночная тема») возвращаем стиль солнца/луны из v2.5 (off) 
 body.classic-theme input[type="checkbox"]#settingDarkTheme.ios-switch {
   background: #dbe4ef !important;
   border-color: #cbd5e1 !important;
@@ -3350,6 +3348,9 @@ body.dark-theme.classic-theme input[type="checkbox"]#settingDarkTheme.ios-switch
   background: #101b2c !important;
   color: #c4b5fd !important;
 }
+
+
+*/
 /* подсветка включённых ползунков во всех темах */
 body input[type="checkbox"].ios-switch:checked,
 body.dark-theme input[type="checkbox"].ios-switch:checked,
@@ -3361,20 +3362,19 @@ body.dark-theme.new-year-theme input[type="checkbox"].ios-switch:checked {
   box-shadow: 0 0 10px rgba(0, 217, 100, 0.35) !important;
 }
 
-/* В ночной теме делаем выключенный ползунок чуть темнее, чтобы контраст с зелёным был максимальным */
+/* В ночной теме делаем выключенный ползунок чуть темнее*/
 body.dark-theme input[type="checkbox"].ios-switch:not(:checked) {
   background: rgba(255, 255, 255, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
 }
-/* ================= КЛАССИЧЕСКИЕ ПЕРЕКЛЮЧАТЕЛИ (КАК В v2.5) ДЛЯ LEGACY-ТЕМЫ ================= */
 
-/* 1. Скрываем стеклянные линзы в Legacy-теме */
+/*Скрываем стеклянные линзы в Legacy */
 body.classic-theme .lg-seg-lens,
 body.classic-theme .yota-term-lens {
   display: none !important;
 }
 
-/* 2. Контейнер переключателей: обычная сетка кнопок без капсульной подложки */
+/*контейнер переключателей: обычная сетка кнопок без капсульной подложки */
 body.classic-theme .lg-seg,
 body.classic-theme .yota-term-seg {
   background: transparent !important;
@@ -3385,7 +3385,7 @@ body.classic-theme .yota-term-seg {
   border-radius: 0 !important;
 }
 
-/* 3. Базовый вид кнопок (как .spd-btn из v2.5) */
+/* базовый вид кнопок (.spd-btn) */
 body.classic-theme .lg-seg button.lg-seg-item,
 body.classic-theme #yotaTermSeg button.yota-term-item {
   border-radius: 8px !important;
@@ -3432,7 +3432,7 @@ body.dark-theme.classic-theme #yotaTermSeg button.yota-term-item.active {
   color: #ffffff !important;
 }
 
-/* 4. legacy длядома v2.5 */
+/* legacy длядома v2.5 */
 body.classic-theme #homeInetTariffGrid .home-combo-card {
   background: #ffffff !important;
   border: 1.5px solid #e2e8f0 !important;
@@ -3470,7 +3470,7 @@ body.dark-theme.classic-theme .home-combo-badge {
   border-color: #23745e !important;
   color: #a7f3d0 !important;
 }
-/* ================= АДАПТИВНЫЙ КЛИЕНТСКИЙ БАННЕР (ПЛАНШЕТЫ И БОЛЬШИЕ ЭКРАНЫ) ================= */
+/*  банеры для планшетов*/
 .banner-overlay {
   padding: max(20px, 4vh) clamp(16px, 5vw, 56px) !important;
 }
@@ -3483,7 +3483,7 @@ body.dark-theme.classic-theme .home-combo-badge {
   border-radius: clamp(24px, 3vw, 36px) !important;
 }
 
-/* На больших экранах (планшетах) делаем текст, карточки и цены крупными для показа клиенту */
+/* На больших экранах карточки крупными  */
 @media screen and (min-width: 700px) {
   .banner-close-stealth {
     top: 18px !important;
@@ -3589,13 +3589,13 @@ body.dark-theme.classic-theme .home-combo-badge {
   transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-/* Убираем резерв места под боковую и нижнюю навигацию */
+/* убираем резерв места под боковую и нижнюю навигацию */
 #slide-promo:has(#page-promo.promo-client-mode) {
   padding-right: max(16px, calc(var(--tg-safe-area-inset-right, env(safe-area-inset-right, 0px)) + 16px)) !important;
   padding-bottom: max(14px, calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 14px)) !important;
 }
 
-/* 1. В ландшафте на планшете (≥ 820px) размещаем главный оффер и языки рядом в 2 колонки, чтобы всё влезало в 1 экран без скролла */
+/* В ландшафте на планшете (≥ 820px) размещаем главный оффер и языки рядом в 2 колонки, чтобы всё влезало в 1 экран без скролла */
 @media screen and (orientation: landscape) and (min-width: 820px) {
   #page-promo.promo-client-mode {
     max-width: none !important;
@@ -3634,7 +3634,7 @@ body.dark-theme.classic-theme .home-combo-badge {
     padding: clamp(14px, 2.2vh, 22px) clamp(14px, 1.8vw, 20px) !important;
   }
 
-  /* Если выбран «Резидент» (языки скрыты), прячем колонку языков и растягиваем главную карточку на весь экран */
+  /* Если выбран «Резидент» прячем колонку языков и растягиваем главную карточку на весь экран */
   #page-promo.promo-client-mode > .promo-lang-card[style*="display: none"] {
     display: none !important;
   }
@@ -3701,7 +3701,7 @@ body.dark-theme.classic-theme .home-combo-badge {
   }
 }
 
-/* 2. Портретный режим или экраны < 820px в режиме показа */
+/* ортретный режим или экраны < 820px в режиме показа */
 @media screen and (orientation: portrait), screen and (max-width: 819px) {
   #page-promo.promo-client-mode:has(#promoLangCard[style*="display: none"]) {
     min-height: 100% !important;
@@ -3954,7 +3954,6 @@ function enforceLimit(inp, maxVal, msg) {
 
 /* ==========================================================================
    НАСТРОЙКА СТАРТОВОЙ ВКЛАДКИ ПО УМОЛЧАНИЮ
-   Впишите в кавычках одно из значений:
    'promo'   — Реклама
    'clone'   — Клонирование
    'tariffs' — MegaFon (основная линейка)
@@ -4037,8 +4036,6 @@ if (workspaceViewport && workspaceTrack) {
     let tracking = false, horizontal = false;
     let sx = 0, sy = 0, lx = 0, lt = 0, vx = 0;
     const excluded = 'input,textarea,select,option,summary,[contenteditable="true"],.bottom-nav,.banner-overlay,.yota-term-seg,.lg-seg,.home-tariff-switch';
-    // Карточки и кнопки тарифов не исключаем: короткое касание по-прежнему
-    // вызывает их click, а горизонтальное движение перехватывается как свайп страницы.
     workspaceViewport.addEventListener('touchstart', e => {
         if (e.touches.length !== 1 || (e.target instanceof Element && e.target.closest(excluded))) {
             tracking = false; horizontal = false; return;
@@ -4486,7 +4483,7 @@ let selectedDeviceTariff = null;
 function selectDeviceTariff(btn, name, price, bonusGb) {
     const wasSelected = btn.classList.contains('selected');
     // Акция автоплатежа разрешена только для основной линейки МегаФона.
-    // При любом переходе в линейку устройств сбрасываем и чекбокс, и его модификатор.
+    // При любом переходе в линейку устройств сбрасываем
     document.getElementById('tariffAutopayCheck').checked = false;
     document.getElementById('tariffAutopayBox').style.display = 'none';
     document.querySelectorAll('.tariff-btn').forEach(b => b.classList.remove('selected'));
@@ -4511,7 +4508,6 @@ document.querySelectorAll('#homeTariff100, #homeTariff500').forEach(b => b.class
     document.getElementById('tariffInetBox').style.display = 'none';
     document.getElementById('tariffInetPanel').style.display = 'none';
     document.getElementById('outputTariff').innerHTML = buildDeviceTariffHtml(selectedDeviceTariff);
-    // Заголовок выбранного тарифа позиционируется у верхнего края экрана.
     scrollToSelectedTariffHeading();
 }
 function buildDeviceTariffHtml(t) {
@@ -4640,9 +4636,6 @@ function scrollToSelectedTariffHeading() {
     requestAnimationFrame(() => {
         const heading = document.getElementById('selectedTariffTitle');
         if (!heading) return;
-
-        // Telegram's top controls occupy the content-safe area. Align the heading
-        // directly below those controls rather than against the physical screen top.
         const telegramContentInset = Number(tg && tg.contentSafeAreaInset && tg.contentSafeAreaInset.top) || 0;
         const telegramSafeInset = Number(tg && tg.safeAreaInset && tg.safeAreaInset.top) || 0;
         const topControlsFallback = 64;
@@ -5204,8 +5197,6 @@ function openBanner(mode, months, fee) {
     const msMapFee = isMp5 && opts.msOn ? Math.max(0, regularMsMapFee - 150) : regularMsMapFee;
     // Базовый МАП МП5 фиксированный — 600 ₽; у остальных тарифов действует общая формула.
         const baseMapFee = (mskTariff && mskTariff.isHomeOnly) ? mskTariff.fixedMap : (isMp5 ? 600 : roundMega((fee / 2) + 150));
-    // В клиентском баннере акция с автоплатежом требует стартового пополнения на 1000 ₽.
-    // Это добавляется только к стартовому платежу баннера; расчет сотрудника не меняется.
     const bannerAutopayExtra = !isMoscowInetDiscountOn() && isAutopayDiscountEligible() && document.getElementById('tariffAutopayCheck').checked ? 1000 : 0;
     const startFee = baseMapFee + bannerAutopayExtra + msMapFee + msSimOnce;
   const round10Up = v => Math.ceil(v / 10) * 10;
@@ -5561,7 +5552,6 @@ function closeBanner() {
  window.addEventListener('orientationchange', () => setTimeout(reposition, 60), { passive: true });
 })();
 
-/* Плавное сворачивание/разворачивание списка тарифов в ландшафте */
 (function initLandscapeMasterDetail() {
     const pageTariffs = document.getElementById('page-tariffs');
     if (!pageTariffs) return;
@@ -5569,7 +5559,6 @@ function closeBanner() {
     const rightCard = pageTariffs.children[1];
     if (!leftCard || !rightCard) return;
 
-    // Оборачиваем содержимое левой карточки для плавного затухания при сворачивании
     const innerWrapper = document.createElement('div');
     innerWrapper.className = 'tariffs-inner-content';
     while (leftCard.firstChild) {
@@ -5822,13 +5811,13 @@ function renderPromoScreen() {
     const isResident = activePromoAudience === 'resident';
     const data = PROMO_VARIANTS[activePromoVariant];
 
-    // 1. Скрываем выбор «Персональный / ВИП +» для Резидента (у него только Персональный 400 ₽)
+    //Скрываем выбор «Персональный / ВИП +» для Резидента (у него только Персональный 400 ₽)
     const variantSeg = document.getElementById('promoVariantSeg');
     if (variantSeg) {
         variantSeg.style.display = isResident ? 'none' : 'grid';
     }
 
-    // 2. Зелёная плашка с ценой: для Резидента — «400 ₽ / мес», для Нерезидента — «90 ДНЕЙ ЗА 0 ₽»
+    // зелёная плашка с ценой: для Резидента — «400 ₽ / мес», для Нерезидента — «90 ДНЕЙ ЗА 0 ₽»
     const bigPriceBox = document.getElementById('promoBigPriceBox');
     if (bigPriceBox) {
         bigPriceBox.style.display = 'block';
@@ -5843,7 +5832,7 @@ function renderPromoScreen() {
         }
     }
 
-    // 3. Пакеты интернета и минут (для Резидента всегда 2000 мин и Безлимит)
+    // Пакеты интернета и минут
     const gbIcon = document.getElementById('promoGbIcon');
     const gbTitle = document.getElementById('promoGbTitle');
     const gbSub = document.getElementById('promoGbSub');
@@ -5854,7 +5843,7 @@ function renderPromoScreen() {
     if (gbSub) gbSub.textContent = 'интернет';
     if (minEl) minEl.textContent = isResident ? '2000 минут' : data.minutes;
 
-    // 4. Строка МегаСемьи
+    // Строка МегаСемьи
     const famRow = document.getElementById('promoFamilyRow');
     const famTitle = document.getElementById('promoFamilyTitle');
     const famSub = document.getElementById('promoFamilySub');
@@ -5870,7 +5859,7 @@ function renderPromoScreen() {
         }
     }
 
-    // 5. Скрываем 50 минут в СНГ, переводы и блок «Другие языки» для Резидента
+    // Скрываем 50 минут в СНГ, переводы и блок «Другие языки» для Резидента
     const cisRow = document.getElementById('promoCisRow');
     const transferRow = document.getElementById('promoTransferRow');
     const langCard = document.getElementById('promoLangCard');
@@ -5878,7 +5867,7 @@ function renderPromoScreen() {
     if (transferRow) transferRow.style.display = isResident ? 'none' : 'flex';
     if (langCard) langCard.style.display = isResident ? 'none' : 'block';
 
-    // 6. Обновляем языки для Нерезидента
+    //  Обновляем языки для Нерезидента
     const langGrid = document.getElementById('promoLangGrid');
     if (langGrid && !isResident) {
         langGrid.innerHTML = data.langs.map(l => `
@@ -5972,7 +5961,7 @@ function setPromoVariant(variant, customX = null) {
 })();
 
 
-/* Ручное скрытие/показ панели навигации на вкладке «Реклама» (кнопкой в шапке или свайпом вверх по панели) */
+/* Ручное скрытие/показ панели навигации на вкладке «Акциий» */
 let isPromoClientMode = false;
 const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_CLOSED_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
@@ -6163,7 +6152,7 @@ function buildNewYearDecorations() {
     setNewYearThemeState(isClassicSaved ? false : nyEnabled);
 })();
 
-/* ================= КЛАССИЧЕСКИЙ ДИЗАЙН v2.5 (ОПЦИОНАЛЬНО) ================= */
+/* ================= КЛАССИЧЕСКИЙ ДИЗАЙН================= */
 const CLASSIC_THEME_KEY = 'tariffCalcClassicTheme';
 
 function setClassicThemeState(enabled) {
@@ -6171,7 +6160,6 @@ function setClassicThemeState(enabled) {
 
     const nyChk = document.getElementById('settingNewYearTheme');
     if (enabled) {
-        // В лёгком режиме отключаем тяжёлые новогодние эффекты и блокируем тумблер
         setNewYearThemeState(false);
         if (nyChk) {
             nyChk.disabled = true;
@@ -6197,7 +6185,7 @@ function onToggleClassicTheme(enabled) {
 }
 
 (function initClassicTheme() {
-    let isClassic = false; // По умолчанию выключено (активен новый дизайн)
+    let isClassic = false; 
     try { isClassic = localStorage.getItem(CLASSIC_THEME_KEY) === '1'; } catch (e) {}
 
     const chk = document.getElementById('settingClassicTheme');
