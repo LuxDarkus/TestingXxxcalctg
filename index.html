@@ -3826,8 +3826,7 @@ function updateSafeArea() {
     document.documentElement.style.setProperty('--tg-content-safe-area-inset-top', (tg.contentSafeAreaInset?.top || 0) + 'px');
     document.documentElement.style.setProperty('--tg-safe-area-inset-bottom', bottom + 'px');
     window.scrollTo(0, 0);
-      window.scrollTo(0, 0);
-    if (typeof renderWorkspace === 'function') renderWorkspace(false, 0);
+
 }
 
 function triggerTgHaptic(type = 'light') {
@@ -4028,6 +4027,11 @@ window.addEventListener('resize', () => {
     cachedViewportWidth = workspaceViewport?.offsetWidth || window.innerWidth;
     renderWorkspace(false, 0);
 }, { passive: true });
+if (tg) {
+    tg.onEvent('viewportChanged', () => renderWorkspace(false, 0));
+    tg.onEvent('fullscreenChanged', () => renderWorkspace(false, 0));
+    setTimeout(() => renderWorkspace(false, 0), 200);
+}
 
 if (workspaceViewport && workspaceTrack) {
     let tracking = false, horizontal = false;
