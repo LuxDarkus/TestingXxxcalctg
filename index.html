@@ -6196,4 +6196,16 @@ function onToggleClassicTheme(enabled) {
     const chk = document.getElementById('settingClassicTheme');
     if (chk) chk.checked = isClassic;
     if (isClassic) setClassicThemeState(true);
-})();</script></html>
+})();
+/* ================= ВЫБОР СТАРТОВОГО ЭКРАНА ПОЛЬЗОВАТЕЛЕМ ================= */
+function onChangeStartTab(tab) {
+    if (!ALLOWED_START_TABS.includes(tab)) return;
+    try { localStorage.setItem(START_TAB_STORAGE_KEY, tab); } catch (e) {}
+    if (typeof triggerTgHaptic === 'function') triggerTgHaptic('selection');
+}
+
+(function initStartTabSetting() {
+    const sel = document.getElementById('settingStartTab');
+    if (sel) sel.value = getSavedStartTab();
+})();
+</script></html>
