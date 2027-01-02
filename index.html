@@ -501,7 +501,7 @@
 </div>
 <input type="checkbox" class="ios-switch" id="settingSyncTgTheme" checked onchange="onToggleSyncTgTheme(this.checked)">
 </label>
-        <label class="settings-row" for="settingNewYearTheme">
+        <label class="settings-row" for="settingNewYearTheme" style="display:none;">
 <div>
 <div class="settings-row-title">Новогодняя тема 🎄</div>
 <div class="settings-row-sub">Снежные шапки, гирлянды и фоновый снегопад</div>
@@ -515,7 +515,7 @@
 </div>
 <input type="checkbox" class="ios-switch" id="settingClassicTheme" onchange="onToggleClassicTheme(this.checked)">
 </label>
-                 <label class="settings-row" for="settingM3Expressive">
+        <label class="settings-row" for="settingM3Expressive">
 <div>
 <div class="settings-row-title">Material 3 Expressive 🎨</div>
 <div class="settings-row-sub">Динамические тональные поверхности, крупные формы и выбор акцента</div>
@@ -566,8 +566,8 @@
       <details class="yota-changelog">
        <summary>Список изменений</summary>
        <div class="yota-changelog-content">
-         <dvi class="yota-changelog-version">Версия 3.6.0</dvi>
-         <p>• Добавлена динамическая тема Material Expressive</p>
+        <dvi class="yota-changelog-version">Версия 3.6.0</dvi>
+        <p>• Добавлена динамическая тема Material Expressive</p>
         <dvi class="yota-changelog-version">Версия 3.5.1</dvi>
         <p>• Исправлена ошибка обработчика touchend на ios, вынуждающая кликать дважды для выбора</p>
         <p>• На вкладке Клонирования расчет абонементов перенесен в правый блок (режим планшета)</p>
@@ -4370,8 +4370,7 @@ body.dark-theme.m3-expressive .promo-variant-spoiler {
   background-image: none !important;
   border: none !important;
   box-shadow: none !important;
-}
-</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     const darkChk = document.getElementById('settingDarkTheme');
@@ -6948,4 +6947,5 @@ function onToggleM3Expressive(enabled) {
     if (chk) chk.checked = isM3;
     if (isM3) setM3ExpressiveState(true);
 })();
+document.getElementById('settingSyncTgTheme')?.closest('label')?.style.setProperty('display', 'flex', 'important');
 </script></html>
