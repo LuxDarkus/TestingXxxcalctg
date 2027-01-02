@@ -4351,6 +4351,24 @@ body.m3-expressive .banner-trigger-btn[style] {
   color: var(--m3-on-primary) !important;
   box-shadow: none !important;
 }
+/* Убираем цветные рамки и свечения у подложек .card на всех вкладках в M3 */
+body.m3-expressive #page-promo .card,
+body.dark-theme.m3-expressive #page-promo .card,
+body.m3-expressive #page-clone .card,
+body.dark-theme.m3-expressive #page-clone .card,
+body.m3-expressive #page-tariffs .card,
+body.dark-theme.m3-expressive #page-tariffs .card,
+body.m3-expressive #page-yota .card,
+body.dark-theme.m3-expressive #page-yota .card,
+body.m3-expressive #page-about .card,
+body.dark-theme.m3-expressive #page-about .card,
+body.m3-expressive .promo-variant-spoiler,
+body.dark-theme.m3-expressive .promo-variant-spoiler {
+  background: var(--m3-surface-low) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
 </style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
