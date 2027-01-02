@@ -494,7 +494,7 @@
 </div>
 <input type="checkbox" class="ios-switch" id="settingDarkTheme" onchange="toggleTheme()">
 </label>
-        <label class="settings-row" for="settingSyncTgTheme">
+        <label class="settings-row" for="settingSyncTgTheme" style="display:none;">
 <div>
 <div class="settings-row-title">Тема как в Telegram</div>
 <div class="settings-row-sub">Автоматически подстраивать светлую/ночную тему под мессенджер</div>
@@ -6776,19 +6776,30 @@ function buildNewYearDecorations() {
     document.body.prepend(snowContainer);
 }
 
+const ENABLE_NEW_YEAR_SEASON = false; // Поставить true, чтобы вернуть новогоднюю тему
+
 (function initNewYearTheme() {
-    let nyEnabled = true; // По умолчанию включено
+    const nyChk = document.getElementById('settingNewYearTheme');
+    const nyRow = nyChk ? nyChk.closest('label') : null;
+
+    if (!ENABLE_NEW_YEAR_SEASON) {
+        if (nyRow) nyRow.style.display = 'none';
+        if (nyChk) nyChk.checked = false;
+        try { localStorage.removeItem(NY_THEME_STORAGE_KEY); } catch (e) {}
+        setNewYearThemeState(false);
+        return;
+    }
+
+    if (nyRow) nyRow.style.display = '';
+    let nyEnabled = true;
     try {
         const saved = localStorage.getItem(NY_THEME_STORAGE_KEY);
         if (saved !== null) nyEnabled = saved === '1';
     } catch (e) {}
 
-    const nyChk = document.getElementById('settingNewYearTheme');
     if (nyChk) nyChk.checked = nyEnabled;
-
     let isClassicSaved = false;
     try { isClassicSaved = localStorage.getItem('tariffCalcClassicTheme') === '1'; } catch (e) {}
-
     setNewYearThemeState(isClassicSaved ? false : nyEnabled);
 })();
 
