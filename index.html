@@ -515,6 +515,27 @@
 </div>
 <input type="checkbox" class="ios-switch" id="settingClassicTheme" onchange="onToggleClassicTheme(this.checked)">
 </label>
+                 <label class="settings-row" for="settingM3Expressive">
+<div>
+<div class="settings-row-title">Material 3 Expressive 🎨</div>
+<div class="settings-row-sub">Динамические тональные поверхности, крупные формы и выбор акцента</div>
+</div>
+<input type="checkbox" class="ios-switch" id="settingM3Expressive" onchange="onToggleM3Expressive(this.checked)">
+</label>
+        <div class="settings-row settings-row-col" id="m3AccentRow" style="display:none;">
+         <div>
+          <div class="settings-row-title">Акцентный цвет</div>
+          <div class="settings-row-sub">Перекрашивает всю тональную систему интерфейса</div>
+         </div>
+         <div class="m3-accent-palette" id="m3AccentPalette" role="radiogroup" aria-label="Выбор акцентного цвета">
+          <button type="button" class="m3-swatch active" data-accent="emerald" style="--sw:#00a84f;" aria-label="Изумруд"></button>
+          <button type="button" class="m3-swatch" data-accent="sky" style="--sw:#0088cc;" aria-label="Небо"></button>
+          <button type="button" class="m3-swatch" data-accent="violet" style="--sw:#7c3aed;" aria-label="Лаванда"></button>
+          <button type="button" class="m3-swatch" data-accent="rose" style="--sw:#e11d48;" aria-label="Коралл"></button>
+          <button type="button" class="m3-swatch" data-accent="amber" style="--sw:#d97706;" aria-label="Янтарь"></button>
+          <button type="button" class="m3-swatch" data-accent="teal" style="--sw:#0d9488;" aria-label="Мята"></button>
+         </div>
+        </div>
         <div class="settings-row settings-row-col">
          <div>
           <div class="settings-row-title">Стартовый экран</div>
@@ -3731,7 +3752,564 @@ body.dark-theme.classic-theme .home-combo-badge {
   font-weight: 600 !important;
   border-radius: 12px !important;
   cursor: pointer;
-}</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
+}
+
+/* ================= MATERIAL 3 EXPRESSIVE THEME (CLEAN) ================= */
+.m3-accent-palette {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+.m3-swatch {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--sw) !important;
+  border: 2px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+  cursor: pointer;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition:
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-radius 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.24s ease !important;
+}
+.m3-swatch:active {
+  transform: scale(0.86) !important;
+}
+.m3-swatch::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: scale(0.3) rotate(-25deg);
+  transition:
+    opacity 0.2s ease,
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.m3-swatch.active {
+  transform: scale(1.08) !important;
+  border-radius: 12px !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 2.5px var(--sw), 0 6px 14px rgba(0, 0, 0, 0.28) !important;
+}
+.m3-swatch.active::after {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Палитры (По умолчанию — Изумруд) */
+body.m3-expressive {
+  --m3-primary: #006c32;
+  --m3-on-primary: #ffffff;
+  --m3-primary-container: #98f6b4;
+  --m3-on-primary-container: #00210b;
+  --m3-secondary-container: #d5e8d6;
+  --m3-on-secondary-container: #101f14;
+  --m3-bg: #f5fbf4;
+  --m3-surface-low: #eff5ee;
+  --m3-surface: #e9efe8;
+  --m3-surface-high: #e3eae2;
+  --m3-surface-highest: #dde4dd;
+  --m3-text: #171d18;
+  --m3-muted: #404941;
+  --m3-outline: rgba(112, 121, 113, 0.32);
+
+  --lg-page: var(--m3-bg);
+  --lg-surface: var(--m3-surface-low);
+  --lg-surface-2: var(--m3-surface-high);
+  --lg-text: var(--m3-text);
+  --lg-muted: var(--m3-muted);
+  --lg-line: var(--m3-outline);
+  --lg-green: var(--m3-primary);
+
+  background: var(--m3-bg) !important;
+  color: var(--m3-text) !important;
+  letter-spacing: 0 !important;
+}
+body.dark-theme.m3-expressive {
+  --m3-primary: #7cd999;
+  --m3-on-primary: #003917;
+  --m3-primary-container: #005224;
+  --m3-on-primary-container: #98f6b4;
+  --m3-secondary-container: #374b3d;
+  --m3-on-secondary-container: #d5e8d6;
+  --m3-bg: #0f1510;
+  --m3-surface-low: #171d18;
+  --m3-surface: #1b211c;
+  --m3-surface-high: #262b26;
+  --m3-surface-highest: #303631;
+  --m3-text: #dfe4dd;
+  --m3-muted: #c0c9bf;
+  --m3-outline: rgba(138, 147, 138, 0.35);
+}
+
+body.m3-expressive[data-m3-accent="sky"] {
+  --m3-primary: #006495; --m3-primary-container: #cbe6ff; --m3-on-primary-container: #001e30;
+  --m3-secondary-container: #d3e5f5; --m3-on-secondary-container: #0c1d29;
+  --m3-bg: #f6fafe; --m3-surface-low: #f0f4f8; --m3-surface: #eaeef2; --m3-surface-high: #e4e8ed; --m3-surface-highest: #dfe3e7;
+}
+body.dark-theme.m3-expressive[data-m3-accent="sky"] {
+  --m3-primary: #8ecdff; --m3-on-primary: #003450; --m3-primary-container: #004b71; --m3-on-primary-container: #cbe6ff;
+  --m3-secondary-container: #364957; --m3-on-secondary-container: #d3e5f5;
+  --m3-bg: #0f1417; --m3-surface-low: #171c20; --m3-surface: #1b2024; --m3-surface-high: #262b2e; --m3-surface-highest: #303539;
+}
+
+body.m3-expressive[data-m3-accent="violet"] {
+  --m3-primary: #6750a4; --m3-primary-container: #eaddff; --m3-on-primary-container: #21005d;
+  --m3-secondary-container: #e8def8; --m3-on-secondary-container: #1d192b;
+  --m3-bg: #fef7ff; --m3-surface-low: #f7f2fa; --m3-surface: #f3edf7; --m3-surface-high: #ece6f0; --m3-surface-highest: #e6e0e9;
+}
+body.dark-theme.m3-expressive[data-m3-accent="violet"] {
+  --m3-primary: #d0bcff; --m3-on-primary: #381e72; --m3-primary-container: #4f378b; --m3-on-primary-container: #eaddff;
+  --m3-secondary-container: #4a4458; --m3-on-secondary-container: #e8def8;
+  --m3-bg: #141218; --m3-surface-low: #1d1b20; --m3-surface: #211f26; --m3-surface-high: #2b2930; --m3-surface-highest: #36343b;
+}
+
+body.m3-expressive[data-m3-accent="rose"] {
+  --m3-primary: #b91c47; --m3-primary-container: #ffd9df; --m3-on-primary-container: #3f0013;
+  --m3-secondary-container: #f8dce0; --m3-on-secondary-container: #2b1519;
+  --m3-bg: #fff8f8; --m3-surface-low: #fdf1f2; --m3-surface: #f7ebec; --m3-surface-high: #f1e5e6; --m3-surface-highest: #ebdfe0;
+}
+body.dark-theme.m3-expressive[data-m3-accent="rose"] {
+  --m3-primary: #ffb1c0; --m3-on-primary: #660023; --m3-primary-container: #900034; --m3-on-primary-container: #ffd9df;
+  --m3-secondary-container: #5b3f44; --m3-on-secondary-container: #f8dce0;
+  --m3-bg: #1a1113; --m3-surface-low: #22191b; --m3-surface: #271d1f; --m3-surface-high: #322729; --m3-surface-highest: #3d3234;
+}
+
+body.m3-expressive[data-m3-accent="amber"] {
+  --m3-primary: #8b5000; --m3-primary-container: #ffdcbe; --m3-on-primary-container: #2c1600;
+  --m3-secondary-container: #f8dec8; --m3-on-secondary-container: #281808;
+  --m3-bg: #fff8f4; --m3-surface-low: #fdf2ea; --m3-surface: #f7ece4; --m3-surface-high: #f1e6de; --m3-surface-highest: #ebe0d8;
+}
+body.dark-theme.m3-expressive[data-m3-accent="amber"] {
+  --m3-primary: #ffb870; --m3-on-primary: #4a2800; --m3-primary-container: #693c00; --m3-on-primary-container: #ffdcbe;
+  --m3-secondary-container: #59422d; --m3-on-secondary-container: #f8dec8;
+  --m3-bg: #19120c; --m3-surface-low: #211a14; --m3-surface: #261e18; --m3-surface-high: #312822; --m3-surface-highest: #3c332c;
+}
+
+body.m3-expressive[data-m3-accent="teal"] {
+  --m3-primary: #006a64; --m3-primary-container: #9ef2eb; --m3-on-primary-container: #00201e;
+  --m3-secondary-container: #cce8e4; --m3-on-secondary-container: #051f1d;
+  --m3-bg: #f4fbf9; --m3-surface-low: #eef5f3; --m3-surface: #e8efed; --m3-surface-high: #e2e9e8; --m3-surface-highest: #dde4e2;
+}
+body.dark-theme.m3-expressive[data-m3-accent="teal"] {
+  --m3-primary: #82d5ce; --m3-on-primary: #003734; --m3-primary-container: #00504b; --m3-on-primary-container: #9ef2eb;
+  --m3-secondary-container: #324b49; --m3-on-secondary-container: #cce8e4;
+  --m3-bg: #0e1514; --m3-surface-low: #161d1c; --m3-surface: #1b2120; --m3-surface-high: #252b2a; --m3-surface-highest: #303635;
+}
+
+/* Поверхности и контейнеры */
+body.m3-expressive .card,
+body.dark-theme.m3-expressive .card,
+body.m3-expressive .promo-hero-card,
+body.m3-expressive .yota-changelog,
+body.m3-expressive .promo-variant-spoiler,
+body.m3-expressive .settings-card-box,
+body.m3-expressive .result.active,
+body.dark-theme.m3-expressive .result.active,
+body.m3-expressive #tariffResult.active,
+body.dark-theme.m3-expressive #tariffResult.active {
+  background: var(--m3-surface-low) !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 28px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.m3-expressive .result.active,
+body.dark-theme.m3-expressive .result.active {
+  border: 1.5px solid var(--m3-primary) !important;
+}
+
+/* Заголовки вкладок */
+body.m3-expressive .page-title-strip,
+body.dark-theme.m3-expressive .page-title-strip {
+  min-height: 54px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: var(--m3-secondary-container) !important;
+  color: var(--m3-on-secondary-container) !important;
+  box-shadow: none !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+body.m3-expressive .strip-badge {
+  width: 36px !important;
+  height: 36px !important;
+  flex: 0 0 36px !important;
+  background: var(--m3-primary) !important;
+  color: var(--m3-on-primary) !important;
+  box-shadow: none !important;
+}
+body.m3-expressive .theme-circle-btn,
+body.m3-expressive .layout-toggle-btn {
+  background: var(--m3-surface-high) !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--m3-text) !important;
+}
+
+/* Карточки тарифов, Yota и Домашнего интернета */
+body.m3-expressive #page-tariffs .tariff-btn,
+body.dark-theme.m3-expressive #page-tariffs .tariff-btn,
+body.m3-expressive #page-yota .yota-plan-btn,
+body.dark-theme.m3-expressive #page-yota .yota-plan-btn,
+body.m3-expressive #homeInetTariffGrid .home-combo-card,
+body.dark-theme.m3-expressive #homeInetTariffGrid .home-combo-card {
+  background: var(--m3-surface-high) !important;
+  background-image: none !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+}
+body.m3-expressive #page-tariffs .tariff-btn.has-megasemya,
+body.dark-theme.m3-expressive #page-tariffs .tariff-btn.has-megasemya {
+  border-color: var(--m3-outline) !important;
+}
+body.m3-expressive .t-price,
+body.m3-expressive .yota-plan-price,
+body.m3-expressive .monthly-price,
+body.m3-expressive .clone-price,
+body.m3-expressive .price {
+  color: var(--m3-primary) !important;
+}
+
+/* Выделенные карточки и активные состояния */
+body.m3-expressive #page-tariffs .tariff-grid .tariff-btn.selected,
+body.dark-theme.m3-expressive #page-tariffs .tariff-grid .tariff-btn.selected,
+body.m3-expressive #page-yota .yota-plan-grid .yota-plan-btn.selected,
+body.dark-theme.m3-expressive #page-yota .yota-plan-grid .yota-plan-btn.selected,
+body.m3-expressive #homeInetTariffGrid .home-inet-lens,
+body.dark-theme.m3-expressive #homeInetTariffGrid .home-inet-lens {
+  background: var(--m3-primary-container) !important;
+  background-image: none !important;
+  border: 2px solid var(--m3-primary) !important;
+  box-shadow: none !important;
+}
+body.m3-expressive .tariff-btn.selected .t-name,
+body.m3-expressive .tariff-btn.selected .t-price,
+body.m3-expressive .tariff-btn.selected .t-specs,
+body.m3-expressive .yota-plan-btn.selected .yota-plan-name,
+body.m3-expressive .yota-plan-btn.selected .yota-plan-price,
+body.m3-expressive .yota-plan-btn.selected .yota-plan-specs,
+body.m3-expressive #homeInetTariffGrid .home-combo-card.selected .home-combo-title,
+body.m3-expressive #homeInetTariffGrid .home-combo-card.selected .home-combo-sub,
+body.dark-theme.m3-expressive #homeInetTariffGrid .home-combo-card.selected .home-combo-title,
+body.dark-theme.m3-expressive #homeInetTariffGrid .home-combo-card.selected .home-combo-sub {
+  color: var(--m3-on-primary-container) !important;
+}
+
+/* Блок «Домашний интернет» (покой и active) */
+body.m3-expressive #page-tariffs .home-inet-card,
+body.dark-theme.m3-expressive #page-tariffs .home-inet-card,
+body.m3-expressive #page-tariffs .home-inet-card.active,
+body.dark-theme.m3-expressive #page-tariffs .home-inet-card.active {
+  background: var(--m3-surface-high) !important;
+  background-image: none !important;
+  border: 1.5px solid var(--m3-outline) !important;
+  border-radius: 26px !important;
+  box-shadow: none !important;
+}
+body.m3-expressive #page-tariffs .home-inet-card.active,
+body.dark-theme.m3-expressive #page-tariffs .home-inet-card.active {
+  border: 2px solid var(--m3-primary) !important;
+}
+body.m3-expressive #page-tariffs .home-inet-icon,
+body.dark-theme.m3-expressive #page-tariffs .home-inet-icon {
+  background: var(--m3-primary-container) !important;
+  color: var(--m3-on-primary-container) !important;
+  border: none !important;
+}
+body.m3-expressive #page-tariffs .home-inet-card.active .home-inet-icon,
+body.dark-theme.m3-expressive #page-tariffs .home-inet-card.active .home-inet-icon {
+  background: var(--m3-primary) !important;
+  color: var(--m3-on-primary) !important;
+}
+body.m3-expressive #page-tariffs .home-inet-badge,
+body.dark-theme.m3-expressive #page-tariffs .home-inet-badge,
+body.m3-expressive .ms-tag {
+  background: var(--m3-secondary-container) !important;
+  color: var(--m3-on-secondary-container) !important;
+  border: none !important;
+}
+body.m3-expressive .home-inet-segmented,
+body.dark-theme.m3-expressive .home-inet-segmented {
+  background: var(--m3-surface-highest) !important;
+  border: none !important;
+}
+
+/* Инпуты, модификаторы, кнопки и свитчеры */
+body.m3-expressive input[type="number"],
+body.m3-expressive input[type="text"],
+body.m3-expressive select,
+body.dark-theme.m3-expressive input[type="number"],
+body.dark-theme.m3-expressive input[type="text"],
+body.dark-theme.m3-expressive select {
+  background: var(--m3-surface-highest) !important;
+  border: 1.5px solid var(--m3-outline) !important;
+  border-radius: 16px !important;
+}
+body.m3-expressive input:focus,
+body.m3-expressive select:focus {
+  border-color: var(--m3-primary) !important;
+  box-shadow: 0 0 0 2px var(--m3-primary-container) !important;
+}
+body.m3-expressive .pkg-box,
+body.m3-expressive .result,
+body.m3-expressive .promo-feat-box,
+body.m3-expressive .promo-extra-row,
+body.m3-expressive .promo-lang-box,
+body.m3-expressive .b-price-box,
+body.m3-expressive .b-spec-item,
+body.m3-expressive .ms-toggle-box,
+body.m3-expressive .inet-toggle-box,
+body.m3-expressive .autopay-toggle-box,
+body.m3-expressive .yota-opt-box,
+body.dark-theme.m3-expressive .ms-toggle-box,
+body.dark-theme.m3-expressive .inet-toggle-box,
+body.dark-theme.m3-expressive .autopay-toggle-box,
+body.dark-theme.m3-expressive .yota-opt-box {
+  background: var(--m3-surface-high) !important;
+  border: 1px solid var(--m3-outline) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+}
+body.m3-expressive .ms-toggle-title,
+body.m3-expressive .inet-toggle-title,
+body.m3-expressive .autopay-toggle-title,
+body.m3-expressive .yota-opt-title {
+  color: var(--m3-primary) !important;
+}
+body.m3-expressive .ms-toggle-sub,
+body.m3-expressive .inet-toggle-sub,
+body.m3-expressive .autopay-toggle-sub,
+body.m3-expressive .yota-opt-sub {
+  color: var(--m3-muted) !important;
+}
+
+body.m3-expressive .banner-trigger-btn,
+body.m3-expressive .clone-accordion,
+body.m3-expressive .promo-big-price {
+  background: var(--m3-primary) !important;
+  color: var(--m3-on-primary) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+body.m3-expressive .promo-big-price { border-radius: 24px !important; }
+body.m3-expressive .banner-trigger-btn.red-btn {
+  background: var(--m3-secondary-container) !important;
+  color: var(--m3-on-secondary-container) !important;
+}
+body.m3-expressive .save-badge,
+body.m3-expressive .b-save-box,
+body.m3-expressive .no-ab-ap,
+body.m3-expressive .sms-fixed-note,
+body.m3-expressive .promo-pill-badge {
+  background: var(--m3-primary-container) !important;
+  color: var(--m3-on-primary-container) !important;
+  border: none !important;
+  border-radius: 14px !important;
+}
+body.m3-expressive .no-ab-box,
+body.dark-theme.m3-expressive .no-ab-box {
+  background: var(--m3-surface) !important;
+  border: 1.5px solid var(--m3-outline) !important;
+  border-radius: 22px !important;
+}
+
+body.m3-expressive input[type="checkbox"]:checked,
+body.dark-theme.m3-expressive input[type="checkbox"]:checked,
+body.m3-expressive input[type="checkbox"].ios-switch:checked,
+body.dark-theme.m3-expressive input[type="checkbox"].ios-switch:checked {
+  background: var(--m3-primary) !important;
+  border-color: var(--m3-primary) !important;
+  box-shadow: none !important;
+}
+body.m3-expressive input[type="checkbox"].ios-switch:checked::after {
+  background: var(--m3-on-primary) !important;
+}
+
+body.m3-expressive .lg-seg,
+body.m3-expressive .yota-term-seg {
+  background: var(--m3-surface-highest) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+body.m3-expressive .lg-seg-lens,
+body.m3-expressive .yota-term-lens {
+  background: var(--m3-secondary-container) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+body.m3-expressive .lg-seg button.lg-seg-item.active,
+body.m3-expressive #yotaTermSeg button.yota-term-item.active {
+  color: var(--m3-on-secondary-container) !important;
+}
+
+/* Нижняя навигация и клиентский баннер */
+body.m3-expressive .bottom-nav,
+body.dark-theme.m3-expressive .bottom-nav {
+  background: var(--m3-surface-high) !important;
+  border: 1px solid var(--m3-outline) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.m3-expressive .bottom-nav .nav-item {
+  position: relative !important;
+  z-index: 3 !important;
+}
+body.m3-expressive .bottom-nav .nav-glass-lens,
+body.dark-theme.m3-expressive .bottom-nav .nav-glass-lens,
+body.m3-expressive .bottom-nav.is-dragging .nav-glass-lens,
+body.dark-theme.m3-expressive .bottom-nav.is-dragging .nav-glass-lens {
+  z-index: 1 !important;
+  background: var(--m3-secondary-container) !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.m3-expressive .bottom-nav.is-dragging .nav-lens-magnifier {
+  display: none !important;
+}
+body.m3-expressive .bottom-nav .nav-item.active,
+body.dark-theme.m3-expressive .bottom-nav .nav-item.active,
+body.m3-expressive .bottom-nav .nav-item.active svg,
+body.dark-theme.m3-expressive .bottom-nav .nav-item.active svg,
+body.m3-expressive .bottom-nav .nav-item.active span,
+body.dark-theme.m3-expressive .bottom-nav .nav-item.active span {
+  color: var(--m3-on-secondary-container) !important;
+  fill: currentColor !important;
+  text-shadow: none !important;
+}
+body.m3-expressive .banner-card,
+body.dark-theme.m3-expressive .banner-card {
+  background: var(--m3-surface-low) !important;
+  border: none !important;
+  border-radius: 32px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Блок «Домашний интернет» (.home-combo-card) и переключатель ДляДома/ДляДома+ */
+body.m3-expressive #homeInetTariffGrid .home-combo-card,
+body.dark-theme.m3-expressive #homeInetTariffGrid .home-combo-card,
+body.m3-expressive #homeInetTariffGrid .home-combo-card.selected,
+body.dark-theme.m3-expressive #homeInetTariffGrid .home-combo-card.selected {
+  background: var(--m3-surface-high) !important;
+  background-image: none !important;
+  border: 1.5px solid var(--m3-outline) !important;
+  box-shadow: none !important;
+}
+body.m3-expressive #homeInetTariffGrid .home-combo-card.selected,
+body.dark-theme.m3-expressive #homeInetTariffGrid .home-combo-card.selected {
+  border: 2px solid var(--m3-primary) !important;
+}
+body.m3-expressive .home-combo-icon,
+body.dark-theme.m3-expressive .home-combo-icon {
+  background: var(--m3-primary-container) !important;
+  color: var(--m3-on-primary-container) !important;
+  border: none !important;
+}
+body.m3-expressive .home-combo-badge,
+body.dark-theme.m3-expressive .home-combo-badge {
+  background: var(--m3-secondary-container) !important;
+  color: var(--m3-on-secondary-container) !important;
+  border: none !important;
+}
+body.m3-expressive #homeTariffLens,
+body.dark-theme.m3-expressive #homeTariffLens {
+  background: var(--m3-primary-container) !important;
+  border: 1.5px solid var(--m3-primary) !important;
+  box-shadow: none !important;
+}
+body.m3-expressive .home-tariff-switch .lg-seg-item.active,
+body.dark-theme.m3-expressive .home-tariff-switch .lg-seg-item.active {
+  color: var(--m3-on-primary-container) !important;
+}
+
+/*  Контейнер опций «ДляДома» / «ДляДома+» (#tariffInetBox) */
+body.m3-expressive #tariffInetBox:has(#tariffInetPanel.home-only-options),
+body.dark-theme.m3-expressive #tariffInetBox:has(#tariffInetPanel.home-only-options) {
+  background: var(--m3-surface-high) !important;
+  background-image: none !important;
+  border: 1px solid var(--m3-outline) !important;
+}
+body.m3-expressive #tariffInetPanel.home-only-options > .chk-label,
+body.dark-theme.m3-expressive #tariffInetPanel.home-only-options > .chk-label {
+  background: var(--m3-surface-highest) !important;
+  border-color: var(--m3-outline) !important;
+}
+body.m3-expressive #tariffInetPanel.home-only-options > .chk-label:has(input:checked),
+body.dark-theme.m3-expressive #tariffInetPanel.home-only-options > .chk-label:has(input:checked) {
+  background: var(--m3-primary-container) !important;
+  border-color: var(--m3-primary) !important;
+  color: var(--m3-on-primary-container) !important;
+  box-shadow: none !important;
+}
+body.m3-expressive #tariffInetPanel.home-only-options > .chk-label:has(input:checked)::after,
+body.dark-theme.m3-expressive #tariffInetPanel.home-only-options > .chk-label:has(input:checked)::after {
+  color: var(--m3-on-primary-container) !important;
+}
+
+/* 3. Перебиваем ID-селекторы нижней навигации (#nav-promo, #nav-clone, #nav-tariffs...) */
+body.m3-expressive .bottom-nav #nav-promo.active,
+body.dark-theme.m3-expressive .bottom-nav #nav-promo.active,
+body.m3-expressive .bottom-nav #nav-clone.active,
+body.dark-theme.m3-expressive .bottom-nav #nav-clone.active,
+body.m3-expressive .bottom-nav #nav-tariffs.active,
+body.dark-theme.m3-expressive .bottom-nav #nav-tariffs.active,
+body.m3-expressive .bottom-nav #nav-yota.active,
+body.dark-theme.m3-expressive .bottom-nav #nav-yota.active,
+body.m3-expressive .bottom-nav #nav-about.active,
+body.dark-theme.m3-expressive .bottom-nav #nav-about.active {
+  color: var(--m3-on-secondary-container) !important;
+  text-shadow: none !important;
+}
+
+
+/* Опускаем линзу ПОД текст кнопок (кнопки z-index: 3, линза z-index: 1) */
+body.m3-expressive .lg-seg button.lg-seg-item,
+body.dark-theme.m3-expressive .lg-seg button.lg-seg-item,
+body.m3-expressive #yotaTermSeg button.yota-term-item,
+body.dark-theme.m3-expressive #yotaTermSeg button.yota-term-item {
+  z-index: 3 !important;
+}
+body.m3-expressive .lg-seg .lg-seg-lens,
+body.dark-theme.m3-expressive .lg-seg .lg-seg-lens,
+body.m3-expressive .lg-seg.lg-seg-green .lg-seg-lens,
+body.dark-theme.m3-expressive .lg-seg.lg-seg-green .lg-seg-lens,
+body.m3-expressive .yota-term-seg .yota-term-lens,
+body.dark-theme.m3-expressive .yota-term-seg .yota-term-lens {
+  z-index: 1 !important;
+  background: var(--m3-secondary-container) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* перекрашиваем активный текст во всех сегментах (включая зелёные и Yota) */
+body.m3-expressive .lg-seg button.lg-seg-item.active,
+body.dark-theme.m3-expressive .lg-seg button.lg-seg-item.active,
+body.m3-expressive .lg-seg.lg-seg-green button.lg-seg-item.active,
+body.dark-theme.m3-expressive .lg-seg.lg-seg-green button.lg-seg-item.active,
+body.m3-expressive #yotaTermSeg button.yota-term-item.active,
+body.dark-theme.m3-expressive #yotaTermSeg button.yota-term-item.active {
+  color: var(--m3-on-secondary-container) !important;
+}
+</style><script>const THEME_STORAGE_KEY = 'tariffCalculatorTheme';
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
     const darkChk = document.getElementById('settingDarkTheme');
@@ -6202,4 +6780,99 @@ function onChangeStartTab(tab) {
 (function initStartTabSetting() {
     const sel = document.getElementById('settingStartTab');
     if (sel) sel.value = getSavedStartTab();
-})();</script></html>
+})();
+/* ================= MATERIAL 3 EXPRESSIVE CONTROLLER ================= */
+const M3_THEME_KEY = 'tariffCalcM3Expressive';
+const M3_ACCENT_KEY = 'tariffCalcM3Accent';
+
+function getM3BgColor() {
+    return getComputedStyle(document.body).getPropertyValue('--m3-bg').trim() ||
+        (document.body.classList.contains('dark-theme') ? '#0f1510' : '#f5fbf4');
+}
+
+function setM3Accent(accent) {
+    const allowed = ['emerald', 'sky', 'violet', 'rose', 'amber', 'teal'];
+    const valid = allowed.includes(accent) ? accent : 'emerald';
+    document.body.setAttribute('data-m3-accent', valid);
+    try { localStorage.setItem(M3_ACCENT_KEY, valid); } catch (e) {}
+
+    document.querySelectorAll('#m3AccentPalette .m3-swatch').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.accent === valid);
+    });
+
+    if (document.body.classList.contains('m3-expressive') && window.Telegram?.WebApp?.setHeaderColor) {
+        const bg = getM3BgColor();
+        window.Telegram.WebApp.setHeaderColor(bg);
+        window.Telegram.WebApp.setBackgroundColor(bg);
+    }
+}
+
+function setM3ExpressiveState(enabled) {
+    document.body.classList.toggle('m3-expressive', enabled);
+    const accentRow = document.getElementById('m3AccentRow');
+    if (accentRow) accentRow.style.display = enabled ? 'flex' : 'none';
+
+    const nyChk = document.getElementById('settingNewYearTheme');
+    const classicChk = document.getElementById('settingClassicTheme');
+
+    if (enabled) {
+        if (classicChk && classicChk.checked) {
+            classicChk.checked = false;
+            try { localStorage.setItem('tariffCalcClassicTheme', '0'); } catch (e) {}
+            document.body.classList.remove('classic-theme');
+        }
+        if (typeof setNewYearThemeState === 'function') setNewYearThemeState(false);
+        if (nyChk) {
+            nyChk.disabled = true;
+            nyChk.closest('label').style.opacity = '0.45';
+        }
+        if (classicChk) {
+            classicChk.disabled = true;
+            classicChk.closest('label').style.opacity = '0.45';
+        }
+    } else {
+        if (classicChk) {
+            classicChk.disabled = false;
+            classicChk.closest('label').style.opacity = '1';
+        }
+        if (nyChk) {
+            nyChk.disabled = false;
+            nyChk.closest('label').style.opacity = '1';
+            if (typeof setNewYearThemeState === 'function') setNewYearThemeState(nyChk.checked);
+        }
+    }
+
+    if (window.Telegram?.WebApp?.setHeaderColor) {
+        const color = enabled ? getM3BgColor() : (typeof getThemeHeaderColor === 'function' ? getThemeHeaderColor() : '#f2f2f7');
+        window.Telegram.WebApp.setHeaderColor(color);
+        window.Telegram.WebApp.setBackgroundColor(color);
+    }
+}
+
+function onToggleM3Expressive(enabled) {
+    try { localStorage.setItem(M3_THEME_KEY, enabled ? '1' : '0'); } catch (e) {}
+    setM3ExpressiveState(enabled);
+    if (typeof triggerTgHaptic === 'function') triggerTgHaptic('light');
+}
+
+(function initM3Expressive() {
+    document.querySelectorAll('#m3AccentPalette .m3-swatch').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setM3Accent(btn.dataset.accent);
+            if (typeof triggerTgHaptic === 'function') triggerTgHaptic('selection');
+        });
+    });
+
+    let savedAccent = 'emerald';
+    let isM3 = false;
+    try {
+        savedAccent = localStorage.getItem(M3_ACCENT_KEY) || 'emerald';
+        isM3 = localStorage.getItem(M3_THEME_KEY) === '1';
+    } catch (e) {}
+
+    setM3Accent(savedAccent);
+    const chk = document.getElementById('settingM3Expressive');
+    if (chk) chk.checked = isM3;
+    if (isM3) setM3ExpressiveState(true);
+})();
+</script></html>
